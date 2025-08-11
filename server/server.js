@@ -21,8 +21,15 @@ const PORT = process.env.PORT || 8000;
 app.use(express.json())
 app.use(cookieParser())
 
+const allowedOrigins = [
+  'https://shraddh-media-frontend.netlify.app',
+  'https://shraddhamedia.com',
+  'https://www.shraddhamedia.com',
+  'http://localhost:5173'
+];
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL,
+  origin: allowedOrigins,
   credentials: true
 }));
 

@@ -26,6 +26,8 @@ app.use(cors({
   credentials: true
 }));
 
+console.log('')
+
 app.get('/',(req,res)=>{
     res.send("Hello from Sharda Media")
 })

@@ -13,7 +13,7 @@ export const AuthProvider = ({ children }) => {
 
   const checkAuth = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.BACKEND_URL}/api/auth/me`, { withCredentials: true });
+        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/auth/me`, { withCredentials: true });
         setIsAuth(true);
         setUser(res.data.user);
       } catch {
@@ -25,7 +25,7 @@ export const AuthProvider = ({ children }) => {
   const register = async (formData) => {
     try {
         console.log(formData)
-      const res = await axios.post(`${import.meta.env.BACKEND_URL}/api/auth/register`, formData, {
+      const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/register`, formData, {
         withCredentials: true, // so cookies get stored
       });
       setIsAuth(true);
@@ -40,7 +40,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (formData) => {
     try {
-      const res = await axios.post(`${import.meta.env.BACKEND_URL}/api/auth/login`, formData, {
+      const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/login`, formData, {
         withCredentials: true,
       });
       setIsAuth(true);
@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async() => {
-     const res = await axios.post(`${import.meta.env.BACKEND_URL}/api/auth/logout`,{},{withCredentials:true})
+     const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/logout`,{},{withCredentials:true})
      if(res){
          setIsAuth(false);
          setUser(null);
@@ -69,7 +69,7 @@ export const AuthProvider = ({ children }) => {
 
     console.log(category)
 
-    const res = await axios.get(`${import.meta.env.BACKEND_URL}/api/news/dashboardnews/${encodeURIComponent(category)}`,{withCredentials:true})
+    const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/dashboardnews/${encodeURIComponent(category)}`,{withCredentials:true})
 
     if(res.data){
         console.log(res.data)
@@ -85,7 +85,7 @@ export const AuthProvider = ({ children }) => {
 
     try {
 
-    const res = await axios.patch(`${import.meta.env.BACKEND_URL}/api/news/update/${articleid}`, formData, {
+    const res = await axios.patch(`${import.meta.env.VITE_BACKEND_URL}/api/news/update/${articleid}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
         withCredentials: true,
       });
@@ -112,7 +112,7 @@ export const AuthProvider = ({ children }) => {
 
     try {
 
-    const res = await axios.delete(`${import.meta.env.BACKEND_URL}/api/news/delete/${articleid}`, 
+    const res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/delete/${articleid}`, 
     {
         withCredentials: true,
       });
@@ -136,7 +136,7 @@ export const AuthProvider = ({ children }) => {
 
   const getallnews = async()=>{
     try {
-        const res = await axios.get(`${import.meta.env.BACKEND_URL}/api/news/get-news`)
+        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/get-news`)
         const {data} = res
         console.log("res : ",data)
         setnews(data)

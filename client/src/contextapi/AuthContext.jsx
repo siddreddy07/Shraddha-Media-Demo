@@ -46,6 +46,7 @@ export const AuthProvider = ({ children }) => {
       setIsAuth(true);
       console.log(res.data.user)
       setUser(res.data.user);
+      checkAuth()
       toast.success('Login Successfull')
     } catch (err) {
       console.error("Login failed", err);

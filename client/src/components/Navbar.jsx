@@ -120,9 +120,6 @@ const Navbar = () => {
     }
   };
 
-  useEffect(() => {
-    checkAuth();
-  }, [user]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {

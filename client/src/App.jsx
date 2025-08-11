@@ -15,7 +15,9 @@ const App = () => {
 
     const { isAuth, user,checkAuth, register, login, logout } = useContext(AuthContext);
 
-
+    useEffect(()=>{
+      checkAuth()
+    },[])
 
   return (
     <div>

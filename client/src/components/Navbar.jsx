@@ -73,6 +73,7 @@ const newsData = {
 const Navbar = () => {
   const [hovered, setHovered] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLargeScreenMenuOpen, setIsLargeScreenMenuOpen] = useState(false);
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -81,9 +82,15 @@ const Navbar = () => {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { isAuth, user, checkAuth, login, logout } = useContext(AuthContext);
   const userMenuRef = useRef(null);
+  const modalRef = useRef(null);
+  const largeScreenMenuRef = useRef(null);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+  };
+
+  const toggleLargeScreenMenu = () => {
+    setIsLargeScreenMenuOpen(!isLargeScreenMenuOpen);
   };
 
   const toggleUserMenu = () => {
@@ -120,11 +127,16 @@ const Navbar = () => {
     }
   };
 
-
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
         setShowUserMenu(false);
+      }
+      if (modalRef.current && !modalRef.current.contains(event.target)) {
+        closeModal();
+      }
+      if (largeScreenMenuRef.current && !largeScreenMenuRef.current.contains(event.target)) {
+        setIsLargeScreenMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -135,23 +147,35 @@ const Navbar = () => {
 
   return (
     <header className="bg-white fixed w-full z-50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <div className="max-w-full mx-auto px-0 sm:px-4 md:px-2 lg:px-8 xl:px-4 py-4 flex justify-between items-center">
+        <button
+          className="lg:hidden order-first ml-2 mr-2 text-gray-600 focus:outline-none"
+          onClick={toggleMenu}
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
+            />
+          </svg>
+        </button>
         <Link to={'/'}>
-  <div className="h-10 w-52 flex items-center justify-center lg:w-64 overflow-hidden">
-    <img
-      src="/SM_new.png"
-      className="h-full w-auto object-cover object-center mt-4 xl:mt-6 transform scale-600 md:scale-800 origin-center"
-      alt=""
-    />
-  </div>
-</Link>
-
-        <nav className="hidden md:flex space-x-6">
+          <div className="h-10 w-52 flex items-center justify-center lg:w-64 overflow-hidden mx-auto xl:mx-18">
+            <img
+              src="/SM_new.png"
+              className="h-full w-auto object-cover object-center mt-4 xl:mt-6 transform scale-700 md:scale-800 lg:scale-800 origin-center"
+              alt=""
+            />
+          </div>
+        </Link>
+        <nav className="hidden lg:flex space-x-6">
           {Object.keys(newsData.categories).map((category) => (
             <Link
               to={`/${encodeURIComponent(category)}`}
               key={category}
-              className="text-gray-600 hover:text-[#7a5515] capitalize text-[12px] lg:text-sm font-medium"
+              className="text-gray-600 hover:text-[#7a5515] capitalize text-[12px] lg:text-sm xl:text-lg font-medium"
             >
               {category}
             </Link>
@@ -161,21 +185,37 @@ const Navbar = () => {
           {isAuth ? (
             <div ref={userMenuRef}>
               <button
-                className="lg:px-4 lg:py-2 p-2 rounded-full border-none bg-gray-200 cursor-pointer text-black font-semibold text-[10px] lg:text-[16px] shadow-md hover:bg-[#7a5515] hover:text-white transition-all duration-500 ease-linear"
+                className="lg:px-4 lg:block hidden lg:py-2 p-2 rounded-full border-none cursor-pointer text-black font-semibold text-[10px] lg:text-[16px] transition-all duration-500 ease-linear"
                 onClick={toggleUserMenu}
                 onMouseEnter={() => setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
               >
-                {hovered ? "Menu" : user.username}
+                {hovered ? (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d={showUserMenu ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
+                    />
+                  </svg>
+                ) : (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d={showUserMenu ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
+                    />
+                  </svg>
+                )}
               </button>
               {showUserMenu && (
                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 px-2 z-50">
                   <Link
                     to="/news/cms"
-                    className="block px-4 py-2 text-sm text-gray-700 rounded-md  hover:bg-[#7a5515] hover:text-white"
-                    onClick={() => setShowUserMenu(false
-
-                    )}
+                    className="block px-4 py-2 text-sm text-gray-700 rounded-md hover:bg-[#7a5515] hover:text-white"
+                    onClick={() => setShowUserMenu(false)}
                   >
                     News CMS
                   </Link>
@@ -194,31 +234,26 @@ const Navbar = () => {
             </div>
           ) : (
             <button
-              className="ml-auto px-5 py-2 rounded-full cursor-pointer bg-[#7a5515] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200"
-              onClick={openModal}
+              className="hidden lg:block ml-2 mr-2 text-gray-600 focus:outline-none"
+              onClick={toggleLargeScreenMenu}
             >
-              Login
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d={isLargeScreenMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
+                />
+              </svg>
             </button>
           )}
         </div>
-        <button
-          className="md:hidden ml-2 mr-2 text-gray-600 focus:outline-none"
-          onClick={toggleMenu}
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
-            />
-          </svg>
-        </button>
       </div>
+      {/* Mobile Sliding Menu */}
       <div
-        className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out ${
-          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        } md:hidden`}
+        className={`fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out ${
+          isMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        } lg:hidden`}
       >
         <div className="flex justify-end p-4">
           <button className="text-gray-600 focus:outline-none" onClick={toggleMenu}>
@@ -233,6 +268,12 @@ const Navbar = () => {
           </button>
         </div>
         <nav className="flex flex-col p-2 space-y-2">
+          {isAuth && (
+            <div className="p-2">
+              <h1 className="text-gray-600 font-semibold text-lg">{user.username}</h1>
+              <hr className="border-2 bg-[#7a5515] border-[#7a5515]" />
+            </div>
+          )}
           {Object.keys(newsData.categories).map((category) => (
             <div
               key={category}
@@ -248,24 +289,152 @@ const Navbar = () => {
               <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
             </div>
           ))}
+          {isAuth ? (
+            <>
+              <div
+                className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+              >
+                <Link
+                  to="/news/cms"
+                  className="text-gray-600 group-hover:text-white capitalize text-sm font-medium"
+                  onClick={toggleMenu}
+                >
+                  News CMS
+                </Link>
+                <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
+              </div>
+              <div
+                className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+              >
+                <button
+                  className="text-gray-600 group-hover:text-white capitalize text-sm font-medium w-full text-left"
+                  onClick={() => {
+                    logout();
+                    navigate('/');
+                    toggleMenu();
+                  }}
+                >
+                  Logout
+                </button>
+                <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
+              </div>
+            </>
+          ) : (
+            <div
+              className="group bottom-0 absolute rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+            >
+              <button
+                onClick={() => {
+                  openModal();
+                  toggleMenu();
+                }}
+                className="text-gray-600 group-hover:text-white capitalize text-sm font-medium"
+              >
+                Login
+              </button>
+              <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
+            </div>
+          )}
+        </nav>
+      </div>
+      {/* Large Screen Sliding Menu */}
+      <div
+        className={`fixed top-0 right-0 h-40 w-48 bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out ${
+          isLargeScreenMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        } hidden lg:block`}
+      >
+        <div className="flex justify-end p-4">
+          <button className="text-gray-600 focus:outline-none" onClick={toggleLargeScreenMenu}>
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <nav className="flex flex-col p-2 space-y-2">
+          {isAuth ? (
+            <>
+              <div className="p-2">
+                <h1 className="text-gray-600 font-semibold text-lg">{user.username}</h1>
+                <hr className="border-gray-300" />
+              </div>
+              <div
+                className="group rounded-md bottom-0 absolute flex items-center justify-between transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+              >
+                <Link
+                  to="/news/cms"
+                  className="text-gray-600 group-hover:text-white capitalize text-sm font-medium"
+                  onClick={toggleLargeScreenMenu}
+                >
+                  News CMS
+                </Link>
+                <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
+              </div>
+              <div
+                className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+              >
+                <button
+                  className="text-gray-600 group-hover:text-white capitalize text-sm font-medium w-full text-left"
+                  onClick={() => {
+                    logout();
+                    navigate('/');
+                    toggleLargeScreenMenu();
+                  }}
+                >
+                  Logout
+                </button>
+                <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
+              </div>
+            </>
+          ) : (
+            <div
+              className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+            >
+              <button
+                onClick={() => {
+                  openModal();
+                  toggleLargeScreenMenu();
+                }}
+                className="text-gray-600 group-hover:text-white capitalize text-sm font-medium"
+              >
+                Login
+              </button>
+              <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
+            </div>
+          )}
         </nav>
       </div>
       {isMenuOpen && (
         <div
-          className="fixed inset-0 bg-transparent backdrop-blur-[2px] bg-opacity-30 z-40 md:hidden"
+          className="fixed inset-0 bg-transparent backdrop-blur-[2px] bg-opacity-30 z-40 lg:hidden"
           onClick={toggleMenu}
         ></div>
       )}
+      {isLargeScreenMenuOpen && (
+        <div
+          className="fixed inset-0 bg-transparent backdrop-blur-[2px] bg-opacity-30 z-40 hidden lg:block"
+          onClick={toggleLargeScreenMenu}
+        ></div>
+      )}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white bg-clip-text bg-opacity-40 backdrop-blur-[2px]">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 relative animate-fade-in">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-white bg-clip-text bg-opacity-40 backdrop-blur-[2px]"
+        >
+          <div
+            ref={modalRef}
+            className="bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 relative animate-fade-in"
+          >
             <button
               className="absolute top-3 right-3 text-gray-400 hover:text-red-600 text-2xl font-bold"
               onClick={closeModal}
             >
               &times;
             </button>
-            <h2 className="text-2xl font-bold text-center mb-6 text-[#7a5515]">
+            <h2 className="text-2xl hover:bg-[#b67522] font-bold text-center mb-6 text-[#7a5515]">
               Login
             </h2>
             <form className="space-y-5" onSubmit={handleSubmit}>

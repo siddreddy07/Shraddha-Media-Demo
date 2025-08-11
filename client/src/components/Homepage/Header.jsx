@@ -158,12 +158,7 @@ export default function NewsPage() {
         ))}
       </div>
 
-      {/* Footer */}
-      <footer className="bg-zinc-800 text-white py-6 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
-          <p>&copy; 2025 Shraddha Media News Portal. All rights reserved.</p>
-        </div>
-      </footer>
+
     </div>
   );
 }

@@ -20,7 +20,7 @@ const App = () => {
     },[])
 
   return (
-    <div>
+    <div className='h-full'>
         <Toaster
     position="top-center"
     reverseOrder={false}
@@ -49,7 +49,7 @@ const App = () => {
           </Routes>
   
       </BrowserRouter>
-    )
+    
     </div>
 )}
 

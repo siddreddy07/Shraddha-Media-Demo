@@ -55,7 +55,7 @@ const NewsArticlePage = () => {
       try {
         setIsLoading(true);
         // Fetch data using only the id (adjust port if needed)
-        const response = await axios.get(`http://localhost:8000/api/news/${id}`);
+        const response = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/${id}`);
         const data = response.data;
         console.log(data)
 

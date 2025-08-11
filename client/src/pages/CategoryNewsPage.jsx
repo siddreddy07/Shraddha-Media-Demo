@@ -35,7 +35,7 @@ const CategoryNewsPage = () => {
     const fetchNews = async () => {
       try {
         setLoading(true);
-        const response = await axios.get(`http://localhost:8000/api/news/news-category`, {
+        const response = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/news-category`, {
           params: { category, page: currentPage, limit: 15 }
         });
         setNewsData(response.data.data);

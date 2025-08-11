@@ -104,7 +104,7 @@ const NewsletterCMS = () => {
 
     try {
       // Send to backend
-      const response = await axios.post('http://localhost:8000/api/auth/upload', formData, {
+      const response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/upload`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
           withCredentials: true
       });

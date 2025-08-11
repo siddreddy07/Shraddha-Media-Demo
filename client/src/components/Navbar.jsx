@@ -73,14 +73,13 @@ const newsData = {
 const Navbar = () => {
   const [hovered, setHovered] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
-  const [modalType, setModalType] = useState('login'); // 'login' or 'signup'
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({ username: '', email: '', password: '' });
+  const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [showUserMenu, setShowUserMenu] = useState(false);
-  const { isAuth, user, checkAuth, register, login, logout } = useContext(AuthContext);
+  const { isAuth, user, checkAuth, login, logout } = useContext(AuthContext);
   const userMenuRef = useRef(null);
 
   const toggleMenu = () => {
@@ -91,13 +90,11 @@ const Navbar = () => {
     setShowUserMenu(!showUserMenu);
   };
 
-  const openModal = (type) => {
-    setModalType(type);
+  const openModal = () => {
     setShowModal(true);
-    setForm({ username: '', email: '', password: '' });
+    setForm({ email: '', password: '' });
     setError('');
   };
-
 
   const closeModal = () => {
     setShowModal(false);
@@ -114,11 +111,7 @@ const Navbar = () => {
     setLoading(true);
     setError('');
     try {
-      if (modalType === 'login') {
-        await login({ email: form.email, password: form.password });
-      } else {
-        await register({ username: form.username, email: form.email, password: form.password });
-      }
+      await login({ email: form.email, password: form.password });
       setLoading(false);
       closeModal();
     } catch (err) {
@@ -127,11 +120,10 @@ const Navbar = () => {
     }
   };
 
-  useEffect(()=>{
-    checkAuth()
-  },[login])
+  useEffect(() => {
+    checkAuth();
+  }, [login]);
 
-  // Close user menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
@@ -191,7 +183,7 @@ const Navbar = () => {
                     className="block w-full text-left px-4 py-2 cursor-pointer text-sm text-gray-700 hover:bg-[#ba7823] hover:text-white"
                     onClick={() => {
                       logout();
-                      navigate('/')
+                      navigate('/');
                       setShowUserMenu(false);
                     }}
                   >
@@ -203,7 +195,7 @@ const Navbar = () => {
           ) : (
             <button
               className="ml-auto px-5 py-2 rounded-full cursor-pointer bg-[#ba7823] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200"
-              onClick={() => openModal('login')}
+              onClick={openModal}
             >
               Login
             </button>
@@ -223,7 +215,6 @@ const Navbar = () => {
           </svg>
         </button>
       </div>
-      {/* Sliding Menu for Mobile */}
       <div
         className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out ${
           isMenuOpen ? 'translate-x-0' : 'translate-x-full'
@@ -259,15 +250,12 @@ const Navbar = () => {
           ))}
         </nav>
       </div>
-      {/* Overlay for Mobile Menu */}
       {isMenuOpen && (
         <div
           className="fixed inset-0 bg-transparent backdrop-blur-[2px] bg-opacity-30 z-40 md:hidden"
           onClick={toggleMenu}
         ></div>
       )}
-
-      {/* Modal for Login/Signup */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white bg-clip-text bg-opacity-40 backdrop-blur-[2px]">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 relative animate-fade-in">
@@ -278,20 +266,9 @@ const Navbar = () => {
               &times;
             </button>
             <h2 className="text-2xl font-bold text-center mb-6 text-[#ba7823]">
-              {modalType === 'login' ? 'Login' : 'Sign Up'}
+              Login
             </h2>
             <form className="space-y-5" onSubmit={handleSubmit}>
-              {modalType === 'signup' && (
-                <input
-                  type="text"
-                  name="username"
-                  placeholder="Username"
-                  value={form.username}
-                  onChange={handleChange}
-                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ba7823]"
-                  required
-                />
-              )}
               <input
                 type="email"
                 name="email"
@@ -318,38 +295,9 @@ const Navbar = () => {
                 }`}
                 disabled={loading}
               >
-                {loading
-                  ? modalType === 'login'
-                    ? 'Logging in...'
-                    : 'Signing up...'
-                  : modalType === 'login'
-                  ? 'Login'
-                  : 'Sign Up'}
+                {loading ? 'Logging in...' : 'Login'}
               </button>
             </form>
-            <div className="mt-6 text-center">
-              {modalType === 'login' ? (
-                <span className="text-gray-600">
-                  Don't have an account?{' '}
-                  <button
-                    className="text-[#ba7823] cursor-pointer font-semibold hover:underline"
-                    onClick={() => openModal('signup')}
-                  >
-                    Sign Up
-                  </button>
-                </span>
-              ) : (
-                <span className="text-gray-600">
-                  Already have an account?{' '}
-                  <button
-                    className="text-[#ba7823] font-semibold hover:underline"
-                    onClick={() => openModal('login')}
-                  >
-                    Login
-                  </button>
-                </span>
-              )}
-            </div>
           </div>
         </div>
       )}

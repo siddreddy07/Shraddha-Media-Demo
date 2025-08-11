@@ -1,0 +1,54 @@
+import React, { useContext, useEffect } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import  { Toaster } from 'react-hot-toast';
+import Layout from './Layout'
+import Homepage from './pages/Homepage'
+import CategoryNewsPage from './pages/CategoryNewsPage'
+
+import NewsArticlePage from './pages/NewsArticlePage'
+import NewsletterCMS from './pages/NewsletterCMS'
+import { AuthContext } from './contextapi/AuthContext'
+import Dashboard from './pages/dashboard'
+
+const App = () => {
+
+
+    const { isAuth, user,checkAuth, register, login, logout } = useContext(AuthContext);
+
+
+
+  return (
+    <div>
+        <Toaster
+    position="top-center"
+    reverseOrder={false}
+  />
+      <BrowserRouter>
+    
+  
+          <Routes>
+  
+            <Route path="/" element={<Layout />}>
+           
+              <Route index element={<Homepage/>} />
+              <Route path=':category' element={<CategoryNewsPage/>} />
+              <Route path='/dashboard/:category' element={<Dashboard/>} />
+              <Route path='news/:category/:id' element={<NewsArticlePage/>} />
+              <Route path='news/cms' element={
+      isAuth
+        ? <NewsletterCMS />
+        : <Homepage />
+    } />
+  
+            </Route>
+  
+  
+  
+          </Routes>
+  
+      </BrowserRouter>
+    )
+    </div>
+)}
+
+export default App

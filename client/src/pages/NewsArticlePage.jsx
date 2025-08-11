@@ -1,0 +1,199 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import axios from 'axios';
+
+// Main component for the news article page
+const NewsArticlePage = () => {
+  // Get category and id from the URL (e.g., /news/Fashion%2FLifestyle/6895a91ce01dcde9ce07a48b)
+  const { category, id } = useParams();
+  const decodedCategory = decodeURIComponent(category);
+
+  // State to store article data, loading status, error, and text expansion
+  const [currentarticle, setcurrentarticle] = useState(null);
+  const [previousArticles, setPreviousArticles] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  // Default article to show if the API fails
+  const defaultArticle = {
+    id: 'default',
+    title: 'No Article Found',
+    image: 'https://via.placeholder.com/400x250',
+    description: 'Sorry, we could not load the article. Please try again later.',
+    date: 'Just now',
+    category: decodedCategory,
+  };
+
+  // Function to format date (e.g., "2025-08-08T08:15:00.000Z" -> "2h ago")
+  const formatDate = (dateString) => {
+    const now = new Date();
+    const articleDate = new Date(dateString);
+    const secondsDifference = Math.floor((now - articleDate) / 1000);
+
+    if (secondsDifference < 60) return `${secondsDifference}s ago`;
+    const minutes = Math.floor(secondsDifference / 60);
+    if (minutes < 60) return `${minutes}m ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours}h ago`;
+    const days = Math.floor(hours / 24);
+    return `${days}d ago`;
+  };
+
+  // Function to trim text to ~700-800 characters at the last complete word
+  const trimText = (text, maxLength = 800) => {
+    if (text.length <= maxLength) return text;
+    const trimmed = text.substring(0, maxLength);
+    const lastSpace = trimmed.lastIndexOf(' ');
+    return lastSpace > 0 ? trimmed.substring(0, lastSpace) + '...' : trimmed + '...';
+  };
+
+  // Fetch article data from the backend
+  useEffect(() => {
+     window.scrollTo(0, 0);
+    const getArticle = async () => {
+      try {
+        setIsLoading(true);
+        // Fetch data using only the id (adjust port if needed)
+        const response = await axios.get(`http://localhost:8000/api/news/${id}`);
+        const data = response.data;
+        console.log(data)
+
+        // Format the current article
+        const formattedArticle = {
+          id: data.currentarticle._id,
+          title: data.currentarticle.title,
+          image: data.currentarticle.image,
+          description: data.currentarticle.description,
+          date: formatDate(data.currentarticle.createdAt),
+          category: data.currentarticle.category,
+        };
+
+        console.log('Formatted Article:', formattedArticle);
+
+        // Format previous articles, if they exist
+        const formattedPreviousArticles = data.previousArticles
+          ? data.previousArticles.map((article) => ({
+              id: article._id,
+              title: article.title,
+              image: article.image,
+              date: article.createdAt ? formatDate(article.createdAt) : 'Unknown time',
+              category: data.currentarticle.category,
+            }))
+          : [];
+
+        setcurrentarticle(formattedArticle);
+        setPreviousArticles(formattedPreviousArticles);
+        setError(null);
+      } catch (err) {
+        setError('Could not load the article. Showing a fallback instead.');
+        setcurrentarticle(defaultArticle);
+        setPreviousArticles([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    getArticle();
+  }, [id]);
+
+  // Toggle between short and full article text
+  const toggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  // Short version of the article text (700-800 characters)
+  const shortText = currentarticle ? trimText(currentarticle.description, 800) : '';
+
+  // Full version of the article text (complete description)
+  const fullText = currentarticle ? currentarticle.description : '';
+
+  // Check if "Read More" button should be shown
+  const showReadMore = currentarticle && currentarticle.description.length > 800;
+
+  // Show loading message while fetching data
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <p className="text-gray-600 text-lg">Loading article...</p>
+      </div>
+    );
+  }
+
+  // Show the article page
+  return (
+    <div className="min-h-screen bg-gray-100">
+      {/* Main container */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-24 py-8">
+       
+        {/* Grid for article and sidebar */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Main article section */}
+          <div className="lg:col-span-2">
+             <h1 className='font-bold text-2xl'>Read Now</h1>
+            <div className="bg-white mt-2 rounded-lg shadow-md overflow-hidden">
+              <img
+                src={currentarticle.image}
+                alt={currentarticle.title}
+                className="w-full h-96 object-cover"
+              />
+              <div className="p-6">
+                <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
+                  {currentarticle.title}
+                </h1>
+                <p className="text-xs text-gray-500 mb-4">Published: {currentarticle.date}</p>
+                <div className="space-y-4">
+                  <p className="text-gray-600">{isExpanded ? fullText : shortText}</p>
+                  {showReadMore && (
+                    <button
+                      onClick={toggleExpand}
+                      className="text-[#b67522] font-medium hover:underline focus:outline-none"
+                    >
+                      {isExpanded ? 'Read Less' : 'Read More'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar for previous articles */}
+          <div className="lg:col-span-1">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-2">More Articles</h2>
+            {previousArticles.length > 0 ? (
+              <div className="grid lg:grid-cols-1 grid-cols-1 sm:grid-cols-2 gap-4">
+                {previousArticles.map((article) => (
+                  <Link
+                    to={`/news/${encodeURIComponent(article.category)}/${article.id}`}
+                    key={article.id}
+                    className="block"
+                  >
+                    <div className="bg-white rounded-lg shadow-md cursor-pointer group overflow-hidden hover:shadow-lg transition-shadow duration-200">
+                      <div className="w-full h-44 overflow-hidden">
+                        <img
+                          src={article.image}
+                          alt={article.title}
+                          className="w-full group-hover:scale-105 transition-all ease-in-out duration-500 h-full object-cover"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <h3 className="text-lg font-semibold text-gray-800 group-hover:underline mb-1 line-clamp-3">
+                          {article.title}
+                        </h3>
+                        <p className="text-xs text-gray-500">{article.date}</p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="text-gray-600">No more articles available in this category.</p>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default NewsArticlePage;

@@ -171,16 +171,18 @@ const Navbar = () => {
                 {hovered ? "Menu" : user.username}
               </button>
               {showUserMenu && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-50">
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 px-2 z-50">
                   <Link
                     to="/news/cms"
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-[#ba7823] hover:text-white"
-                    onClick={() => setShowUserMenu(false)}
+                    className="block px-4 py-2 text-sm text-gray-700 rounded-md  hover:bg-[#ba7823] hover:text-white"
+                    onClick={() => setShowUserMenu(false
+
+                    )}
                   >
                     News CMS
                   </Link>
                   <button
-                    className="block w-full text-left px-4 py-2 cursor-pointer text-sm text-gray-700 hover:bg-[#ba7823] hover:text-white"
+                    className="block w-full text-left px-4 rounded-md py-2 cursor-pointer text-sm text-gray-700 hover:bg-[#ba7823] hover:text-white"
                     onClick={() => {
                       logout();
                       navigate('/');
@@ -240,7 +242,7 @@ const Navbar = () => {
             >
               <Link
                 onClick={toggleMenu}
-                to={`/${category}`}
+                to={`/${encodeURIComponent(category)}`}
                 className="text-gray-600 group-hover:text-white capitalize text-sm font-medium"
               >
                 {category}

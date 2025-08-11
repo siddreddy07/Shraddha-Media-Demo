@@ -85,7 +85,7 @@ const CategoryNewsPage = () => {
   if (newsData.latest.length === 0 && currentCategoryData.length === 0) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-4">
-        <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+        <h2 className="md:text-2xl text-sm font-semibold text-gray-800 mb-4">
           No News has been Published to this Category
         </h2>
         <Link

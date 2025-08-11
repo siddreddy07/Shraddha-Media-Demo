@@ -13,7 +13,7 @@ export const AuthProvider = ({ children }) => {
 
   const checkAuth = async () => {
       try {
-        const res = await axios.get(${import.meta.env.BACKEND_URL}/api/auth/me, { withCredentials: true });
+        const res = await axios.get(`${import.meta.env.BACKEND_URL}/api/auth/me`, { withCredentials: true });
         setIsAuth(true);
         setUser(res.data.user);
       } catch {

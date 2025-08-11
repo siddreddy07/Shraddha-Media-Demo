@@ -5,9 +5,9 @@ import dotenv from 'dotenv';
 dotenv.config();
 
    cloudinary.config({ 
-        cloud_name: 'deiiozl5e', 
-        api_key: '997625267354775', 
-        api_secret: process.env.CLOUDINARY_API_SECRET // Click 'View API Keys' above to copy your API secret
+        cloud_name: 'dk759onsg', 
+        api_key: '769649747989476', 
+        api_secret: process.env.CLOUDINARY_API_SECRET
     });
 
 

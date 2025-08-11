@@ -141,7 +141,7 @@ const NewsletterCMS = () => {
       <main className="flex-1 p-6">
         <header className="bg-white shadow-md p-4 rounded-lg mb-6 flex justify-between items-center">
           <h1 className="text-3xl font-bold text-gray-800">News CMS</h1>
-            <button onClick={()=> navigate(`/dashboard/${encodeURIComponent('news/politics')}`) } className='cursor-pointer rounded-xl px-2 text-[#ba7823] hover:text-[#ba7823] hover:bg-white hover:border-2 hover:border-[#ba7823]'>Dashboard</button>
+            <button onClick={()=> navigate(`/dashboard/${encodeURIComponent('news/politics')}`) } className='cursor-pointer rounded-xl px-2 text-[#7a5515] hover:text-[#7a5515] hover:bg-white hover:border-2 hover:border-[#7a5515]'>Dashboard</button>
           <div className="text-gray-600 md:block hidden text-sm">
             Last updated: {new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
           </div>
@@ -213,7 +213,7 @@ const NewsletterCMS = () => {
                         <button
                           type="button"
                           onClick={clearImage}
-                          className="text-[#ba7823] hover:text-white hover:bg-[#b67522] text-sm"
+                          className="text-[#7a5515] hover:text-white hover:bg-[#b67522] text-sm"
                           disabled={isSubmitting}
                         >
                           Clear
@@ -227,7 +227,7 @@ const NewsletterCMS = () => {
                   value={articleDetails.description}
                   onChange={updateArticleDetails}
                   placeholder="Write article description"
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ba7823] h-32"
+                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#7a5515] h-32"
                   disabled={isSubmitting}
                 />
               </div>
@@ -237,14 +237,14 @@ const NewsletterCMS = () => {
                     name="category"
                     value={articleDetails.category}
                     onChange={updateArticleDetails}
-                    className="w-full p-3 border border-gray-200 rounded-lg bg-white text-gray-800 font-semibold text-lg focus:ring-2 focus:ring-[#ba7823] focus:border-[#ba7823] appearance-none shadow-sm hover:shadow-md transition-all duration-300 ease-in-out"
+                    className="w-full p-3 border border-gray-200 rounded-lg bg-white text-gray-800 font-semibold text-lg focus:ring-2 focus:ring-[#7a5515] focus:border-[#7a5515] appearance-none shadow-sm hover:shadow-md transition-all duration-300 ease-in-out"
                     disabled={isSubmitting}
                   >
                     {categoryList.map((cat) => (
                       <option
                         key={cat}
                         value={cat}
-                        className="p-3 bg-gradient-to-r from-gray-50 to-white hover:bg-gradient-to-r hover:from-[#ba7823] hover:to-[#b67522] text-gray-900 hover:text-[#ba7823] font-medium text-base rounded-md m-1 transition-all duration-300"
+                        className="p-3 bg-gradient-to-r from-gray-50 to-white hover:bg-gradient-to-r hover:from-[#7a5515] hover:to-[#b67522] text-gray-900 hover:text-[#7a5515] font-medium text-base rounded-md m-1 transition-all duration-300"
                       >
                         {cat}
                       </option>
@@ -281,8 +281,8 @@ const NewsletterCMS = () => {
                   type="submit"
                   className={`w-full p-3 rounded-lg transition duration-200 ${
                     isSubmitting
-                      ? 'bg-[#ba7823] text-white cursor-not-allowed'
-                      : 'bg-[#b67522] text-white hover:bg-[#ba7823]'
+                      ? 'bg-[#7a5515] text-white cursor-not-allowed'
+                      : 'bg-[#b67522] text-white hover:bg-[#7a5515]'
                   }`}
                   disabled={isSubmitting}
                 >

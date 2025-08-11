@@ -122,7 +122,7 @@ const Navbar = () => {
 
   useEffect(() => {
     checkAuth();
-  }, [login]);
+  }, [user]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -140,20 +140,21 @@ const Navbar = () => {
     <header className="bg-white fixed w-full z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <Link to={'/'}>
-          <div className="h-10 w-52 lg:w-64 overflow-hidden">
-            <img
-              src="/SM Brown.png"
-              className="h-full w-44 sm:w-52 lg:w-64 transform scale-150 object-cover"
-              alt=""
-            />
-          </div>
-        </Link>
+  <div className="h-10 w-52 flex items-center justify-center lg:w-64 overflow-hidden">
+    <img
+      src="/SM_new.png"
+      className="h-full w-auto object-cover object-center mt-4 xl:mt-6 transform scale-600 md:scale-800 origin-center"
+      alt=""
+    />
+  </div>
+</Link>
+
         <nav className="hidden md:flex space-x-6">
           {Object.keys(newsData.categories).map((category) => (
             <Link
               to={`/${encodeURIComponent(category)}`}
               key={category}
-              className="text-gray-600 hover:text-[#ba7823] capitalize text-[12px] lg:text-sm font-medium"
+              className="text-gray-600 hover:text-[#7a5515] capitalize text-[12px] lg:text-sm font-medium"
             >
               {category}
             </Link>
@@ -163,7 +164,7 @@ const Navbar = () => {
           {isAuth ? (
             <div ref={userMenuRef}>
               <button
-                className="lg:px-4 lg:py-2 p-2 rounded-full border-none bg-gray-200 cursor-pointer text-black font-semibold text-[10px] lg:text-[16px] shadow-md hover:bg-[#ba7823] hover:text-white transition-all duration-500 ease-linear"
+                className="lg:px-4 lg:py-2 p-2 rounded-full border-none bg-gray-200 cursor-pointer text-black font-semibold text-[10px] lg:text-[16px] shadow-md hover:bg-[#7a5515] hover:text-white transition-all duration-500 ease-linear"
                 onClick={toggleUserMenu}
                 onMouseEnter={() => setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
@@ -174,7 +175,7 @@ const Navbar = () => {
                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 px-2 z-50">
                   <Link
                     to="/news/cms"
-                    className="block px-4 py-2 text-sm text-gray-700 rounded-md  hover:bg-[#ba7823] hover:text-white"
+                    className="block px-4 py-2 text-sm text-gray-700 rounded-md  hover:bg-[#7a5515] hover:text-white"
                     onClick={() => setShowUserMenu(false
 
                     )}
@@ -182,7 +183,7 @@ const Navbar = () => {
                     News CMS
                   </Link>
                   <button
-                    className="block w-full text-left px-4 rounded-md py-2 cursor-pointer text-sm text-gray-700 hover:bg-[#ba7823] hover:text-white"
+                    className="block w-full text-left px-4 rounded-md py-2 cursor-pointer text-sm text-gray-700 hover:bg-[#7a5515] hover:text-white"
                     onClick={() => {
                       logout();
                       navigate('/');
@@ -196,7 +197,7 @@ const Navbar = () => {
             </div>
           ) : (
             <button
-              className="ml-auto px-5 py-2 rounded-full cursor-pointer bg-[#ba7823] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200"
+              className="ml-auto px-5 py-2 rounded-full cursor-pointer bg-[#7a5515] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200"
               onClick={openModal}
             >
               Login
@@ -238,7 +239,7 @@ const Navbar = () => {
           {Object.keys(newsData.categories).map((category) => (
             <div
               key={category}
-              className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#ba7823] cursor-pointer"
+              className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
             >
               <Link
                 onClick={toggleMenu}
@@ -267,7 +268,7 @@ const Navbar = () => {
             >
               &times;
             </button>
-            <h2 className="text-2xl font-bold text-center mb-6 text-[#ba7823]">
+            <h2 className="text-2xl font-bold text-center mb-6 text-[#7a5515]">
               Login
             </h2>
             <form className="space-y-5" onSubmit={handleSubmit}>
@@ -277,7 +278,7 @@ const Navbar = () => {
                 placeholder="Email"
                 value={form.email}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ba7823]"
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7a5515]"
                 required
               />
               <input
@@ -286,13 +287,13 @@ const Navbar = () => {
                 placeholder="Password"
                 value={form.password}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ba7823]"
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7a5515]"
                 required
               />
-              {error && <p className="text-[#ba7823] text-sm text-center">{error}</p>}
+              {error && <p className="text-[#7a5515] text-sm text-center">{error}</p>}
               <button
                 type="submit"
-                className={`w-full py-2 cursor-pointer rounded-lg bg-[#ba7823] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200 ${
+                className={`w-full py-2 cursor-pointer rounded-lg bg-[#7a5515] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200 ${
                   loading ? 'opacity-60 cursor-not-allowed' : ''
                 }`}
                 disabled={loading}

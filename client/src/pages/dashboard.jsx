@@ -145,7 +145,7 @@ const Dashboard = () => {
               to={`/dashboard/${encodeURIComponent(cat)}`}
               onClick={() => dashboardcategory(cat)}
               className={`px-3 py-1 rounded-full text-sm font-medium capitalize transition-colors duration-200 ${
-                activeCategory === cat ? 'hover:bg-[#ba7823] text-[#ba7823] border-[#ba7823] border-2' : 'bg-gray-200 text-gray-700 hover:bg-[#ba7823] hover:text-white'
+                activeCategory === cat ? 'hover:bg-[#7a5515] text-[#7a5515] border-[#7a5515] border-2' : 'bg-gray-200 text-gray-700 hover:bg-[#7a5515] hover:text-white'
               }`}
             >
               {cat}
@@ -169,11 +169,11 @@ const Dashboard = () => {
                   <div className="flex justify-between items-center mt-2">
                     <span className="text-xs text-gray-400 capitalize">{news.category}</span>
                     {news.trending && (
-                      <span className="text-xs bg-[#ba7823] text-white px-1.5 py-0.5 rounded-full">Trending</span>
+                      <span className="text-xs bg-[#7a5515] text-white px-1.5 py-0.5 rounded-full">Trending</span>
                     )}
                   </div>
                   <div className="flex justify-between mt-2">
-                    <button onClick={() => openEditModal(news)} className="p-1 text-[#ba7823] cursor-pointer" title="Edit">
+                    <button onClick={() => openEditModal(news)} className="p-1 text-[#7a5515] cursor-pointer" title="Edit">
                       <Edit size={16} />
                     </button>
                     <button onClick={() => openDeleteModal(news)} className="p-1 text-red-600 cursor-pointer" title="Delete">
@@ -186,7 +186,7 @@ const Dashboard = () => {
           ) : (
             <p className="text-gray-600 col-span-full text-center text-sm">
               No news for {activeCategory}.{' '}
-              <Link to="/cms" className="underline text-[#ba7823] hover:text-zinc-100">
+              <Link to="/cms" className="underline text-[#7a5515] hover:text-zinc-100">
                 Go to CMS to add
               </Link>
             </p>
@@ -200,10 +200,10 @@ const Dashboard = () => {
           onClick={(e) => handleClickOutside(e, editModalRef)}
         >
           <div ref={editModalRef} className="bg-white rounded-lg shadow-lg w-full max-w-sm sm:max-w-md mx-4 p-6">
-            <button className="absolute top-2 right-2 text-gray-400 hover:text-[#ba7823] text-xl font-bold" onClick={closeModal}>
+            <button className="absolute top-2 right-2 text-gray-400 hover:text-[#7a5515] text-xl font-bold" onClick={closeModal}>
               &times;
             </button>
-            <h2 className="text-xl font-bold text-center mb-4 text-text-[#ba7823]">Edit News Item</h2>
+            <h2 className="text-xl font-bold text-center mb-4 text-text-[#7a5515]">Edit News Item</h2>
             {(form.image || form.file) && (
               <div className="flex justify-center mb-4">
                 <img
@@ -220,7 +220,7 @@ const Dashboard = () => {
                 placeholder="Title"
                 value={form.title}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#ba7823] text-sm"
+                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
                 required
               />
               <div className="space-y-1">
@@ -231,7 +231,7 @@ const Dashboard = () => {
                   placeholder="Image URL"
                   value={form.image}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#ba7823] text-sm"
+                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
                 />
               </div>
               <div className="space-y-1">
@@ -241,7 +241,7 @@ const Dashboard = () => {
                   name="file"
                   accept="image/*"
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#ba7823] text-sm"
+                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
                 />
                 {fileError && <p className="text-red-500 text-sm">{fileError}</p>}
               </div>
@@ -250,7 +250,7 @@ const Dashboard = () => {
                 placeholder="Description"
                 value={form.description}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#ba7823] text-sm"
+                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
                 rows="3"
                 required
               />
@@ -260,7 +260,7 @@ const Dashboard = () => {
                   name="trending"
                   checked={form.trending}
                   onChange={handleChange}
-                  className="h-4 w-4 text-zinc-800 focus:ring-[#ba7823] border-gray-300 rounded"
+                  className="h-4 w-4 text-zinc-800 focus:ring-[#7a5515] border-gray-300 rounded"
                 />
                 <label className="ml-2 text-gray-700 text-sm">Is Trending</label>
               </div>
@@ -268,7 +268,7 @@ const Dashboard = () => {
                 name="category"
                 value={form.category}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#ba7823] text-sm"
+                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
                 required
               >
                 {validCategories.map((cat) => (
@@ -281,7 +281,7 @@ const Dashboard = () => {
               <div className="flex space-x-4">
                 <button
                   type="submit"
-                  className="w-full py-2 rounded-lg bg-[#ba7823] text-white font-semibold hover:bg-[#ba7823]"
+                  className="w-full py-2 rounded-lg bg-[#7a5515] text-white font-semibold hover:bg-[#7a5515]"
                 >
                   Save
                 </button>
@@ -311,10 +311,10 @@ const Dashboard = () => {
             <p className="text-gray-700 text-center mb-6">Are you sure you want to delete "{currentNews.title}"?</p>
             {error && <p className="text-red-600 text-sm text-center mb-4">{error}</p>}
             <div className="flex space-x-4">
-              <button onClick={handleDelete} className="w-full py-2 rounded-lg bg-[#ba7823] text-white font-semibold hover:bg-[#b67522]">
+              <button onClick={handleDelete} className="w-full py-2 rounded-lg bg-[#7a5515] text-white font-semibold hover:bg-[#b67522]">
                 Yes
               </button>
-              <button onClick={closeModal} className="w-full py-2 rounded-lg bg-[#ba7823] text-gray-700 font-semibold hover:bg-[#b67522]">
+              <button onClick={closeModal} className="w-full py-2 rounded-lg bg-[#7a5515] text-gray-700 font-semibold hover:bg-[#b67522]">
                 No
               </button>
             </div>

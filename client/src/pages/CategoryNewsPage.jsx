@@ -114,7 +114,7 @@ const CategoryNewsPage = () => {
             {mainStory.id && (
               <div className="bg-white rounded-lg overflow-hidden shadow-md mb-6 text-center relative">
                 {mainStory.trending && (
-                  <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                  <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                 )}
                 <img src={mainStory.image} alt={mainStory.title} className="w-full group-hover:scale-110 object-top h-64 object-cover" />
                 <div className="p-4">
@@ -136,7 +136,7 @@ const CategoryNewsPage = () => {
                       <div key={item.id} className="w-full flex-shrink-0">
                         <div className="bg-white rounded-lg overflow-hidden mx-2 relative">
                           {item.trending && (
-                            <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                            <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                           )}
                           <img src={item.image} alt={item.title} className="w-full h-40 object-cover" />
                           <div className="p-4">
@@ -166,12 +166,12 @@ const CategoryNewsPage = () => {
 
           {currentCategoryData.length > 0 && (
             <div className="mt-6 grid grid-cols-1 gap-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-[#ba7823] pl-3">News</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-[#7a5515] pl-3">News</h2>
               {currentCategoryData.map((item) => (
                 <Link to={`/news/${encodeURIComponent(category)}/${item.id}`} key={item.id}>
                   <div className="bg-white rounded-lg overflow-hidden shadow-md relative">
                     {item.trending && (
-                      <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                      <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                     )}
                     <img src={item.image} alt={item.title} className="w-full h-40 object-top object-cover" />
                     <div className="p-4">
@@ -192,7 +192,7 @@ const CategoryNewsPage = () => {
             {mainStory.id && (
               <div className="bg-white rounded-lg overflow-hidden shadow-md relative">
                 {mainStory.trending && (
-                  <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                  <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                 )}
                 <img src={mainStory.image} alt={mainStory.title} className="w-full h-64 object-top object-cover" />
                 <div className="p-4">
@@ -213,7 +213,7 @@ const CategoryNewsPage = () => {
                       <div key={item.id} className="w-full flex-shrink-0">
                         <div className="bg-white rounded-lg overflow-hidden mx-2 relative">
                           {item.trending && (
-                            <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                            <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                           )}
                           <img src={item.image} alt={item.title} className="w-full object-top h-40 object-cover" />
                           <div className="p-4">
@@ -233,7 +233,7 @@ const CategoryNewsPage = () => {
                 </button>
                 <button
                   onClick={nextSlide}
-                  className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-transparent backdrop-blur-[5px] font-extrabold text-[20px] bg-opacity-5 text-[#ba7823] p-4 h-10 flex items-center justify-center rounded-full"
+                  className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-transparent backdrop-blur-[5px] font-extrabold text-[20px] bg-opacity-5 text-[#7a5515] p-4 h-10 flex items-center justify-center rounded-full"
                 >
                   &gt;
                 </button>
@@ -246,7 +246,7 @@ const CategoryNewsPage = () => {
                 <Link to={`/news/${encodeURIComponent(category)}/${item.id}`} key={item.id}>
                   <div className="bg-white rounded-lg overflow-hidden shadow-md relative">
                     {item.trending && (
-                      <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                      <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                     )}
                     <img src={item.image} alt={item.title} className="w-full object-top h-40 object-cover" />
                     <div className="p-4">
@@ -267,7 +267,7 @@ const CategoryNewsPage = () => {
             {mainStory.id && (
               <div onClick={() => navigate(`/news/${encodeURIComponent(category)}/${mainStory.id}`)} className="col-span-2 cursor-pointer group row-span-2 bg-white rounded-lg overflow-hidden shadow-md relative">
                 {mainStory.trending && (
-                  <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                  <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                 )}
                 <img src={mainStory.image} alt={mainStory.title} className="w-full h-96 object-top object-cover" />
                 <div className="p-4">
@@ -281,7 +281,7 @@ const CategoryNewsPage = () => {
               <Link to={`/news/${encodeURIComponent(category)}/${item.id}`} key={item.id}>
                 <div className="bg-white rounded-lg cursor-pointer group overflow-hidden shadow-md relative">
                   {item.trending && (
-                    <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                    <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                   )}
                   <img src={item.image} alt={item.title} className="w-full object-top h-40 object-cover" />
                   <div className="p-4">
@@ -294,13 +294,13 @@ const CategoryNewsPage = () => {
           </div>
           {currentCategoryData.length > 0 && (
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold lg:mt-4 text-gray-800 border-l-4 border-[#ba7823] pl-3">News</h2>
+              <h2 className="text-2xl md:text-3xl font-bold lg:mt-4 text-gray-800 border-l-4 border-[#7a5515] pl-3">News</h2>
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {currentCategoryData.map((item) => (
                   <Link to={`/news/${encodeURIComponent(category)}/${item.id}`} key={item.id}>
                     <div className="bg-white rounded-lg group cursor-pointer overflow-hidden shadow-md relative">
                       {item.trending && (
-                        <span className="absolute top-0 left-0 bg-[#ba7823] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                        <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                       )}
                       <img src={item.image} alt={item.title} className="w-full object-top h-44 object-cover" />
                       <div className="p-4">

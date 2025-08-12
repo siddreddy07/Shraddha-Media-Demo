@@ -62,7 +62,7 @@ const newsData = {
       { id: 16, title: "Fashion & Lifestyle 2", image: "https://via.placeholder.com/400x250", date: "5h ago", description: "Lifestyle tips and tricks." },
       { id: 17, title: "Fashion & Lifestyle 3", image: "https://via.placeholder.com/400x250", date: "7h ago", description: "Designer spotlight." },
     ],
-    "business/finance": [
+    "business & finance": [
       { id: 18, title: "Finance & Business 1", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Market updates." },
       { id: 19, title: "Finance & Business 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
       { id: 20, title: "Finance & Business 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },
@@ -434,7 +434,7 @@ const Navbar = () => {
             >
               &times;
             </button>
-            <h2 className="text-2xl hover:bg-[#b67522] font-bold text-center mb-6 text-[#7a5515]">
+            <h2 className="text-2xl font-bold text-center mb-6 text-[#7a5515]">
               Login
             </h2>
             <form className="space-y-5" onSubmit={handleSubmit}>

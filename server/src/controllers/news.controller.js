@@ -53,6 +53,8 @@ export const getArticleByCategory = async (req, res) => {
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 20;
 
+  console.log("Category : ",category)
+
   try {
     // Build filter
     const filter = category ? { category } : {};

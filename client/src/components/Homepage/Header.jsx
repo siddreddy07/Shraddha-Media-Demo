@@ -17,7 +17,7 @@ export default function NewsPage() {
     "movies & ott": "Movies & Ott",
     sports: "Sports",
     "fashion/lifestyle": "Fashion/Lifestyle",
-    "business & finance": "Business/Finance",
+    "business & finance": "Business & Finance",
   };
 
   // Collect all trending news items (up to 5)
@@ -82,12 +82,12 @@ export default function NewsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="h-full bg-gray-100">
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Top Stories */}
         {trendingNews.length > 0 ? (
-          <div className="grid md:grid-cols-3 gap-4 md:gap-6 bg-white p-4 rounded-lg shadow-md">
+          <div className="grid md:grid-cols-3 mt-4 gap-4 md:gap-6 bg-white p-4 rounded-lg shadow-md">
             {/* Main Story */}
             <div className="md:col-span-2">
               <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">Top Stories</h1>

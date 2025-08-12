@@ -7,7 +7,7 @@ const Homepage = () => {
      window.scrollTo(0, 0);
   },[])
   return (
-    <div className='h-screen'>
+    <div className='min-h-screen w-full'>
 
 
         <Header/>

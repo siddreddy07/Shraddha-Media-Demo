@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 // Main component for the news article page
@@ -102,6 +102,8 @@ const NewsArticlePage = () => {
     setIsExpanded(!isExpanded);
   };
 
+    const navigate = useNavigate()
+
   // Short version of the article text (700-800 characters)
   const shortText = currentarticle ? trimText(currentarticle.description, 800) : '';
 
@@ -130,7 +132,18 @@ const NewsArticlePage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main article section */}
           <div className="lg:col-span-2">
-             <h1 className='font-bold text-2xl'>Read Now</h1>
+             <h1 className='font-bold text-2xl mt-2'>Read Now</h1>
+             <h1
+      onClick={() => navigate(-1)}
+      className="text-[#7a5515] cursor-pointer"
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') navigate(-1)
+      }}
+    >
+      Back
+    </h1>
             <div className="bg-white mt-2 rounded-lg shadow-md overflow-hidden">
               <img
                 src={currentarticle.image}

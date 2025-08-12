@@ -31,7 +31,7 @@ const CategoryNewsPage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-     window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     const fetchNews = async () => {
       try {
         setLoading(true);
@@ -53,18 +53,18 @@ const CategoryNewsPage = () => {
   useEffect(() => {
     if (newsData.latest.length > 1) {
       const interval = setInterval(() => {
-        setCurrentSlide((prev) => (prev + 1) % 3);
+        setCurrentSlide((prev) => (prev + 1) % Math.min(newsData.latest.length - 1, 3));
       }, 5000);
       return () => clearInterval(interval);
     }
   }, [newsData.latest]);
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % 3);
+    setCurrentSlide((prev) => (prev + 1) % Math.min(newsData.latest.length - 1, 3));
   };
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + 3) % 3);
+    setCurrentSlide((prev) => (prev - 1 + Math.min(newsData.latest.length - 1, 3)) % Math.min(newsData.latest.length - 1, 3));
   };
 
   const handlePageChange = (newPage) => {
@@ -112,17 +112,19 @@ const CategoryNewsPage = () => {
         <div className="md:hidden">
           <div className='ring-1 ring-gray-300 group rounded-lg p-4 bg-white shadow-md'>
             {mainStory.id && (
-              <div className="bg-white rounded-lg overflow-hidden shadow-md mb-6 text-center relative">
-                {mainStory.trending && (
-                  <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
-                )}
-                <img src={mainStory.image} alt={mainStory.title} className="w-full group-hover:scale-110 object-top h-64 object-cover" />
-                <div className="p-4">
-                  <h2 className="text-xl font-semibold text-gray-800 mb-2">{mainStory.title}</h2>
-                  <p className="text-sm text-gray-600 line-clamp-3 text-start">{mainStory.description}</p>
-                  <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+              <Link to={`/news/${encodeURIComponent(category)}/${mainStory.id}`}>
+                <div className="bg-white rounded-lg overflow-hidden shadow-md mb-6 text-center relative">
+                  {mainStory.trending && (
+                    <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                  )}
+                  <img src={mainStory.image} alt={mainStory.title} className="w-full group-hover:scale-110 object-top h-64 object-cover" />
+                  <div className="p-4">
+                    <h2 className="text-xl font-semibold text-gray-800 text-start line-clamp-3 mb-2">{mainStory.title}</h2>
+                    <p className="text-sm text-gray-600 line-clamp-3 text-start">{mainStory.description}</p>
+                    <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+                  </div>
                 </div>
-              </div>
+              </Link>
             )}
 
             {newsData.latest.length > 1 && (
@@ -132,18 +134,20 @@ const CategoryNewsPage = () => {
                     className="flex transition-transform duration-500 ease-in-out"
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                   >
-                    {newsData.latest.slice(1, 4).map((item) => (
+                    {newsData.latest.slice(1, Math.min(newsData.latest.length, 4)).map((item) => (
                       <div key={item.id} className="w-full flex-shrink-0">
-                        <div className="bg-white rounded-lg overflow-hidden mx-2 relative">
-                          {item.trending && (
-                            <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
-                          )}
-                          <img src={item.image} alt={item.title} className="w-full h-40 object-cover" />
-                          <div className="p-4">
-                            <h3 className="text-lg font-semibold text-gray-800 text-clip line-clamp-2 mb-1">{item.title}</h3>
-                            <p className="text-xs text-gray-500">{timeAgo(item.date)}</p>
+                        <Link to={`/news/${encodeURIComponent(category)}/${item.id}`}>
+                          <div className="bg-white rounded-lg overflow-hidden mx-2 relative">
+                            {item.trending && (
+                              <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                            )}
+                            <img src={item.image} alt={item.title} className="w-full h-40 object-cover object-top" />
+                            <div className="p-4">
+                              <h3 className="text-lg font-semibold text-gray-800 text-clip line-clamp-2 mb-1">{item.title}</h3>
+                              <p className="text-xs text-gray-500">{timeAgo(item.date)}</p>
+                            </div>
                           </div>
-                        </div>
+                        </Link>
                       </div>
                     ))}
                   </div>
@@ -151,12 +155,14 @@ const CategoryNewsPage = () => {
                 <button
                   onClick={prevSlide}
                   className="absolute left-0 top-1/2 transform -translate-y-1/2 bg-transparent backdrop-blur-[10px] bg-opacity-5 text-black p-4 h-10 flex items-center justify-center rounded-full"
+                  aria-label="Previous slide"
                 >
                   &lt;
                 </button>
                 <button
                   onClick={nextSlide}
                   className="absolute right-0 top-1/2 transform -translate-y-1/2 h-10 flex items-center justify-center p-4 backdrop-blur-[10px] bg-opacity-5 text-black rounded-full"
+                  aria-label="Next slide"
                 >
                   &gt;
                 </button>
@@ -190,17 +196,19 @@ const CategoryNewsPage = () => {
         <div className="md:block hidden lg:hidden">
           <div className="grid ring-1 ring-gray-300 rounded-lg p-4 bg-white shadow-md grid-cols-1 gap-6">
             {mainStory.id && (
-              <div className="bg-white rounded-lg overflow-hidden shadow-md relative">
-                {mainStory.trending && (
-                  <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
-                )}
-                <img src={mainStory.image} alt={mainStory.title} className="w-full h-64 object-top object-cover" />
-                <div className="p-4">
-                  <h2 className="text-xl font-semibold text-gray-800 mb-2">{mainStory.title}</h2>
-                  <p className="text-sm text-gray-600">{mainStory.description}</p>
-                  <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+              <Link to={`/news/${encodeURIComponent(category)}/${mainStory.id}`}>
+                <div className="bg-white rounded-lg overflow-hidden shadow-md relative">
+                  {mainStory.trending && (
+                    <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                  )}
+                  <img src={mainStory.image} alt={mainStory.title} className="w-full h-64 object-top object-cover" />
+                  <div className="p-4">
+                    <h2 className="text-xl font-semibold text-gray-800 line-clamp-2 mb-2">{mainStory.title}</h2>
+                    <p className="text-sm line-clamp-3 text-gray-600">{mainStory.description}</p>
+                    <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+                  </div>
                 </div>
-              </div>
+              </Link>
             )}
             {newsData.latest.length > 1 && (
               <div className="relative">
@@ -209,18 +217,20 @@ const CategoryNewsPage = () => {
                     className="flex transition-transform duration-500 ease-in-out"
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                   >
-                    {newsData.latest.slice(1, 4).map((item) => (
+                    {newsData.latest.slice(1, Math.min(newsData.latest.length, 4)).map((item) => (
                       <div key={item.id} className="w-full flex-shrink-0">
-                        <div className="bg-white rounded-lg overflow-hidden mx-2 relative">
-                          {item.trending && (
-                            <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
-                          )}
-                          <img src={item.image} alt={item.title} className="w-full object-top h-40 object-cover" />
-                          <div className="p-4">
-                            <h3 className="text-lg font-semibold text-gray-800 text-clip line-clamp-3 mb-1">{item.title}</h3>
-                            <p className="text-xs text-gray-500">{timeAgo(item.date)}</p>
+                        <Link to={`/news/${encodeURIComponent(category)}/${item.id}`}>
+                          <div className="bg-white rounded-lg overflow-hidden mx-2 relative">
+                            {item.trending && (
+                              <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                            )}
+                            <img src={item.image} alt={item.title} className="w-full h-40 object-cover object-top" />
+                            <div className="p-4">
+                              <h3 className="text-lg font-semibold text-gray-800 text-clip line-clamp-3 mb-1">{item.title}</h3>
+                              <p className="text-xs text-gray-500">{timeAgo(item.date)}</p>
+                            </div>
                           </div>
-                        </div>
+                        </Link>
                       </div>
                     ))}
                   </div>
@@ -228,12 +238,14 @@ const CategoryNewsPage = () => {
                 <button
                   onClick={prevSlide}
                   className="absolute left-0 top-1/2 transform -translate-y-1/2 bg-transparent backdrop-blur-[10px] bg-opacity-5 text-black p-4 h-10 flex items-center justify-center rounded-full"
+                  aria-label="Previous slide"
                 >
                   &lt;
                 </button>
                 <button
                   onClick={nextSlide}
-                  className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-transparent backdrop-blur-[5px] font-extrabold text-[20px] bg-opacity-5 text-[#7a5515] p-4 h-10 flex items-center justify-center rounded-full"
+                  className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-transparent backdrop-blur-[10px] bg-opacity-5 text-black p-4 h-10 flex items-center justify-center rounded-full"
+                  aria-label="Next slide"
                 >
                   &gt;
                 </button>
@@ -250,7 +262,7 @@ const CategoryNewsPage = () => {
                     )}
                     <img src={item.image} alt={item.title} className="w-full object-top h-40 object-cover" />
                     <div className="p-4">
-                      <h3 className="text-lg font-semibold text-gray-800 mb-1 text-clip line-clamp-2">{item.title}</h3>
+                      <h3 className="text-lg font-semibold text-gray-800 mb-1 text-clip text- line-clamp-2">{item.title}</h3>
                       <p className="text-sm text-gray-600 line-clamp-1 text-clip">{item.description}</p>
                       <p className="text-xs text-gray-500 mt-1">{timeAgo(item.date)}</p>
                     </div>
@@ -263,7 +275,7 @@ const CategoryNewsPage = () => {
 
         {/* Desktop Layout (lg and above) */}
         <div className="hidden lg:block">
-          <div className="grid grid cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {mainStory.id && (
               <div onClick={() => navigate(`/news/${encodeURIComponent(category)}/${mainStory.id}`)} className="col-span-2 cursor-pointer group row-span-2 bg-white rounded-lg overflow-hidden shadow-md relative">
                 {mainStory.trending && (
@@ -271,26 +283,30 @@ const CategoryNewsPage = () => {
                 )}
                 <img src={mainStory.image} alt={mainStory.title} className="w-full h-96 object-top object-cover" />
                 <div className="p-4">
-                  <h2 className="text-2xl line clamp-2 font-semibold text-gray-800 mb-2 group-hover:underline">{mainStory.title}</h2>
+                  <h2 className="text-2xl line clamp-2 font-semibold line-clamp-2 text-gray-800 mb-2 group-hover:underline">{mainStory.title}</h2>
                   <p className="text-sm text-gray-600 line-clamp-2">{mainStory.description}</p>
                   <p className="text-xs line-clamp-4 text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
                 </div>
               </div>
             )}
-            {newsData.latest.slice(1, 4).map((item) => (
-              <Link to={`/news/${encodeURIComponent(category)}/${item.id}`} key={item.id}>
-                <div className="bg-white rounded-lg cursor-pointer group overflow-hidden shadow-md relative">
-                  {item.trending && (
-                    <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
-                  )}
-                  <img src={item.image} alt={item.title} className="w-full object-top h-40 object-cover" />
-                  <div className="p-4">
-                    <h3 className="text-lg font-semibold group-hover:underline text-gray-800 mb-1">{item.title}</h3>
-                    <p className="text-xs text-gray-500">{timeAgo(item.date)}</p>
-                  </div>
-                </div>
-              </Link>
-            ))}
+            {newsData.latest.length > 1 && (
+              <div className="col-span-1">
+                {newsData.latest.slice(1, Math.min(newsData.latest.length, 4)).map((item) => (
+                  <Link to={`/news/${encodeURIComponent(category)}/${item.id}`} key={item.id}>
+                    <div className="bg-white rounded-lg cursor-pointer group overflow-hidden shadow-md relative mb-4">
+                      {item.trending && (
+                        <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
+                      )}
+                      <img src={item.image} alt={item.title} className="w-full h-40 object-cover object-top" />
+                      <div className="p-4">
+                        <h3 className="text-lg font-semibold group-hover:underline text-gray-800 mb-1">{item.title}</h3>
+                        <p className="text-xs text-gray-500">{timeAgo(item.date)}</p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
           {currentCategoryData.length > 0 && (
             <div>
@@ -304,7 +320,7 @@ const CategoryNewsPage = () => {
                       )}
                       <img src={item.image} alt={item.title} className="w-full object-top h-44 object-cover" />
                       <div className="p-4">
-                        <h3 className="text-lg font-semibold line-clamp-2 text-clip group-hover:underline text-gray-800 mb-1">{item.title}</h3>
+                        <h3 className="text-lg font-semibold line-clamp-2 text-start group-hover:underline text-gray-800 mb-1">{item.title}</h3>
                         <p className="text-sm text-gray-600 line-clamp-1">{item.description}</p>
                         <p className="text-xs text-gray-500 mt-1">{timeAgo(item.date)}</p>
                       </div>

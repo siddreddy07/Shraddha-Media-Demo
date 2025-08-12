@@ -99,7 +99,7 @@ const CategoryNewsPage = () => {
   }
 
   return (
-    <div className="min-h-screen md:px-16 p-0 lg:p-0">
+    <div className="min-h-screen mt-4 md:px-16 p-0 lg:p-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">{displayCategory.toUpperCase()}</h1>
         <p className="text-gray-600 mb-6">
@@ -282,10 +282,10 @@ const CategoryNewsPage = () => {
                   <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                 )}
                 <img src={mainStory.image} alt={mainStory.title} className="w-full h-96 object-top object-cover" />
-                <div className="p-4">
-                  <h2 className="text-2xl line clamp-2 font-semibold line-clamp-2 text-gray-800 mb-2 group-hover:underline">{mainStory.title}</h2>
-                  <p className="text-sm text-gray-600 line-clamp-2">{mainStory.description}</p>
-                  <p className="text-xs line-clamp-4 text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+                <div className="p-4 flex flex-col items-start justify-between">
+                  <h2 className="text-2xl line clamp-2 font-semibold line-clamp-3 text-gray-800 mb-2 group-hover:underline">{mainStory.title}</h2>
+                  <p className="text-sm text-gray-600 line-clamp-18">{mainStory.description}</p>
+                  <p className="text-xs line-clamp-4 absolute mb-4 bottom-0 text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
                 </div>
               </div>
             )}

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
@@ -15,6 +15,10 @@ const NewsletterCMS = () => {
   });
 
   const navigate = useNavigate()
+
+  useEffect(()=>{
+    window.scrollTo(0, 0);
+  },[])
 
   // Store selected file
   const [selectedFile, setSelectedFile] = useState(null);
@@ -136,12 +140,12 @@ const NewsletterCMS = () => {
   };
 
   return (
-    <div className="min-h-screen lg:px-20 xl:px-28 bg-gradient-to-br from-gray-50 to-gray-100 flex">
+    <div className="min-h-screen mt-6 lg:px-20 xl:px-28 bg-gradient-to-br from-gray-50 to-gray-100 flex">
       {/* Main content area */}
       <main className="flex-1 p-6">
         <header className="bg-white shadow-md p-4 rounded-lg mb-6 flex justify-between items-center">
           <h1 className="text-3xl font-bold text-gray-800">News CMS</h1>
-            <button onClick={()=> navigate(`/dashboard/${encodeURIComponent('news/politics')}`) } className='cursor-pointer rounded-xl px-2 text-[#7a5515] hover:text-[#7a5515] hover:bg-white hover:border-2 hover:border-[#7a5515]'>Dashboard</button>
+            <button onClick={()=> navigate(`/dashboard/${encodeURIComponent('news/politics')}`) } className='cursor-pointer rounded-xl px-2 text-[#7a5515] hover:bg-transparent hover:border-2 hover:border-[#7a5515]'>Dashboard</button>
           <div className="text-gray-600 md:block hidden text-sm">
             Last updated: {new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
           </div>

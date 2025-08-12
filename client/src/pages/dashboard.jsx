@@ -152,41 +152,53 @@ const Dashboard = () => {
             </Link>
           ))}
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-52 md:grid-cols-3 md:gap-40 lg:grid-cols-4 lg:gap-32">
+        <div className="
+  grid 
+  grid-cols-2 
+  sm:grid-cols-3 
+  md:grid-cols-4 
+  gap-4 
+  sm:gap-6 
+  md:gap-8 
+  lg:gap-10 
+  xl:gap-8
+">
+
           {newsItems.length > 0 ? (
             newsItems.map((news) => (
               <div
-                key={news._id}
-                className="bg-white rounded-lg shadow-sm w-44 md:w-80 overflow-hidden hover:shadow-md transition-shadow duration-200"
-              >
-                <img src={news.image} alt={news.title} className="w-full h-32 object-cover" />
-                <div className="p-3">
-                  <h3 className="text-base font-semibold text-gray-800 truncate">{news.title}</h3>
-                  <p className="text-xs text-gray-500 mt-1">
-                    {news.createdAt ? new Date(news.createdAt).toLocaleDateString() : 'Recent'}
-                  </p>
-                  <p className="text-xs text-gray-600 mt-1 line-clamp-2">{news.description}</p>
-                  <div className="flex justify-between items-center mt-2">
-                    <span className="text-xs text-gray-400 capitalize">{news.category}</span>
-                    {news.trending && (
-                      <span className="text-xs bg-[#7a5515] text-white px-1.5 py-0.5 rounded-full">Trending</span>
-                    )}
-                  </div>
-                  <div className="flex justify-between mt-2">
-                    <button onClick={() => openEditModal(news)} className="p-1 text-[#7a5515] cursor-pointer" title="Edit">
-                      <Edit size={16} />
-                    </button>
-                    <button onClick={() => openDeleteModal(news)} className="p-1 text-red-600 cursor-pointer" title="Delete">
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                </div>
-              </div>
+  key={news._id}
+  className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200 min-w-0 max-w-full"
+>
+  <img src={news.image} alt={news.title} className="w-full h-32 object-cover" />
+  <div className="p-3">
+    <h3 className="text-base font-semibold text-gray-800 truncate">{news.title}</h3>
+    <p className="text-xs text-gray-500 mt-1">
+      {news.createdAt ? new Date(news.createdAt).toLocaleDateString() : 'Recent'}
+    </p>
+    <p className="text-xs text-gray-600 mt-1 line-clamp-2">{news.description}</p>
+    <div className="flex justify-between items-center mt-2">
+      <span className="text-xs text-gray-400 capitalize">{news.category}</span>
+      {news.trending && (
+        <span className="text-xs bg-[#7a5515] text-white px-1.5 py-0.5 rounded-full">Trending</span>
+      )}
+    </div>
+    <div className="flex justify-between mt-2">
+      <button onClick={() => openEditModal(news)} className="p-1 text-[#7a5515] cursor-pointer" title="Edit">
+        <Edit size={16} />
+      </button>
+      <button onClick={() => openDeleteModal(news)} className="p-1 text-red-600 cursor-pointer" title="Delete">
+        <Trash2 size={16} />
+      </button>
+    </div>
+  </div>
+</div>
+
             ))
           ) : (
             <p className="text-gray-600 col-span-full text-center text-sm">
               No news for {activeCategory}.{' '}
-              <Link to="/cms" className="underline text-[#7a5515] hover:text-zinc-100">
+              <Link to="/news/cms" className="underline text-[#7a5515] hover:text-zinc-800">
                 Go to CMS to add
               </Link>
             </p>
@@ -311,10 +323,10 @@ const Dashboard = () => {
             <p className="text-gray-700 text-center mb-6">Are you sure you want to delete "{currentNews.title}"?</p>
             {error && <p className="text-red-600 text-sm text-center mb-4">{error}</p>}
             <div className="flex space-x-4">
-              <button onClick={handleDelete} className="w-full py-2 rounded-lg bg-[#7a5515] text-white font-semibold hover:bg-[#b67522]">
+              <button onClick={handleDelete} className="w-full py-2 rounded-lg bg-[#7a5515] text-white hover:text-white cursor-pointer font-semibold hover:bg-red-600">
                 Yes
               </button>
-              <button onClick={closeModal} className="w-full py-2 rounded-lg bg-[#7a5515] text-gray-700 font-semibold hover:bg-[#b67522]">
+              <button onClick={closeModal} className="w-full py-2 rounded-lg bg-[#7a5515] text-zinc-100 font-semibold cursor-pointer hover:bg-[#b67522]">
                 No
               </button>
             </div>

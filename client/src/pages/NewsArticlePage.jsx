@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { ChevronFirst } from 'lucide-react';
 
 // Main component for the news article page
 const NewsArticlePage = () => {
@@ -132,8 +133,7 @@ const NewsArticlePage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main article section */}
           <div className="lg:col-span-2">
-             <h1 className='font-bold text-2xl mt-2'>Read Now</h1>
-             <h1
+             <div className='font-bold text-[18px] md:text-lg xl:text-2xl flex items-center gap-2 text-2xl mt-8'> <h1
       onClick={() => navigate(-1)}
       className="text-[#7a5515] cursor-pointer"
       role="button"
@@ -142,13 +142,14 @@ const NewsArticlePage = () => {
         if (e.key === 'Enter') navigate(-1)
       }}
     >
-      Back
-    </h1>
+    Back
+    </h1>  | Read Now </div>
+             
             <div className="bg-white mt-2 rounded-lg shadow-md overflow-hidden">
               <img
                 src={currentarticle.image}
                 alt={currentarticle.title}
-                className="w-full h-44 md:h-64 object-cover"
+                className="w-full h-44 md:h-72 object-top object-cover"
               />
               <div className="p-6">
                 <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
@@ -172,7 +173,7 @@ const NewsArticlePage = () => {
 
           {/* Sidebar for previous articles */}
           <div className="lg:col-span-1">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800 md:mt-2 -mt-2 mb-1 md:mb-2">More Articles</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 xl:mt-8 -mt-2 mb-1 md:mb-2">More Articles</h2>
             {previousArticles.length > 0 ? (
               <div className="grid lg:grid-cols-1 grid-cols-1 sm:grid-cols-2 gap-4">
                 {previousArticles.map((article) => (
@@ -186,7 +187,7 @@ const NewsArticlePage = () => {
                         <img
                           src={article.image}
                           alt={article.title}
-                          className="w-full group-hover:scale-105 transition-all ease-in-out duration-500 h-full object-cover"
+                          className="w-full group-hover:scale-105 transition-all ease-in-out duration-500 xl:object-top h-full object-cover"
                         />
                       </div>
                       <div className="p-4">

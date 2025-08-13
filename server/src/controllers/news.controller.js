@@ -260,64 +260,47 @@ export const deleteArticle = async (req, res) => {
 
 export const getLatestTrendingAndOthers = async (req, res) => {
   try {
-    const categories = [
-      "news/politics",
-      "movies & ott",
-      "sports",
-      "fashion/lifestyle",
-      "business & finance"
-    ];
 
-    const result = {};
+    // ---------- 1️⃣ Get top 4 latest trending news ----------
+    let trendingNews = await News.find({ trending: true })
+      .sort({ createdAt: -1 })
+      .limit(4)
+      .select('title description image category trending createdAt');
 
-    for (const category of categories) {
-      const trendingNews = await News.findOne({ category, trending: true })
-        .sort({ createdAt: -1 })
+    // Collect IDs to exclude from non-trending
+    const trendingIds = trendingNews.map(n => n._id);
+
+    // ---------- 2️⃣ Get all categories ----------
+    const categories = await News.distinct('category');
+
+    // ---------- 3️⃣ For each category, get top 4 non-trending fresh news ----------
+    const nonTrendingByCategory = {};
+    for (let category of categories) {
+      const news = await News.find({
+        trending: false,
+        category,
+        _id: { $nin: trendingIds } // exclude latest trending
+      })
+        .sort({ createdAt: -1 }) // recent first
+        .limit(4)
         .select('title description image category trending createdAt');
 
-      const countNonTrending = await News.countDocuments({ category, trending: false });
-
-      let nonTrendingNews;
-
-      if (countNonTrending > 0) {
-        if (countNonTrending <= 3) {
-          nonTrendingNews = await News.find({ category, trending: false })
-            .sort({ createdAt: -1 })
-            .select('title description image category trending createdAt');
-        } else {
-          nonTrendingNews = await News.find({ category, trending: false })
-            .sort({ createdAt: -1 })
-            .limit(3)
-            .select('title description image category trending createdAt');
-        }
-      } else {
-        const excludeId = trendingNews ? trendingNews._id : null;
-
-        const filter = { category };
-        if (excludeId) filter._id = { $ne: excludeId };
-
-        nonTrendingNews = await News.find(filter)
-          .sort({ createdAt: -1 })
-          .limit(3)
-          .select('title description image category trending createdAt');
-      }
-
-      result[category] = {
-        trending: trendingNews || null,
-        nonTrending: nonTrendingNews || [],
-      };
+      nonTrendingByCategory[category] = news;
     }
 
     res.json({
       success: true,
-      data: result,
+      trendingNews,
+      nonTrendingByCategory
     });
-
   } catch (error) {
-    console.error('Error fetching news:', error);
+    console.error('Error fetching news dashboard:', error);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 };
+
+
+
 
 
 

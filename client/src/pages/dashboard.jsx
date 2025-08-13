@@ -145,7 +145,7 @@ const Dashboard = () => {
               to={`/dashboard/${encodeURIComponent(cat)}`}
               onClick={() => dashboardcategory(cat)}
               className={`px-3 py-1 rounded-full text-sm font-medium capitalize transition-colors duration-200 ${
-                activeCategory === cat ? 'hover:bg-[#7a5515] text-[#7a5515] border-[#7a5515] border-2' : 'bg-gray-200 text-gray-700 hover:bg-[#7a5515] hover:text-white'
+                activeCategory === cat ? 'hover:bg-[#7a5515] text-[#7a5515] hover:text-white border-[#7a5515] border-2' : 'bg-gray-200 text-gray-700 hover:bg-[#7a5515] hover:text-white'
               }`}
             >
               {cat}

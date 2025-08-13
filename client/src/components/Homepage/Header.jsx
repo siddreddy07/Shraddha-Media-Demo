@@ -21,12 +21,7 @@ export default function NewsPage() {
   };
 
   // Collect all trending news items (up to 5)
-  const trendingNews = Object.keys(news?.data || {}).reduce((acc, category) => {
-    if (news.data[category]?.trending) {
-      return [...acc, { ...news.data[category].trending, category }];
-    }
-    return acc;
-  }, []).slice(0, 5);
+  const trendingNews = news?.trendingNews?.slice(0, 5) || [];
 
   const renderCategory = (categoryKey, articles) => {
     const displayName = categoryDisplayNames[categoryKey] || categoryKey.charAt(0).toUpperCase() + categoryKey.slice(1);
@@ -45,21 +40,33 @@ export default function NewsPage() {
 
     return (
       <div className="mt-8">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-amber-800 pl-3">{displayName}</h2>
+        <div className="flex justify-between items-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-amber-800 pl-3">
+            {displayName}
+          </h2>
+          {articles.length > 4 && (
+            <button
+              className="text-sm text-amber-800 hover:underline"
+              onClick={() => navigate(`/${encodeURIComponent(categoryKey)}`)}
+            >
+              Show More
+            </button>
+          )}
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {articles.slice(0, 3).map((article) => (
             <div
               key={article._id}
               className="bg-white rounded-lg mt-2 overflow-hidden group shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer"
-              onClick={() => navigate(`/news/${encodeURIComponent(article.category)}/${article._id}`)}
-            > 
-            <div className="w-full h-28 md:h-44 overflow-hidden">
-              <img
-                src={article.image}
-                alt={article.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ease-linear hover:scale-105"
-              />
-            </div>
+              onClick={() => navigate(`/news/${encodeURIComponent(categoryKey)}/${article._id}`)}
+            >
+              <div className="w-full h-28 md:h-44 overflow-hidden">
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ease-linear hover:scale-105"
+                />
+              </div>
               <div className="p-2">
                 <h4 className="text-[12px] md:text-md group-hover:underline lg:text-lg font-semibold text-gray-800 line-clamp-2 text-clip mb-2">
                   {article.title}
@@ -77,7 +84,7 @@ export default function NewsPage() {
   };
 
   // If news is not yet loaded, show loading state
-  if (!news?.data) {
+  if (!news?.trendingNews && !news?.nonTrendingByCategory) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
@@ -116,7 +123,7 @@ export default function NewsPage() {
                 <div key={story._id}>
                   <div
                     className="flex gap-3 group cursor-pointer justify-between"
-                    onClick={() => navigate(`/news/${story.category}/${story._id}`)}
+                    onClick={() => navigate(`/news/${encodeURIComponent(story.category)}/${story._id}`)}
                   >
                     {/* Image - hidden on md (tablet), visible on mobile & lg+ */}
                     <div className="block md:hidden lg:block flex-shrink-0 w-32 group lg:w-32 h-20 lg:h-28 overflow-hidden rounded-md">
@@ -154,11 +161,9 @@ export default function NewsPage() {
 
         {/* Categories */}
         {Object.keys(categoryDisplayNames).map((categoryKey) => (
-          renderCategory(categoryKey, news.data[categoryKey]?.nonTrending || [])
+          renderCategory(categoryKey, news.nonTrendingByCategory?.[categoryKey] || [])
         ))}
       </div>
-
-
     </div>
   );
 }

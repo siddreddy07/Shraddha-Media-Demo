@@ -284,8 +284,8 @@ const CategoryNewsPage = () => {
                 <img src={mainStory.image} alt={mainStory.title} className="w-full h-96 object-top object-cover" />
                 <div className="p-4 flex flex-col items-start justify-between">
                   <h2 className="text-2xl line clamp-2 font-semibold line-clamp-3 text-gray-800 mb-2 group-hover:underline">{mainStory.title}</h2>
-                  <p className="text-sm text-gray-600 line-clamp-18">{mainStory.description}</p>
-                  <p className="text-xs line-clamp-4 absolute mb-4 bottom-0 text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+                  <p className="text-sm text-gray-600 line-clamp-16">{mainStory.description}</p>
+                  <p className="text-xs line-clamp-4 mb-4 bottom-0 text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
                 </div>
               </div>
             )}

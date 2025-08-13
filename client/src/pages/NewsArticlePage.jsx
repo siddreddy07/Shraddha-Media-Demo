@@ -148,7 +148,7 @@ const NewsArticlePage = () => {
               <img
                 src={currentarticle.image}
                 alt={currentarticle.title}
-                className="w-full h-96 object-cover"
+                className="w-full h-44 md:h-64 object-cover"
               />
               <div className="p-6">
                 <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
@@ -156,7 +156,7 @@ const NewsArticlePage = () => {
                 </h1>
                 <p className="text-xs text-gray-500 mb-4">Published: {currentarticle.date}</p>
                 <div className="space-y-4">
-                  <p className="text-gray-600">{isExpanded ? fullText : shortText}</p>
+                  <p className="text-gray-600 text-start">{isExpanded ? fullText : shortText}</p>
                   {showReadMore && (
                     <button
                       onClick={toggleExpand}
@@ -172,7 +172,7 @@ const NewsArticlePage = () => {
 
           {/* Sidebar for previous articles */}
           <div className="lg:col-span-1">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-2">More Articles</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 md:mt-2 -mt-2 mb-1 md:mb-2">More Articles</h2>
             {previousArticles.length > 0 ? (
               <div className="grid lg:grid-cols-1 grid-cols-1 sm:grid-cols-2 gap-4">
                 {previousArticles.map((article) => (

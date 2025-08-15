@@ -74,7 +74,7 @@ export default function NewsPage() {
                 </h4>
                 <div className="text-sm text-gray-600 line-clamp-2 mb-2 article-content" dangerouslySetInnerHTML={{ __html: article.description }}></div>
                 <div className="flex items-center justify-between w-full">
-                <p className="text-sm sm:text-xs text-gray-500">
+                <p className="text-[10px] sm:text-xs text-gray-500">
                   {article.date || new Date(article.createdAt).toLocaleDateString()}
                 </p>
                 <p className="text-[10px] sm:text-xs font-semibold text-[#7a5515]">~ {article?.user_id?.username}</p>
@@ -150,7 +150,7 @@ export default function NewsPage() {
                       </h3>
                       <div className="text-[12px] text-gray-600 line-clamp-2 mb-1 article-content" dangerouslySetInnerHTML={{ __html: story.description }}></div>
                         <div className="flex items-center justify-between w-full">
-                      <p className="text-xs text-gray-500">
+                      <p className="text-[12px] text-gray-500">
                         {story.date || new Date(story.createdAt).toLocaleDateString()}
                       </p>
                       <p className="text-[10px] font-semibold text-[#7a5515]">~ {story?.user_id?.username}</p>

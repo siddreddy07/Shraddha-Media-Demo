@@ -20,6 +20,7 @@ export default function NewsPage() {
     "business & finance": "Business & Finance",
   };
 
+
   // Collect all trending news items (up to 5)
   const trendingNews = news?.trendingNews?.slice(0, 5) || [];
 
@@ -44,9 +45,9 @@ export default function NewsPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-amber-800 pl-3">
             {displayName}
           </h2>
-          {articles.length > 4 && (
+          {articles.length > 3 && (
             <button
-              className="text-sm text-amber-800 hover:underline"
+              className="text-sm cursor-pointer text-amber-800 hover:underline"
               onClick={() => navigate(`/${encodeURIComponent(categoryKey)}`)}
             >
               Show More
@@ -71,10 +72,13 @@ export default function NewsPage() {
                 <h4 className="text-[12px] md:text-md group-hover:underline lg:text-lg font-semibold text-gray-800 line-clamp-2 text-clip mb-2">
                   {article.title}
                 </h4>
-                <p className="text-sm text-gray-600 line-clamp-2 mb-2">{article.description}</p>
-                <p className="text-[10px] sm:text-xs text-gray-500">
+                <div className="text-sm text-gray-600 line-clamp-2 mb-2 article-content" dangerouslySetInnerHTML={{ __html: article.description }}></div>
+                <div className="flex items-center justify-between w-full">
+                <p className="text-sm sm:text-xs text-gray-500">
                   {article.date || new Date(article.createdAt).toLocaleDateString()}
                 </p>
+                <p className="text-[10px] sm:text-xs font-semibold text-[#7a5515]">~ {article?.user_id?.username}</p>
+                </div>
               </div>
             </div>
           ))}
@@ -109,12 +113,17 @@ export default function NewsPage() {
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4 rounded-b-lg">
                   <h2 className="text-xl md:text-2xl font-bold text-white">{trendingNews[0].title}</h2>
-                  <p className="text-sm text-gray-200">
+                  
+                  <div className="flex items-center justify-between w-full">
+                    <p className="text-sm text-gray-200">
                     {trendingNews[0].date || new Date(trendingNews[0].createdAt).toLocaleDateString()}
                   </p>
+                      <p className="text-xs font-bold text-gray-200">~ {trendingNews[0]?.user_id?.username}</p>
+                    
+                  </div>
                 </div>
               </div>
-              <p className="mt-3 text-sm text-gray-600 line-clamp-2">{trendingNews[0].description}</p>
+              <div className="mt-3 text-sm text-gray-600 line-clamp-2 article-content" dangerouslySetInnerHTML={{ __html: trendingNews[0].description }}></div>
             </div>
 
             {/* Smaller Stories */}
@@ -126,7 +135,7 @@ export default function NewsPage() {
                     onClick={() => navigate(`/news/${encodeURIComponent(story.category)}/${story._id}`)}
                   >
                     {/* Image - hidden on md (tablet), visible on mobile & lg+ */}
-                    <div className="block md:hidden lg:block flex-shrink-0 w-32 group lg:w-32 h-20 lg:h-28 overflow-hidden rounded-md">
+                    <div className="block md:hidden mt-4 lg:block flex-shrink-0 w-32 group lg:w-32 h-20 lg:h-28 overflow-hidden rounded-md">
                       <img
                         src={story.image}
                         alt={story.title}
@@ -136,13 +145,16 @@ export default function NewsPage() {
 
                     {/* Text */}
                     <div className="flex flex-col justify-between p-1 flex-1">
-                      <h3 className="text-sm md:text-base group-hover:underline font-semibold text-gray-800 line-clamp-2">
+                      <h3 className="text-[12px] md:text-[16px] mt-2 group-hover:underline font-semibold text-gray-800 line-clamp-2">
                         {story.title}
                       </h3>
-                      <p className="text-sm text-gray-600 line-clamp-2 mb-1">{story.description}</p>
+                      <div className="text-[12px] text-gray-600 line-clamp-2 mb-1 article-content" dangerouslySetInnerHTML={{ __html: story.description }}></div>
+                        <div className="flex items-center justify-between w-full">
                       <p className="text-xs text-gray-500">
                         {story.date || new Date(story.createdAt).toLocaleDateString()}
                       </p>
+                      <p className="text-[10px] font-semibold text-[#7a5515]">~ {story?.user_id?.username}</p>
+                        </div>
                     </div>
                   </div>
 

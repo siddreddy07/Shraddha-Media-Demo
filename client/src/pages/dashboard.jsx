@@ -3,9 +3,11 @@ import { useParams, Link } from 'react-router-dom';
 import { AuthContext } from '../contextapi/AuthContext.jsx';
 import axios from 'axios';
 import { Trash2, Edit } from 'lucide-react';
+import RichTextEditor from '../components/RichTexteditor.jsx';
+import 'react-quill/dist/quill.snow.css';
 
 const Dashboard = () => {
-  const { isAuth, news,editSubmit,deleteArticle, dashboardcategory } = useContext(AuthContext);
+  const { isAuth, news, editSubmit, deleteArticle, dashboardcategory } = useContext(AuthContext);
   const { category } = useParams();
   const validCategories = ['news/politics', 'movies & ott', 'sports', 'fashion/lifestyle', 'business & finance'];
   const activeCategory = validCategories.includes(category) ? category : 'news/politics';
@@ -79,17 +81,20 @@ const Dashboard = () => {
     }
   };
 
+  const handleDescriptionChange = (html) => {
+    setForm((prev) => ({ ...prev, description: html }));
+  };
+
   const handleEditSubmit = async (e) => {
     e.preventDefault();
-    if (!form.title || (!form.image && !form.file) || !form.description || !form.category) {
+    const isDescriptionEmpty = form.description.replace(/<[^>]+>/g, '').trim() === '';
+    if (!form.title || (!form.image && !form.file) || isDescriptionEmpty || !form.category) {
       setError('Please fill in all fields.');
       return;
     }
     if (fileError) {
       return;
     }
-
-    console.log(currentNews._id)
 
     try {
       const formData = new FormData();
@@ -101,7 +106,7 @@ const Dashboard = () => {
       formData.append('category', form.category.toLowerCase());
       if (form.file) formData.append('file', form.file);
 
-      await editSubmit(currentNews._id,formData)
+      await editSubmit(currentNews._id, formData);
 
       setNewsItems((prev) =>
         prev.map((item) =>
@@ -112,7 +117,8 @@ const Dashboard = () => {
       );
       closeModal();
     } catch (err) {
-      console.log('Failed to update news.',err.message);
+      console.log('Failed to update news.', err.message);
+      setError('Failed to update news.');
     }
   };
 
@@ -152,48 +158,36 @@ const Dashboard = () => {
             </Link>
           ))}
         </div>
-        <div className="
-  grid 
-  grid-cols-2 
-  sm:grid-cols-3 
-  md:grid-cols-4 
-  gap-4 
-  sm:gap-6 
-  md:gap-8 
-  lg:gap-10 
-  xl:gap-8
-">
-
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 lg:gap-10 xl:gap-8">
           {newsItems.length > 0 ? (
             newsItems.map((news) => (
               <div
-  key={news._id}
-  className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200 min-w-0 max-w-full"
->
-  <img src={news.image} alt={news.title} className="w-full h-32 object-cover" />
-  <div className="p-3">
-    <h3 className="text-base font-semibold text-gray-800 truncate">{news.title}</h3>
-    <p className="text-xs text-gray-500 mt-1">
-      {news.createdAt ? new Date(news.createdAt).toLocaleDateString() : 'Recent'}
-    </p>
-    <p className="text-xs text-gray-600 mt-1 line-clamp-2">{news.description}</p>
-    <div className="flex justify-between items-center mt-2">
-      <span className="text-xs text-gray-400 capitalize">{news.category}</span>
-      {news.trending && (
-        <span className="text-xs bg-[#7a5515] text-white px-1.5 py-0.5 rounded-full">Trending</span>
-      )}
-    </div>
-    <div className="flex justify-between mt-2">
-      <button onClick={() => openEditModal(news)} className="p-1 text-[#7a5515] cursor-pointer" title="Edit">
-        <Edit size={16} />
-      </button>
-      <button onClick={() => openDeleteModal(news)} className="p-1 text-red-600 cursor-pointer" title="Delete">
-        <Trash2 size={16} />
-      </button>
-    </div>
-  </div>
-</div>
-
+                key={news._id}
+                className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200 min-w-0 max-w-full"
+              >
+                <img src={news.image} alt={news.title} className="w-full h-32 object-cover" />
+                <div className="p-3">
+                  <h3 className="text-base font-semibold text-gray-800 truncate">{news.title}</h3>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {news.createdAt ? new Date(news.createdAt).toLocaleDateString() : 'Recent'}
+                  </p>
+                  <p className="text-xs text-gray-600 mt-1 line-clamp-2">{news.description.replace(/<[^>]+>/g, '')}</p>
+                  <div className="flex justify-between items-center mt-2">
+                    <span className="text-xs text-gray-400 capitalize">{news.category}</span>
+                    {news.trending && (
+                      <span className="text-xs bg-[#7a5515] text-white px-1.5 py-0.5 rounded-full">Trending</span>
+                    )}
+                  </div>
+                  <div className="flex justify-between mt-2">
+                    <button onClick={() => openEditModal(news)} className="p-1 text-[#7a5515] cursor-pointer" title="Edit">
+                      <Edit size={16} />
+                    </button>
+                    <button onClick={() => openDeleteModal(news)} className="p-1 text-red-600 cursor-pointer" title="Delete">
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
             ))
           ) : (
             <p className="text-gray-600 col-span-full text-center text-sm">
@@ -215,7 +209,7 @@ const Dashboard = () => {
             <button className="absolute top-2 right-2 text-gray-400 hover:text-[#7a5515] text-xl font-bold" onClick={closeModal}>
               &times;
             </button>
-            <h2 className="text-xl font-bold text-center mb-4 text-text-[#7a5515]">Edit News Item</h2>
+            <h2 className="text-xl font-bold text-center mb-4 text-[#7a5515]">Edit News Item</h2>
             {(form.image || form.file) && (
               <div className="flex justify-center mb-4">
                 <img
@@ -257,14 +251,9 @@ const Dashboard = () => {
                 />
                 {fileError && <p className="text-red-500 text-sm">{fileError}</p>}
               </div>
-              <textarea
-                name="description"
-                placeholder="Description"
+              <RichTextEditor
                 value={form.description}
-                onChange={handleChange}
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
-                rows="3"
-                required
+                onChange={handleDescriptionChange}
               />
               <div className="flex items-center">
                 <input
@@ -293,7 +282,7 @@ const Dashboard = () => {
               <div className="flex space-x-4">
                 <button
                   type="submit"
-                  className="w-full py-2 rounded-lg bg-[#7a5515] text-white font-semibold hover:bg-[#7a5515]"
+                  className="w-full py-2 rounded-lg bg-[#7a5515] text-white font-semibold hover:bg-[#b67522]"
                 >
                   Save
                 </button>

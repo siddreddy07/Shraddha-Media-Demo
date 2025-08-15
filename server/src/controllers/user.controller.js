@@ -129,7 +129,9 @@ export const addnewsArticle = async(req,res)=>{
             image: imgurl,
             description,
             category: newscategory,
-            trending: isTrending
+            user_id:id,
+            trending: isTrending,
+            
         });
 
         await newsArticle.save();

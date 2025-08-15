@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import RichTextEditor from '../components/RichTexteditor'; // Ensure the path is correct
 import toast from 'react-hot-toast';
 
 // Component for creating new articles
@@ -14,11 +15,11 @@ const NewsletterCMS = () => {
     isTrending: false,
   });
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  useEffect(()=>{
+  useEffect(() => {
     window.scrollTo(0, 0);
-  },[])
+  }, []);
 
   // Store selected file
   const [selectedFile, setSelectedFile] = useState(null);
@@ -40,6 +41,11 @@ const NewsletterCMS = () => {
     const { name, value, type, checked } = event.target;
     const newValue = type === 'checkbox' ? checked : value;
     setArticleDetails((prev) => ({ ...prev, [name]: newValue }));
+  };
+
+  // Handle description change from ReactQuill
+  const handleDescriptionChange = (html) => {
+    setArticleDetails((prev) => ({ ...prev, description: html }));
   };
 
   // Handle file or URL input
@@ -110,12 +116,12 @@ const NewsletterCMS = () => {
       // Send to backend
       const response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/upload`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
-          withCredentials: true
+        withCredentials: true,
       });
 
       console.log(response.data);
 
-      if(response.data){
+      if (response.data) {
         // Reset form
         setArticleDetails({
           title: '',
@@ -125,6 +131,7 @@ const NewsletterCMS = () => {
           isTrending: false,
         });
         setSelectedFile(null);
+        setArticleDetails('')
         setImagePreview('');
         if (fileInputRef.current) {
           fileInputRef.current.value = null;
@@ -145,7 +152,12 @@ const NewsletterCMS = () => {
       <main className="flex-1 p-6">
         <header className="bg-white shadow-md p-4 rounded-lg mb-6 flex justify-between items-center">
           <h1 className="text-3xl font-bold text-gray-800">News CMS</h1>
-            <button onClick={()=> navigate(`/dashboard/${encodeURIComponent('news/politics')}`) } className='cursor-pointer rounded-xl px-2 text-[#7a5515] hover:bg-transparent hover:border-2 hover:border-[#7a5515]'>Dashboard</button>
+          <button
+            onClick={() => navigate(`/dashboard/${encodeURIComponent('news/politics')}`)}
+            className="cursor-pointer rounded-xl px-2 text-[#7a5515] hover:bg-transparent hover:border-2 hover:border-[#7a5515]"
+          >
+            Dashboard
+          </button>
           <div className="text-gray-600 md:block hidden text-sm">
             Last updated: {new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
           </div>
@@ -226,13 +238,10 @@ const NewsletterCMS = () => {
                     )}
                   </div>
                 </div>
-                <textarea
-                  name="description"
+                {/* Replace textarea with RichTextEditor */}
+                <RichTextEditor
                   value={articleDetails.description}
-                  onChange={updateArticleDetails}
-                  placeholder="Write article description"
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#7a5515] h-32"
-                  disabled={isSubmitting}
+                  onChange={handleDescriptionChange}
                 />
               </div>
               <div className="space-y-4">

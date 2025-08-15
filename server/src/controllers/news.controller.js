@@ -12,14 +12,14 @@ export const readArtcile = async (req, res) => {
 
         console.log(id)
 
-        const article = await News.findById(id)
+        const article = await News.findById(id).populate("user_id","username")
 
         if(!article) {
             return res.status(404).json({ message: "Article not found" });
         }
 
         let previousArticles = await News.find({category: article.category,
-            createdAt:{$lt:article.createdAt}}).sort({createdAt:-1}).limit(3);
+            createdAt:{$lt:article.createdAt}}).sort({createdAt:-1}).limit(3).populate("user_id","username");
 
             console.log(previousArticles)
 
@@ -48,43 +48,46 @@ function getPublicIdFromUrl(url) {
 
 
 export const getArticleByCategory = async (req, res) => {
- 
-      const category = req.query.category?.toLowerCase();
+  const category = req.query.category?.toLowerCase();
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 20;
-
-  console.log("Category : ",category)
 
   try {
     // Build filter
     const filter = category ? { category } : {};
 
-    // Get all trending articles first
-    const trendingArticles = await News.find({ ...filter, trending: true })
-      .sort({ createdAt: -1 });
+    // 1️⃣ Get latest articles first (priority)
+    const latestArticles = await News.find(filter)
+      .sort({ createdAt: -1 })
+      .populate("user_id", "username");
 
-    // Get latest articles (excluding trending)
-    const trendingIds = new Set(trendingArticles.map(a => a._id.toString()));
-    const latestArticles = await News.find({ ...filter, _id: { $nin: Array.from(trendingIds) } })
-      .sort({ createdAt: -1 });
+    // 2️⃣ Get trending articles but exclude those already in latest
+    const latestIds = new Set(latestArticles.map(a => a._id.toString()));
+    const trendingArticles = await News.find({
+      ...filter,
+      trending: true,
+      _id: { $nin: Array.from(latestIds) }
+    })
+      .sort({ createdAt: -1 })
+      .populate("user_id", "username");
 
-    // Combine trending and latest, no duplicates
-    const allArticles = [
-      ...trendingArticles,
-      ...latestArticles
-    ];
+    // 3️⃣ Merge latest + trending (latest first)
+    const allArticles = [...latestArticles, ...trendingArticles];
 
-    // Pagination
+    // 4️⃣ Pagination indexes
     const start = (page - 1) * limit;
-    const end = start + Number(limit);
+    const end = start + limit;
 
-    // Get top 4 unique articles for 'latest'
+    // 5️⃣ Get top 4 for "latest" section
     const latest = allArticles.slice(start, start + 4);
 
-    // Get next 11 unique articles for 'categories', not overlapping with 'latest'
-    const latestIds = new Set(latest.map(a => a._id.toString()));
-    const remainingArticles = allArticles.filter(a => !latestIds.has(a._id.toString())).slice(0, 11);
+    // 6️⃣ Get next 11 for "categories"
+    const latestSet = new Set(latest.map(a => a._id.toString()));
+    const remainingArticles = allArticles
+      .filter(a => !latestSet.has(a._id.toString()))
+      .slice(0, 11);
 
+    // 7️⃣ Format articles
     const formatArticle = (article) => ({
       id: article._id,
       title: article.title,
@@ -92,10 +95,11 @@ export const getArticleByCategory = async (req, res) => {
       date: article.date,
       description: article.description,
       category: article.category,
-      trending: article.trending
+      trending: article.trending,
+      user: article.user_id?.username || null
     });
 
-    // Group remainingArticles by category
+    // 8️⃣ Group remainingArticles by category
     const categories = {};
     remainingArticles.forEach(article => {
       const cat = article.category;
@@ -103,23 +107,25 @@ export const getArticleByCategory = async (req, res) => {
       categories[cat].push(formatArticle(article));
     });
 
-    // Calculate total pages
-    const totalArticles = allArticles.length;
-    const totalPages = Math.ceil(totalArticles / limit);
+    // 9️⃣ Total pages
+    const totalPages = Math.ceil(allArticles.length / limit);
 
     return res.status(200).json({
       success: true,
       data: {
         latest: latest.map(formatArticle),
         categories,
-        currentPage: Number(page),
+        currentPage: page,
         totalPages
       }
     });
+
   } catch (error) {
+    console.error("Error fetching articles:", error);
     return res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
+
 
 
 export const getCategoryNews = async (req, res) => {
@@ -260,30 +266,29 @@ export const deleteArticle = async (req, res) => {
 
 export const getLatestTrendingAndOthers = async (req, res) => {
   try {
-
-    // ---------- 1️⃣ Get top 4 latest trending news ----------
-    let trendingNews = await News.find({ trending: true })
-      .sort({ createdAt: -1 })
+    // 1️⃣ Get top 4 latest news (trending or not)
+    let trendingNews = await News.find({})
+      .sort({ createdAt: -1 }) // strictly latest first
       .limit(4)
-      .select('title description image category trending createdAt');
+      .select('title description image category trending createdAt')
+      .populate("user_id", "username");
 
-    // Collect IDs to exclude from non-trending
     const trendingIds = trendingNews.map(n => n._id);
 
-    // ---------- 2️⃣ Get all categories ----------
+    // 2️⃣ Get all categories
     const categories = await News.distinct('category');
 
-    // ---------- 3️⃣ For each category, get top 4 non-trending fresh news ----------
+    // 3️⃣ For each category, get latest news except the ones above
     const nonTrendingByCategory = {};
     for (let category of categories) {
       const news = await News.find({
-        trending: false,
         category,
-        _id: { $nin: trendingIds } // exclude latest trending
+        _id: { $nin: trendingIds }
       })
-        .sort({ createdAt: -1 }) // recent first
+        .sort({ createdAt: -1 })
         .limit(4)
-        .select('title description image category trending createdAt');
+        .select('title description image category trending createdAt')
+        .populate("user_id", "username");
 
       nonTrendingByCategory[category] = news;
     }
@@ -298,6 +303,8 @@ export const getLatestTrendingAndOthers = async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 };
+
+
 
 
 

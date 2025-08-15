@@ -3,3 +3,18 @@
 body{
     background-color: #f3f4f6;
 }
+
+.ql-editor {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+.ql-editor * {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+.article-content * {
+  background-color: transparent !important;
+  color: inherit !important;
+}

@@ -18,6 +18,7 @@ const newsArticleSchema = new mongoose.Schema({
       default: "news/politics",
       index: true
     },
+     user_id: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
      trending: { type: Boolean, default: false }
 },{timestamps:true})
 

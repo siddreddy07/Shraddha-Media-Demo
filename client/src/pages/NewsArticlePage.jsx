@@ -24,6 +24,7 @@ const NewsArticlePage = () => {
     description: 'Sorry, we could not load the article. Please try again later.',
     date: 'Just now',
     category: decodedCategory,
+    user_id:''
   };
 
   // Function to format date (e.g., "2025-08-08T08:15:00.000Z" -> "2h ago")
@@ -68,6 +69,7 @@ const NewsArticlePage = () => {
           description: data.currentarticle.description,
           date: formatDate(data.currentarticle.createdAt),
           category: data.currentarticle.category,
+          user_id:data.currentarticle.user_id.username
         };
 
         console.log('Formatted Article:', formattedArticle);
@@ -79,7 +81,8 @@ const NewsArticlePage = () => {
               title: article.title,
               image: article.image,
               date: article.createdAt ? formatDate(article.createdAt) : 'Unknown time',
-              category: data.currentarticle.category,
+              category: data.currentarticle.category,    
+          user_id:data.currentarticle.user_id.username
             }))
           : [];
 
@@ -155,9 +158,17 @@ const NewsArticlePage = () => {
                 <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
                   {currentarticle.title}
                 </h1>
-                <p className="text-xs text-gray-500 mb-4">Published: {currentarticle.date}</p>
+                <div className='flex items-center justify-between'>
+                <p className="text-xs text-gray-800 mb-4">Published: {currentarticle.date}</p>
+                <p className="text-xs md:text-sm xl:text-md font-semibold text-[#7a5515] mb-4"> ~ {currentarticle?.user_id}</p>
+                </div>
                 <div className="space-y-4">
-                  <p className="text-gray-600 text-start">{isExpanded ? fullText : shortText}</p>
+                  <div
+  className="text-gray-600 article-content text-start"
+  dangerouslySetInnerHTML={{
+    __html: isExpanded ? fullText : shortText
+  }}
+></div>
                   {showReadMore && (
                     <button
                       onClick={toggleExpand}
@@ -173,7 +184,7 @@ const NewsArticlePage = () => {
 
           {/* Sidebar for previous articles */}
           <div className="lg:col-span-1">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800 xl:mt-8 -mt-2 mb-1 md:mb-2">More Articles</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 xl:mt-8 md:mt-8 -mt-2 mb-1 md:mb-2">More Articles</h2>
             {previousArticles.length > 0 ? (
               <div className="grid lg:grid-cols-1 grid-cols-1 sm:grid-cols-2 gap-4">
                 {previousArticles.map((article) => (
@@ -194,7 +205,10 @@ const NewsArticlePage = () => {
                         <h3 className="text-lg font-semibold text-gray-800 group-hover:underline mb-1 line-clamp-3">
                           {article.title}
                         </h3>
-                        <p className="text-xs text-gray-500">{article.date}</p>
+                        <div className='flex items-center justify-between'>
+                <p className="text-xs text-gray-800 mb-4">Published: {article.date}</p>
+                <p className="text-xs md:text-sm xl:text-md font-semibold text-[#7a5515] mb-4"> ~ {article?.user_id}</p>
+                </div>
                       </div>
                     </div>
                   </Link>

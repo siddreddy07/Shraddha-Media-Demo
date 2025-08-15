@@ -122,8 +122,8 @@ const CategoryNewsPage = () => {
                     <h2 className="text-xl font-semibold text-gray-800 text-start line-clamp-3 mb-2">{mainStory.title}</h2>
                     <p className="text-sm text-gray-600 line-clamp-3 text-start article-content" dangerouslySetInnerHTML={{ __html: mainStory.description }}></p>
                     <div className='flex items-center justify-between w-full'>
-                    <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
-                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {mainStory?.user}</p>
+                      <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+                      <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {mainStory?.user || 'Anonymous'}</p>
                     </div>
                   </div>
                 </div>
@@ -148,9 +148,9 @@ const CategoryNewsPage = () => {
                             <div className="p-4">
                               <h3 className="text-lg font-semibold text-gray-800 text-clip line-clamp-2 mb-1">{item.title}</h3>
                               <div className='flex items-center justify-between w-full'>
-                    <p className="text-xs text-gray-500 mt-2">{timeAgo(item.date)}</p>
-                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user}</p>
-                    </div>
+                                <p className="text-xs text-gray-500 mt-2">{timeAgo(item.date)}</p>
+                                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user || 'Anonymous'}</p>
+                              </div>
                             </div>
                           </div>
                         </Link>
@@ -190,9 +190,9 @@ const CategoryNewsPage = () => {
                       <h3 className="text-lg font-semibold text-gray-800 mb-1 text-clip line-clamp-2">{item.title}</h3>
                       <p className="text-sm line-clamp-3 text-gray-600 article-content" dangerouslySetInnerHTML={{ __html: item?.description }}></p>
                       <div className='flex items-center justify-between w-full'>
-                    <p className="text-xs text-gray-500 mt-2">{timeAgo(item.date)}</p>
-                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user}</p>
-                    </div>
+                        <p className="text-xs text-gray-500 mt-2">{timeAgo(item.date)}</p>
+                        <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user || 'Anonymous'}</p>
+                      </div>
                     </div>
                   </div>
                 </Link>
@@ -215,8 +215,8 @@ const CategoryNewsPage = () => {
                     <h2 className="text-xl font-semibold text-gray-800 line-clamp-2 mb-2">{mainStory.title}</h2>
                     <p className="text-sm line-clamp-3 text-gray-600 article-content" dangerouslySetInnerHTML={{ __html: mainStory.description }}></p>
                     <div className='flex items-center justify-between w-full'>
-                    <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
-                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {mainStory?.user}</p>
+                      <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+                      <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {mainStory?.user || 'Anonymous'}</p>
                     </div>
                   </div>
                 </div>
@@ -240,9 +240,9 @@ const CategoryNewsPage = () => {
                             <div className="p-4">
                               <h3 className="text-lg font-semibold text-gray-800 text-clip line-clamp-3 mb-1">{item.title}</h3>
                               <div className='flex items-center justify-between w-full'>
-                    <p className="text-xs text-gray-500 mt-2">{timeAgo(item?.date)}</p>
-                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user}</p>
-                    </div>
+                                <p className="text-xs text-gray-500 mt-2">{timeAgo(item.date)}</p>
+                                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user || 'Anonymous'}</p>
+                              </div>
                             </div>
                           </div>
                         </Link>
@@ -277,12 +277,11 @@ const CategoryNewsPage = () => {
                     )}
                     <img src={item.image} alt={item.title} className="w-full object-top h-40 object-cover" />
                     <div className="p-4">
-                      <h3 className="text-lg font-semibold text-gray-800 mb-1 text-clip text- line-clamp-2">{item.title}</h3>
+                      <h3 className="text-lg font-semibold text-gray-800 mb-1 text-clip line-clamp-2">{item.title}</h3>
                       <p className="text-sm text-gray-600 line-clamp-1 article-content text-clip" dangerouslySetInnerHTML={{ __html: item.description }}></p>
                       <div className='flex items-center justify-between w-full'>
-                      <p className="text-xs text-gray-500 mt-1">{timeAgo(item.date)}</p>
-                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user}</p>
-
+                        <p className="text-xs text-gray-500 mt-1">{timeAgo(item.date)}</p>
+                        <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user || 'Anonymous'}</p>
                       </div>
                     </div>
                   </div>
@@ -305,8 +304,8 @@ const CategoryNewsPage = () => {
                   <h2 className="text-2xl line clamp-2 font-semibold line-clamp-3 text-gray-800 mb-2 group-hover:underline">{mainStory.title}</h2>
                   <p className="text-sm text-gray-600 line-clamp-24 article-content" dangerouslySetInnerHTML={{ __html: mainStory.description }}></p>
                   <div className='flex w-full items-center justify-between'>
-                  <p className="text-xs line-clamp-4 bottom-0 text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
-                <p className="text-xs md:text-sm xl:text-md font-semibold text-[#7a5515]"> ~ {mainStory?.user}</p>
+                    <p className="text-xs line-clamp-4 bottom-0 text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
+                    <p className="text-xs md:text-sm xl:text-md font-semibold text-[#7a5515]"> ~ {mainStory?.user || 'Anonymous'}</p>
                   </div>
                 </div>
               </div>
@@ -323,9 +322,9 @@ const CategoryNewsPage = () => {
                       <div className="p-4">
                         <h3 className="text-lg font-semibold group-hover:underline text-gray-800 mb-1">{item.title}</h3>
                         <div className='flex items-center justify-between w-full'>
-                    <p className="text-xs text-gray-500 mt-2">{timeAgo(mainStory.date)}</p>
-                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {mainStory?.user}</p>
-                    </div>
+                          <p className="text-xs text-gray-500 mt-2">{timeAgo(item.date)}</p>
+                          <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user || 'Anonymous'}</p>
+                        </div>
                       </div>
                     </div>
                   </Link>
@@ -348,9 +347,8 @@ const CategoryNewsPage = () => {
                         <h3 className="text-lg font-semibold line-clamp-2 text-start group-hover:underline text-gray-800 mb-1">{item.title}</h3>
                         <p className="text-sm text-gray-600 line-clamp-1 article-content" dangerouslySetInnerHTML={{ __html: item.description }}></p>
                         <div className='flex items-center justify-between'>
-                        <p className="text-xs text-gray-500 mt-1">{timeAgo(item.date)}</p>
-                <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user}</p>
-                      
+                          <p className="text-xs text-gray-500 mt-1">{timeAgo(item.date)}</p>
+                          <p className="text-xs xl:text-md font-semibold text-[#7a5515]"> ~ {item?.user || 'Anonymous'}</p>
                         </div>
                       </div>
                     </div>

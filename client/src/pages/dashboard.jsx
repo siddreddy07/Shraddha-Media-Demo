@@ -200,104 +200,116 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {showEditModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-white bg-clip-text bg-opacity-40 backdrop-blur-sm"
-          onClick={(e) => handleClickOutside(e, editModalRef)}
-        >
-          <div ref={editModalRef} className="bg-white rounded-lg shadow-lg w-full max-w-sm sm:max-w-md mx-4 p-6">
-            <button className="absolute top-2 right-2 text-gray-400 hover:text-[#7a5515] text-xl font-bold" onClick={closeModal}>
-              &times;
-            </button>
-            <h2 className="text-xl font-bold text-center mb-4 text-[#7a5515]">Edit News Item</h2>
-            {(form.image || form.file) && (
-              <div className="flex justify-center mb-4">
-                <img
-                  src={form.file ? URL.createObjectURL(form.file) : form.image}
-                  alt="Preview"
-                  className="h-16 w-auto object-cover rounded"
-                />
-              </div>
-            )}
-            <form className="space-y-4" onSubmit={handleEditSubmit}>
-              <input
-                type="text"
-                name="title"
-                placeholder="Title"
-                value={form.title}
-                onChange={handleChange}
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
-                required
-              />
-              <div className="space-y-1">
-                <label className="text-gray-700 text-sm font-medium">Image URL</label>
-                <input
-                  type="text"
-                  name="image"
-                  placeholder="Image URL"
-                  value={form.image}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="text-gray-700 text-sm font-medium">Upload Image</label>
-                <input
-                  type="file"
-                  name="file"
-                  accept="image/*"
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
-                />
-                {fileError && <p className="text-red-500 text-sm">{fileError}</p>}
-              </div>
-              <RichTextEditor
-                value={form.description}
-                onChange={handleDescriptionChange}
-              />
-              <div className="flex items-center">
-                <input
-                  type="checkbox"
-                  name="trending"
-                  checked={form.trending}
-                  onChange={handleChange}
-                  className="h-4 w-4 text-zinc-800 focus:ring-[#7a5515] border-gray-300 rounded"
-                />
-                <label className="ml-2 text-gray-700 text-sm">Is Trending</label>
-              </div>
-              <select
-                name="category"
-                value={form.category}
-                onChange={handleChange}
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm"
-                required
-              >
-                {validCategories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-              {error && <p className="text-red-600 text-sm text-center">{error}</p>}
-              <div className="flex space-x-4">
-                <button
-                  type="submit"
-                  className="w-full py-2 rounded-lg bg-[#7a5515] text-white font-semibold hover:bg-[#b67522]"
-                >
-                  Save
-                </button>
-                <button
-                  type="button"
-                  onClick={closeModal}
-                  className="w-full py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold hover:bg-red-600 hover:text-white"
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
-          </div>
+{showEditModal && (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-clip-text bg-white bg-opacity-40 backdrop-blur-sm"
+    onClick={(e) => handleClickOutside(e, editModalRef)}
+  >
+    <div
+      ref={editModalRef}
+      className="bg-white rounded-lg shadow-lg w-full max-w-sm sm:max-w-md mx-4 max-h-[90vh] overflow-y-auto overflow-x-hidden p-6"
+    >
+      <button
+        className="absolute top-4 right-4 text-gray-400 hover:text-[#7a5515] text-xl font-bold"
+        onClick={closeModal}
+      >
+        &times;
+      </button>
+      <h2 className="text-xl font-bold text-center mb-4 text-[#7a5515]">
+        Edit News Item
+      </h2>
+      {(form.image || form.file) && (
+        <div className="flex justify-center mb-4">
+          <img
+            src={form.file ? URL.createObjectURL(form.file) : form.image}
+            alt="Preview"
+            className="h-16 w-auto max-w-full object-cover rounded"
+          />
         </div>
       )}
+      <form className="space-y-4" onSubmit={handleEditSubmit}>
+        <input
+          type="text"
+          name="title"
+          placeholder="Title"
+          value={form.title}
+          onChange={handleChange}
+          className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm box-border max-w-full"
+          style={{ overflowX: 'hidden', textOverflow: 'ellipsis' }}
+          maxLength={100} // Optional: Limit title length
+          required
+        />
+        <div className="space-y-1">
+          <label className="text-gray-700 text-sm font-medium">Image URL</label>
+          <input
+            type="text"
+            name="image"
+            placeholder="Image URL"
+            value={form.image}
+            onChange={handleChange}
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm box-border max-w-full"
+            style={{ overflowX: 'hidden', textOverflow: 'ellipsis' }}
+            maxLength={200} // Optional: Limit URL length
+          />
+        </div>
+        <div className="space-y-1">
+          <label className="text-gray-700 text-sm font-medium">Upload Image</label>
+          <input
+            type="file"
+            name="file"
+            accept="image/*"
+            onChange={handleChange}
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm box-border max-w-full"
+          />
+          {fileError && <p className="text-red-500 text-sm">{fileError}</p>}
+        </div>
+        <RichTextEditor
+          value={form.description}
+          onChange={handleDescriptionChange}
+        />
+        <div className="flex items-center">
+          <input
+            type="checkbox"
+            name="trending"
+            checked={form.trending}
+            onChange={handleChange}
+            className="h-4 w-4 text-zinc-800 focus:ring-[#7a5515] border-gray-300 rounded"
+          />
+          <label className="ml-2 text-gray-700 text-sm">Is Trending</label>
+        </div>
+        <select
+          name="category"
+          value={form.category}
+          onChange={handleChange}
+          className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7a5515] text-sm box-border max-w-full"
+          required
+        >
+          {validCategories.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
+          ))}
+        </select>
+        {error && <p className="text-red-600 text-sm text-center">{error}</p>}
+        <div className="flex space-x-4">
+          <button
+            type="submit"
+            className="w-full py-2 rounded-lg bg-[#7a5515] text-white font-semibold hover:bg-[#b67522]"
+          >
+            Save
+          </button>
+          <button
+            type="button"
+            onClick={closeModal}
+            className="w-full py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold hover:bg-red-600 hover:text-white"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+)}
 
       {showDeleteModal && (
         <div

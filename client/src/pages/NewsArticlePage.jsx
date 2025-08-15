@@ -24,7 +24,7 @@ const NewsArticlePage = () => {
     description: 'Sorry, we could not load the article. Please try again later.',
     date: 'Just now',
     category: decodedCategory,
-    user_id:''
+    user_id: { username: 'Anonymous' } // Updated to match expected structure
   };
 
   // Function to format date (e.g., "2025-08-08T08:15:00.000Z" -> "2h ago")
@@ -52,14 +52,14 @@ const NewsArticlePage = () => {
 
   // Fetch article data from the backend
   useEffect(() => {
-     window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     const getArticle = async () => {
       try {
         setIsLoading(true);
         // Fetch data using only the id (adjust port if needed)
         const response = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/${id}`);
         const data = response.data;
-        console.log(data)
+        console.log(data);
 
         // Format the current article
         const formattedArticle = {
@@ -69,7 +69,7 @@ const NewsArticlePage = () => {
           description: data.currentarticle.description,
           date: formatDate(data.currentarticle.createdAt),
           category: data.currentarticle.category,
-          user_id:data.currentarticle.user_id.username
+          user_id: data.currentarticle.user_id // Keep as object to match backend structure
         };
 
         console.log('Formatted Article:', formattedArticle);
@@ -81,8 +81,8 @@ const NewsArticlePage = () => {
               title: article.title,
               image: article.image,
               date: article.createdAt ? formatDate(article.createdAt) : 'Unknown time',
-              category: data.currentarticle.category,    
-          user_id:data.currentarticle.user_id.username
+              category: data.currentarticle.category,
+              user_id: article.user_id // Keep as object to match backend structure
             }))
           : [];
 
@@ -106,7 +106,7 @@ const NewsArticlePage = () => {
     setIsExpanded(!isExpanded);
   };
 
-    const navigate = useNavigate()
+  const navigate = useNavigate();
 
   // Short version of the article text (700-800 characters)
   const shortText = currentarticle ? trimText(currentarticle.description, 800) : '';
@@ -131,23 +131,24 @@ const NewsArticlePage = () => {
     <div className="min-h-screen bg-gray-100">
       {/* Main container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-24 py-8">
-       
         {/* Grid for article and sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main article section */}
           <div className="lg:col-span-2">
-             <div className='font-bold text-[18px] md:text-lg xl:text-2xl flex items-center gap-2 text-2xl mt-8'> <h1
-      onClick={() => navigate(-1)}
-      className="text-[#7a5515] cursor-pointer"
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') navigate(-1)
-      }}
-    >
-    Back
-    </h1>  | Read Now </div>
-             
+            <div className="font-bold text-[18px] md:text-lg xl:text-2xl flex items-center gap-2 text-2xl mt-8">
+              <h1
+                onClick={() => navigate(-1)}
+                className="text-[#7a5515] cursor-pointer"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') navigate(-1);
+                }}
+              >
+                Back
+              </h1>{' '}
+              | Read Now
+            </div>
             <div className="bg-white mt-2 rounded-lg shadow-md overflow-hidden">
               <img
                 src={currentarticle.image}
@@ -158,17 +159,19 @@ const NewsArticlePage = () => {
                 <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
                   {currentarticle.title}
                 </h1>
-                <div className='flex items-center justify-between'>
-                <p className="text-xs text-gray-800 mb-4">Published: {currentarticle.date}</p>
-                <p className="text-xs md:text-sm xl:text-md font-semibold text-[#7a5515] mb-4"> ~ {currentarticle?.user_id}</p>
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-gray-800 mb-4">Published: {currentarticle.date}</p>
+                  <p className="text-xs md:text-sm xl:text-md font-semibold text-[#7a5515] mb-4">
+                    ~ {currentarticle?.user_id?.username || 'Anonymous'}
+                  </p>
                 </div>
                 <div className="space-y-4">
                   <div
-  className="text-gray-600 article-content text-start"
-  dangerouslySetInnerHTML={{
-    __html: isExpanded ? fullText : shortText
-  }}
-></div>
+                    className="text-gray-600 article-content text-start"
+                    dangerouslySetInnerHTML={{
+                      __html: isExpanded ? fullText : shortText
+                    }}
+                  ></div>
                   {showReadMore && (
                     <button
                       onClick={toggleExpand}
@@ -184,7 +187,9 @@ const NewsArticlePage = () => {
 
           {/* Sidebar for previous articles */}
           <div className="lg:col-span-1">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800 xl:mt-8 md:mt-8 -mt-2 mb-1 md:mb-2">More Articles</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 xl:mt-8 md:mt-8 -mt-2 mb-1 md:mb-2">
+              More Articles
+            </h2>
             {previousArticles.length > 0 ? (
               <div className="grid lg:grid-cols-1 grid-cols-1 sm:grid-cols-2 gap-4">
                 {previousArticles.map((article) => (
@@ -205,10 +210,12 @@ const NewsArticlePage = () => {
                         <h3 className="text-lg font-semibold text-gray-800 group-hover:underline mb-1 line-clamp-3">
                           {article.title}
                         </h3>
-                        <div className='flex items-center justify-between'>
-                <p className="text-xs text-gray-800 mb-4">Published: {article.date}</p>
-                <p className="text-xs md:text-sm xl:text-md font-semibold text-[#7a5515] mb-4"> ~ {article?.user_id}</p>
-                </div>
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs text-gray-800 mb-4">Published: {article.date}</p>
+                          <p className="text-xs md:text-sm xl:text-md font-semibold text-[#7a5515] mb-4">
+                            ~ {article?.user_id?.username || 'Anonymous'}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </Link>

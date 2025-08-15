@@ -315,7 +315,7 @@ const Navbar = () => {
         <nav className="flex flex-col p-2 space-y-2">
           {isAuth && (
             <div className="p-2">
-              <h1 className="text-gray-600 font-semibold text-lg">{user.username}</h1>
+              <h1 className="text-gray-600 font-semibold text-lg">{user?.username}</h1>
               <hr className="border-2 bg-[#7a5515] border-[#7a5515]" />
             </div>
           )}
@@ -453,7 +453,7 @@ const Navbar = () => {
         <nav className="flex flex-col p-2 space-y-2">
           {isAuth && (
             <div className="p-2">
-              <h1 className="text-gray-600 font-semibold text-lg">{user.username}</h1>
+              <h1 className="text-gray-600 font-semibold text-lg">{user?.username}</h1>
               <hr className="border-gray-300" />
             </div>
           )}

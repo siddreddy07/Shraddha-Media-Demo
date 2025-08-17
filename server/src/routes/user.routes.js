@@ -1,6 +1,6 @@
 import express from 'express';
 import multer, { diskStorage } from 'multer';
-import { addnewsArticle, checkauth, loginUser, logoutUser, registerUser } from '../controllers/user.controller.js';
+import { addnewsArticle, checkauth, deleteUser, loginUser, logoutUser, registerUser, resendotp, verifyOTP } from '../controllers/user.controller.js';
 import { verifyToken } from '../middlewares/auth.js';
 import { User } from '../models/user.model.js';
 
@@ -17,8 +17,13 @@ router.post('/login',loginUser)
 
 router.get('/me', verifyToken, checkauth);
 
+router.post('/verifyotp',verifyOTP)
+
+router.delete('/deletebyEmail',deleteUser)
 
 router.post('/logout',verifyToken,logoutUser)
+
+router.post('/resendotp',resendotp)
 
 router.post('/upload',verifyToken,upload.single('file'),addnewsArticle)
 

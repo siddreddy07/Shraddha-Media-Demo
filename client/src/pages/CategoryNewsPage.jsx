@@ -299,7 +299,7 @@ const CategoryNewsPage = () => {
                 {mainStory.trending && (
                   <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg z-10">Trending</span>
                 )}
-                <img src={mainStory.image} alt={mainStory.title} className="w-full object-top object-cover" />
+                <img src={mainStory.image} alt={mainStory.title} className="w-full max-h-[82vh] object-top object-cover" />
                 <div className="p-4 flex flex-col items-start justify-between">
                   <h2 className="text-2xl line clamp-2 font-semibold line-clamp-3 text-gray-800 mb-2 group-hover:underline">{mainStory.title}</h2>
                   <p className="text-sm text-gray-600 line-clamp-24 article-content" dangerouslySetInnerHTML={{ __html: mainStory.description }}></p>

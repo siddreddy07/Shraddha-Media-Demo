@@ -153,7 +153,7 @@ const NewsArticlePage = () => {
               <img
                 src={currentarticle.image}
                 alt={currentarticle.title}
-                className="w-full h-44 md:h-72 object-top object-cover"
+                className="w-full h-44 md:h-72 object-top xl:h-[56vh] object-cover"
               />
               <div className="p-6">
                 <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">

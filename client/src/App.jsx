@@ -9,6 +9,8 @@ import NewsArticlePage from './pages/NewsArticlePage'
 import NewsletterCMS from './pages/NewsletterCMS'
 import { AuthContext } from './contextapi/AuthContext'
 import Dashboard from './pages/dashboard'
+import AboutUsPage from './pages/AboutUsPage';
+import ContactUsPage from './pages/ContactUsPage';
 
 const App = () => {
 
@@ -33,6 +35,8 @@ const App = () => {
             <Route path="/" element={<Layout />}>
            
               <Route index element={<Homepage/>} />
+              <Route path='/about-us' element={<AboutUsPage/>} />
+              <Route path='/contact-us' element={<ContactUsPage/>} />
               <Route path=':category' element={<CategoryNewsPage/>} />
               <Route path='/dashboard/:category' element={<Dashboard/>} />
               <Route path='news/:category/:id' element={<NewsArticlePage/>} />

@@ -38,7 +38,7 @@ const newsData = {
       title: "Small Story 4",
       image: "https://via.placeholder.com/400x250",
       date: "6h ago",
-      description: "Latest developments in the news.",
+      description: "LatestCommons in the news.",
     },
   ],
   categories: {
@@ -50,10 +50,10 @@ const newsData = {
     "movies & ott": [
       { id: 9, title: "OTT & Movies 1", image: "https://via.placeholder.com/400x250", date: "2h ago", description: "New releases on streaming platforms." },
       { id: 10, title: "OTT & Movies 2", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Movie industry trends." },
-      { id: 11, title: "OTT & Movies 3", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Upcoming OTT series." },
+      { id: 11, title: "OTT & Movies 3", image: "https://via.placeholder.com/400x250", date: "h ago", description: "Upcoming OTT series." },
     ],
     "sports": [
-      { id: 12, title: "Sports News 1", image: "https://via.placeholder.com/400x250", date: "1h ago", description: "Latest sports highlights." },
+      { id: 12, title: "Sports News 1", image: "https://via.placeholder.com/400x250", date: "1h ago", description: "Sports highlights." },
       { id: 13, title: "Sports News 2", image: "https://via.placeholder.com/400x250", date: "2h ago", description: "Athlete spotlight." },
       { id: 14, title: "Sports News 3", image: "https://via.placeholder.com/400x250", date: "5h ago", description: "Game recaps and scores." },
     ],
@@ -74,85 +74,209 @@ const Navbar = () => {
   const [hovered, setHovered] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLargeScreenMenuOpen, setIsLargeScreenMenuOpen] = useState(false);
-  const navigate = useNavigate();
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
+  const [showOTPModal, setShowOTPModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ username: '', email: '', password: '' });
+  const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [error, setError] = useState('');
+  const [otpError, setOtpError] = useState('');
   const [showUserMenu, setShowUserMenu] = useState(false);
-  const { isAuth, user, checkAuth,register, login, logout } = useContext(AuthContext);
+  const [timer, setTimer] = useState(60);
+  const [userId, setUserId] = useState(null);
+  const { isAuth, user, checkAuth,resendOtp, register, login, logout, verifyotp } = useContext(AuthContext);
+  const navigate = useNavigate();
   const userMenuRef = useRef(null);
   const loginModalRef = useRef(null);
   const registerModalRef = useRef(null);
+  const otpModalRef = useRef(null);
   const largeScreenMenuRef = useRef(null);
+  const otpInputs = useRef([]);
 
+  // Toggle mobile menu
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+    setIsLargeScreenMenuOpen(false); // Ensure large screen menu is closed
   };
 
+  // Toggle large screen menu
   const toggleLargeScreenMenu = () => {
     setIsLargeScreenMenuOpen(!isLargeScreenMenuOpen);
+    setIsMenuOpen(false); // Ensure mobile menu is closed
   };
 
+  // Toggle user menu for authenticated users
   const toggleUserMenu = () => {
     setShowUserMenu(!showUserMenu);
   };
 
+  // Open login modal
   const openLoginModal = () => {
+    console.log('Opening login modal');
     setShowLoginModal(true);
     setShowRegisterModal(false);
+    setShowOTPModal(false);
     setForm({ username: '', email: '', password: '' });
     setError('');
   };
 
+  // Open register modal
   const openRegisterModal = () => {
+    console.log('Opening register modal');
     setShowRegisterModal(true);
     setShowLoginModal(false);
+    setShowOTPModal(false);
     setForm({ username: '', email: '', password: '' });
     setError('');
   };
 
-  const closeModals = () => {
-    setShowLoginModal(false);
+  // Open OTP modal
+  const openOTPModal = () => {
+    console.log('Opening OTP modal');
+    setShowOTPModal(true);
     setShowRegisterModal(false);
-    setLoading(false);
-    setError('');
+    setShowLoginModal(false);
+    setOtp(['', '', '', '', '', '']);
+    setOtpError('');
+    setTimer(60);
   };
 
+  // Close all modals
+  const closeModals = () => {
+    console.log('Closing all modals');
+    setShowLoginModal(false);
+    setShowRegisterModal(false);
+    setShowOTPModal(false);
+    setLoading(false);
+    setError('');
+    setOtpError('');
+  };
+
+  // Handle form input changes
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  // Handle OTP input changes
+  const handleOTPChange = (e, index) => {
+    const newOtp = [...otp];
+    const value = e.target.value.replace(/[^0-9]/g, '');
+    newOtp[index] = value.slice(-1);
+    setOtp(newOtp);
+
+    if (value && index < 5) {
+      otpInputs.current[index + 1].focus();
+    }
+    if (!value && index > 0) {
+      otpInputs.current[index - 1].focus();
+    }
+  };
+
+  // Handle OTP paste
+  const handleOTPPaste = (e) => {
+    const pastedData = e.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, 6);
+    const newOtp = ['', '', '', '', '', ''];
+    for (let i = 0; i < Math.min(pastedData.length, 6); i++) {
+      newOtp[i] = pastedData[i];
+    }
+    setOtp(newOtp);
+    if (pastedData.length === 6) {
+      otpInputs.current[5].focus();
+    }
+  };
+
+  // Handle login form submission
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
     try {
       await login({ email: form.email, password: form.password });
+      console.log('Login successful');
       setLoading(false);
       closeModals();
+      navigate('/');
     } catch (err) {
+      console.error('Login error:', err);
       setLoading(false);
-      setError('Something went wrong.');
+      setError(err.message || 'Login failed. Please try again.');
     }
   };
 
+  // Handle register form submission
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
     try {
-      // Assuming a register function exists in AuthContext
-      await register({ username: form.username, email: form.email, password: form.password });
+      const response = await register({ username: form.username, email: form.email, password: form.password });
+      console.log('Register response:', response);
+      setUserId(response?._id);
+      await checkAuth();
+      openOTPModal();
       setLoading(false);
-      closeModals();
     } catch (err) {
+      console.error('Registration error:', err);
       setLoading(false);
-      setError('Registration failed.');
+      setError(err.message || 'Registration failed. Please try again.');
     }
   };
 
+  // Handle OTP form submission
+  const handleOTPSubmit = async (e) => {
+    e.preventDefault();
+    const otpValue = otp.join('');
+    if (otpValue.length !== 6) {
+      setOtpError('Please enter a 6-digit OTP.');
+      return;
+    }
+    setLoading(true);
+    setOtpError('');
+    try {
+      const res = await verifyotp({userId , otp: otpValue});
+      if(res){
+        console.log('OTP verification successful');
+        setLoading(false);
+        closeModals();
+        navigate('/');
+      }
+
+      else{
+        setLoading(false)
+          setError('Invalid OTP Try Again')
+      }
+
+    } catch (err) {
+      console.error('OTP verification error:', err);
+      setLoading(false);
+      setOtpError(err.message || 'Invalid OTP. Please try again.');
+    }
+  };
+
+  // Handle OTP resend
+  const handleResendOTP = async () => {
+    setLoading(true);
+    setOtpError('');
+    setOtp(['', '', '', '', '', '']);
+    setTimer(60);
+    try {
+      const response = await resendOtp({userId});
+      console.log('Resend OTP response:', response);
+      if (!response) {
+        throw new Error('No userId returned from resend OTP');
+      }
+      console.log("Response : ",response)
+      setUserId(response?._id);
+      setLoading(false);
+    } catch (err) {
+      console.error('Resend OTP error:', err);
+      setLoading(false);
+      setOtpError(err.message || 'Failed to resend OTP.');
+    }
+  };
+
+  // Handle clicks outside modals and menus
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
@@ -164,6 +288,9 @@ const Navbar = () => {
       if (registerModalRef.current && !registerModalRef.current.contains(event.target)) {
         setShowRegisterModal(false);
       }
+      if (otpModalRef.current && !otpModalRef.current.contains(event.target)) {
+        setShowOTPModal(false);
+      }
       if (largeScreenMenuRef.current && !largeScreenMenuRef.current.contains(event.target)) {
         setIsLargeScreenMenuOpen(false);
       }
@@ -174,11 +301,27 @@ const Navbar = () => {
     };
   }, []);
 
+  // Handle OTP timer
+  useEffect(() => {
+    let interval;
+    if (showOTPModal && timer > 0) {
+      interval = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [showOTPModal, timer]);
+
+  // Debug modal states
+  useEffect(() => {
+    console.log('Modal states:', { showLoginModal, showRegisterModal, showOTPModal });
+  }, [showLoginModal, showRegisterModal, showOTPModal]);
+
   return (
     <header className="bg-white fixed w-full z-50 shadow-sm">
       <div className="max-w-full mx-auto px-0 sm:px-4 md:px-2 lg:px-8 xl:px-4 py-4 flex justify-between items-center">
         <button
-          className="lg:hidden order-first ml-2 mr-2 text-gray-600 focus:outline-none"
+          className="lg:hidden cursor-pointer order-first ml-2 mr-2 text-gray-600 focus:outline-none"
           onClick={toggleMenu}
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -195,7 +338,7 @@ const Navbar = () => {
             <img
               src="/SM_new.png"
               className="h-full w-auto object-cover object-center mt-4 xl:mt-6 transform scale-700 md:scale-800 lg:scale-800 origin-center"
-              alt=""
+              alt="Logo"
             />
           </div>
         </Link>
@@ -240,21 +383,13 @@ const Navbar = () => {
                 )}
               </button>
               {showUserMenu && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 px-2 z-50">
-                  <Link
-                    to="/news/cms"
-                    className="block px-4 py-2 text-sm text-gray-700 rounded-md hover:bg-[#7a5515] hover:text-white"
-                    onClick={() => setShowUserMenu(false)}
-                  >
-                    About
-                  </Link>
-                  <Link
-                    to="/news/cms"
-                    className="block px-4 py-2 text-sm text-gray-700 rounded-md hover:bg-[#7a5515] hover:text-white"
-                    onClick={() => setShowUserMenu(false)}
-                  >
-                    Contact Us
-                  </Link>
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 px-2 z-60">
+                  <p className='font-bold text-[#7a5515]'>
+                    {user?.username}
+                  </p>
+                  <hr className='w-full bg-[#7a5515] mb-2 rounded-full'/>
+                  
+                  
                   <Link
                     to="/news/cms"
                     className="block px-4 py-2 text-sm text-gray-700 rounded-md hover:bg-[#7a5515] hover:text-white"
@@ -276,32 +411,30 @@ const Navbar = () => {
               )}
             </div>
           ) : (
-            <>
-              <button
-                className="hidden cursor-pointer lg:block text-gray-600 focus:outline-none"
-                onClick={toggleLargeScreenMenu}
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d={isLargeScreenMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
-                  />
-                </svg>
-              </button>
-            </>
+            <button
+              className="hidden cursor-pointer lg:block text-gray-600 focus:outline-none"
+              onClick={toggleLargeScreenMenu}
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d={isLargeScreenMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
+                />
+              </svg>
+            </button>
           )}
         </div>
       </div>
       {/* Mobile Sliding Menu */}
       <div
-        className={`fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-60 transform transition-transform duration-300 ease-in-out ${
           isMenuOpen ? 'translate-x-0' : '-translate-x-full'
         } lg:hidden`}
       >
         <div className="flex justify-end p-4">
-          <button className="text-gray-600 focus:outline-none" onClick={toggleMenu}>
+          <button className="text-gray-600 cursor-pointer focus:outline-none" onClick={toggleMenu}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
@@ -315,13 +448,15 @@ const Navbar = () => {
         <nav className="flex flex-col p-2 space-y-2">
           {isAuth && (
             <div className="p-2">
-              <h1 className="text-gray-600 font-semibold text-lg">{user?.username}</h1>
-              <hr className="border-2 bg-[#7a5515] border-[#7a5515]" />
+              <h1 className="text-[#7a5515] font-semibold text-lg">{user?.username}</h1>
+              <hr className="border-2 bg-[#7a5515] rounded-full border-[#7a5515]" />
             </div>
           )}
           <div className="space-y-2">
-            <h2 className="text-[#7a5515] font-bold text-sm md:text-lg px-2">Categories<hr className='bg-[#7a5515]'/></h2>
-            
+            <h2 className="text-[#7a5515] font-bold text-sm md:text-lg px-2">
+              Categories
+              <hr className="bg-[#7a5515]" />
+            </h2>
             {Object.keys(newsData.categories).map((category) => (
               <div
                 key={category}
@@ -338,8 +473,11 @@ const Navbar = () => {
               </div>
             ))}
           </div>
-          <div className="space-y-2">
-            <h2 className="text-[#7a5515] font-bold text-sm md:text-lg px-2">Pages <hr className=' bg-[#7a5515]'/></h2>
+          {/* <div className="space-y-2">
+            <h2 className="text-[#7a5515] font-bold text-sm md:text-lg px-2">
+              Pages
+              <hr className="bg-[#7a5515]" />
+            </h2>
             <div
               className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
             >
@@ -364,9 +502,12 @@ const Navbar = () => {
               </Link>
               <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
             </div>
-          </div>
+          </div> */}
           <div className="space-y-2">
-            <h2 className="text-[#7a5515] font-bold text-sm md:text-lg px-2"><h1 className=''>Account <hr className='bg-[#7a5515] rounded-md'/></h1></h2>
+            <h2 className="text-[#7a5515] font-bold text-sm md:text-lg px-2">
+              Account
+              <hr className="bg-[#7a5515] rounded-md" />
+            </h2>
             {isAuth ? (
               <>
                 <div
@@ -434,12 +575,13 @@ const Navbar = () => {
       </div>
       {/* Large Screen Sliding Menu */}
       <div
-        className={`fixed top-0 right-0 w-48 bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out ${
+        ref={largeScreenMenuRef}
+        className={`fixed top-0 right-0 w-48 bg-white shadow-lg z-60 transform transition-transform duration-300 ease-in-out ${
           isLargeScreenMenuOpen ? 'translate-x-0' : 'translate-x-full'
         } hidden lg:block`}
       >
         <div className="flex justify-end p-4">
-          <button className="text-gray-600 focus:outline-none" onClick={toggleLargeScreenMenu}>
+          <button className="text-gray-600 focus:outline-none cursor-pointer" onClick={toggleLargeScreenMenu}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
@@ -457,8 +599,11 @@ const Navbar = () => {
               <hr className="border-gray-300" />
             </div>
           )}
-          <div className="space-y-2">
-            <h2 className="text-[#7a5515] font-semibold text-sm px-2">Pages</h2>
+          {/* <div className="space-y-2">
+            <h2 className="text-[#7a5515] font-semibold text-sm px-2">
+              Pages
+              <hr className="bg-[#7a5515]" />
+            </h2>
             <div
               className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
             >
@@ -483,9 +628,12 @@ const Navbar = () => {
               </Link>
               <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
             </div>
-          </div>
+          </div> */}
           <div className="space-y-2">
-            <h2 className="text-[#7a5515] font-semibold text-sm px-2">Account</h2>
+            <h2 className="text-[#7a5515] font-semibold text-sm px-2">
+              Account
+              <hr className="bg-[#7a5515]" />
+            </h2>
             {isAuth ? (
               <>
                 <div
@@ -519,7 +667,9 @@ const Navbar = () => {
             ) : (
               <>
                 <div
-                  className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+                  className="group rounded-md transition-none duration-500 p-2 ease
+
+-in-out group hover:bg-[#7a5515] cursor-pointer"
                 >
                   <button
                     onClick={() => {
@@ -551,22 +701,23 @@ const Navbar = () => {
           </div>
         </nav>
       </div>
+      {/* Backdrop for Mobile Menu */}
       {isMenuOpen && (
         <div
-          className="fixed inset-0 bg-transparent backdrop-blur-[2px] bg-opacity-30 z-40 lg:hidden"
+          className="fixed inset-0 bg-transparent backdrop-blur-[2px] bg-opacity-30 z-50 lg:hidden"
           onClick={toggleMenu}
         ></div>
       )}
+      {/* Backdrop for Large Screen Menu */}
       {isLargeScreenMenuOpen && (
         <div
-          className="fixed inset-0 bg-transparent backdrop-blur-[2px] bg-opacity-30 z-40 hidden lg:block"
+          className="fixed inset-0 bg-transparent backdrop-blur-[2px] bg-opacity-30 z-50 hidden lg:block"
           onClick={toggleLargeScreenMenu}
         ></div>
       )}
+      {/* Login Modal */}
       {showLoginModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-white bg-clip-text bg-opacity-40 backdrop-blur-[2px]"
-        >
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-white bg-opacity-40 backdrop-blur-[2px]">
           <div
             ref={loginModalRef}
             className="bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 relative animate-fade-in"
@@ -580,7 +731,7 @@ const Navbar = () => {
             <h2 className="text-2xl font-bold text-center mb-6 text-[#7a5515]">
               Login
             </h2>
-            <div className="space-y-5">
+            <form onSubmit={handleLoginSubmit} className="space-y-5">
               <input
                 type="email"
                 name="email"
@@ -602,7 +753,6 @@ const Navbar = () => {
               {error && <p className="text-[#7a5515] text-sm text-center">{error}</p>}
               <button
                 type="submit"
-                onClick={handleLoginSubmit}
                 className={`w-full py-2 cursor-pointer rounded-lg bg-[#7a5515] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200 ${
                   loading ? 'opacity-60 cursor-not-allowed' : ''
                 }`}
@@ -613,20 +763,20 @@ const Navbar = () => {
               <p className="text-center text-sm text-gray-600">
                 New here?{' '}
                 <button
+                  type="button"
                   onClick={openRegisterModal}
                   className="text-[#7a5515] hover:underline"
                 >
                   Register now
                 </button>
               </p>
-            </div>
+            </form>
           </div>
         </div>
       )}
+      {/* Register Modal */}
       {showRegisterModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-white bg-clip-text bg-opacity-40 backdrop-blur-[2px]"
-        >
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-white bg-clip-text bg-opacity-40 backdrop-blur-[2px]">
           <div
             ref={registerModalRef}
             className="bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 relative animate-fade-in"
@@ -640,7 +790,7 @@ const Navbar = () => {
             <h2 className="text-2xl font-bold text-center mb-6 text-[#7a5515]">
               Register
             </h2>
-            <div className="space-y-5">
+            <form onSubmit={handleRegisterSubmit} className="space-y-5">
               <input
                 type="text"
                 name="username"
@@ -671,7 +821,6 @@ const Navbar = () => {
               {error && <p className="text-[#7a5515] text-sm text-center">{error}</p>}
               <button
                 type="submit"
-                onClick={handleRegisterSubmit}
                 className={`w-full py-2 cursor-pointer rounded-lg bg-[#7a5515] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200 ${
                   loading ? 'opacity-60 cursor-not-allowed' : ''
                 }`}
@@ -682,13 +831,76 @@ const Navbar = () => {
               <p className="text-center text-sm text-gray-600">
                 Already have an account?{' '}
                 <button
+                  type="button"
                   onClick={openLoginModal}
                   className="text-[#7a5515] hover:underline"
                 >
                   Login
                 </button>
               </p>
-            </div>
+            </form>
+          </div>
+        </div>
+      )}
+      {/* OTP Modal */}
+      {showOTPModal && (
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-clip-text bg-white bg-opacity-40 backdrop-blur-[2px]">
+          <div
+            ref={otpModalRef}
+            className="bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 relative animate-fade-in"
+          >
+            {console.log('OTP modal rendering')}
+            <button
+              className="absolute top-3 right-3 text-gray-400 hover:text-red-600 text-2xl font-bold"
+              onClick={closeModals}
+            >
+              &times;
+            </button>
+            <h2 className="text-2xl font-bold text-center mb-6 text-[#7a5515]">
+              Verify OTP
+            </h2>
+            <p className="text-center text-sm text-gray-600 mb-4">
+              Enter the 6-digit OTP sent to Shraddha Media Admin
+            </p>
+            <form onSubmit={handleOTPSubmit} className="space-y-5">
+              <div className="flex justify-between gap-2">
+                {otp.map((digit, index) => (
+                  <input
+                    key={index}
+                    type="text"
+                    maxLength="1"
+                    value={digit}
+                    onChange={(e) => handleOTPChange(e, index)}
+                    onPaste={index === 0 ? handleOTPPaste : undefined}
+                    ref={(el) => (otpInputs.current[index] = el)}
+                    className="w-12 h-12 text-center text-lg border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7a5515]"
+                  />
+                ))}
+              </div>
+              <p className="text-center text-sm text-gray-600">
+                Time remaining: {Math.floor(timer / 60)}:{(timer % 60).toString().padStart(2, '0')}
+              </p>
+              {otpError && <p className="text-[#7a5515] text-sm text-center">{otpError}</p>}
+              <button
+                type="submit"
+                className={`w-full py-2 cursor-pointer rounded-lg bg-[#7a5515] text-white font-semibold shadow hover:bg-[#b67522] transition-all duration-200 ${
+                  loading || timer === 0 ? 'opacity-60 cursor-not-allowed' : ''
+                }`}
+                disabled={loading || timer === 0}
+              >
+                {loading ? 'Verifying...' : 'Verify OTP'}
+              </button>
+              <button
+                type="button"
+                onClick={handleResendOTP}
+                className={`w-full py-2 cursor-pointer rounded-lg border border-[#7a5515] text-[#7a5515] font-semibold hover:bg-[#7a5515] hover:text-white transition-all duration-200 ${
+                  timer > 0 || loading ? 'opacity-60 cursor-not-allowed' : ''
+                }`}
+                disabled={timer > 0 || loading}
+              >
+                Resend OTP
+              </button>
+            </form>
           </div>
         </div>
       )}

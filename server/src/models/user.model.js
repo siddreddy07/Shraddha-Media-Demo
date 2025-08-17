@@ -9,7 +9,8 @@ const userSchema = new mongoose.Schema({
 
     otp: { type: String },
     otpExpiresIn: { type: Date },
-    news: [{ type: mongoose.Schema.Types.ObjectId, ref: "News" }]
+    news: [{ type: mongoose.Schema.Types.ObjectId, ref: "News" }],
+    isVerified: { type: Boolean, default: false }
   },
   { timestamps: true })
 

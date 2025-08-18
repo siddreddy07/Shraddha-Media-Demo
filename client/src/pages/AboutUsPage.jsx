@@ -35,24 +35,28 @@ const AboutUsPage = () => {
 
         {/* Call to Action */}
 
-            <div className='flex items-center justify-center gap-4'>
-        <div className="lg:mt-12 mt-4 animate-slide-up delay-400">
-          <a
-            href="/"
-            className="inline-block lg:px-8 py-3 px-4 lg:py-3 bg-gray-800 text-white rounded-full text-lg font-medium hover:bg-gray-700 transition-colors duration-300"
-          >
-            <p className='flex items-center text-[14px] lg:text-md justify-center gap-2'>News Section <Newspaper /></p>
-          </a>
-        </div>
-        <div className="lg:mt-12 mt-4 animate-slide-up delay-400">
-          <a
-            href="/contact-us"
-            className="inline-block lg:px-8 py-3 px-4 lg:py-3 bg-gray-800 text-white rounded-full text-lg font-medium hover:bg-gray-700 transition-colors duration-300"
-          >
-            <p className='flex items-center text-[14px] lg:text-md justify-center gap-2'>Join Our Mission <Rocket /></p>
-          </a>
-        </div>
-            </div>
+            <div className="flex mb-6 w-full items-center justify-center gap-2 sm:gap-4 lg:gap-6 px-4">
+  <div className="mt-4 lg:mt-12 animate-slide-up delay-400 w-full sm:w-auto">
+    <a
+      href="/"
+      className="inline-block sm:w-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3 bg-gray-800 text-white rounded-full text-sm sm:text-base lg:text-lg font-medium hover:bg-gray-700 transition-colors duration-300 text-center"
+    >
+      <p className="flex items-center justify-center gap-2 text-[10px] sm:text-sm lg:text-base">
+        News Section <Newspaper size={14}/>
+      </p>
+    </a>
+  </div>
+  <div className="mt-4 lg:mt-12 animate-slide-up delay-400 w-full sm:w-auto">
+    <a
+      href="/contact-us"
+      className="inline-block sm:w-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3 bg-gray-800 text-white rounded-full text-[10px] sm:text-base lg:text-lg font-medium hover:bg-gray-700 transition-colors duration-300 text-center"
+    >
+      <p className="flex items-center justify-center gap-2 text-xs sm:text-sm lg:text-base">
+        Join Us <Rocket size={14}/>
+      </p>
+    </a>
+  </div>
+</div>
 
       </div>
     </div>

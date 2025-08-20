@@ -8,7 +8,6 @@ export default function NewsPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    getallnews();
   }, []);
 
   // Map backend category keys to display names
@@ -112,7 +111,7 @@ export default function NewsPage() {
                   className="w-full h-64 md:h-96 object-cover transition-transform duration-300 hover:scale-[1.02]"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4 rounded-b-lg">
-                  <h2 className="text-xl md:text-2xl font-bold text-white">{trendingNews[0].title}</h2>
+                  <h2 className="text-base line-clamp-3 sm:line-clamp-4 md:text-2xl font-bold text-white">{trendingNews[0].title}</h2>
                   
                   <div className="flex items-center justify-between w-full">
                     <p className="text-sm text-gray-200">

@@ -293,6 +293,9 @@ export const getLatestTrendingAndOthers = async (req, res) => {
       nonTrendingByCategory[category] = news;
     }
 
+    console.log('Trending : ',trendingNews)
+    console.log('Non Trending News : ',nonTrendingByCategory)
+
     res.json({
       success: true,
       trendingNews,

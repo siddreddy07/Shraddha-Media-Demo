@@ -15,10 +15,11 @@ import ContactUsPage from './pages/ContactUsPage';
 const App = () => {
 
 
-    const { isAuth, user,checkAuth, register, login, logout } = useContext(AuthContext);
+    const { isAuth, user,checkAuth,getallnews, register, login, logout } = useContext(AuthContext);
 
     useEffect(()=>{
       checkAuth()
+      getallnews();
     },[])
 
   return (

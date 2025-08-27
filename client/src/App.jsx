@@ -15,12 +15,14 @@ import ContactUsPage from './pages/ContactUsPage';
 const App = () => {
 
 
-    const { isAuth, user,checkAuth,getallnews, register, login, logout } = useContext(AuthContext);
+    const { isAuth,news, user,checkAuth,getallnews, register, login, logout } = useContext(AuthContext);
 
     useEffect(()=>{
-      checkAuth()
-      getallnews();
-    },[])
+      if(!news){
+        checkAuth()
+        getallnews();
+      }
+    },[news,user])
 
   return (
     <div className='h-full'>

@@ -28,7 +28,6 @@ const App = () => {
     position="top-center"
     reverseOrder={false}
   />
-      <BrowserRouter>
     
   
           <Routes>
@@ -53,7 +52,6 @@ const App = () => {
   
           </Routes>
   
-      </BrowserRouter>
 
       
 

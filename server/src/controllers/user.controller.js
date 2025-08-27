@@ -59,61 +59,77 @@ export const resendotp = async(req,res)=>{
 
 export const verifyOTP = async (req, res) => {
   try {
-    const { userId, otp } = req.body;
+    const { otp } = req.body;
 
-    console.log("otp : ",otp)
-
-    if (!userId || !otp) {
-      return res.status(400).json({ success: false, message: "Fields are Required" });
+    if (!req.session.otp || !req.session.userData) {
+      return res.status(400).json({ success: false, message: "OTP expired. Request a new one." });
     }
 
     const now = Date.now();
-    const userverify = await User.findById(userId);
 
-    if (!userverify) {
-      return res.status(404).json({ success: false, message: "User not found" });
+    if (now > req.session.otpExpiresAt) {
+      // Clear session
+      req.session.otp = null;
+      req.session.userData = null;
+      req.session.otpAttempts = null;
+      req.session.otpExpiresAt = null;
+
+      return res.status(400).json({ success: false, message: "OTP expired. Request a new one." });
     }
 
-    if (now > userverify.otpExpiresIn) {
-      return res.status(400).json({ success: false, message: "OTP Expired. Please Try Again" });
+    req.session.otpAttempts = req.session.otpAttempts || 0;
+
+    if (parseInt(otp) !== req.session.otp) {
+      req.session.otpAttempts += 1;
+
+      if (req.session.otpAttempts >= 3) {
+        // Clear session after max attempts
+        req.session.otp = null;
+        req.session.userData = null;
+        req.session.otpAttempts = null;
+        req.session.otpExpiresAt = null;
+
+        return res.status(400).json({ success: false, message: "Maximum OTP attempts reached. Please request a new OTP." });
+      }
+
+      return res.status(400).json({
+        success: false,
+        message: `Invalid OTP. You have ${3 - req.session.otpAttempts} attempts left.`
+      });
     }
 
-    if (otp != userverify.otp) {
-      return res.status(400).json({ success: false, message: "Please Enter Valid OTP" });
-    }
+    const newUser = await User.create(req.session.userData);
 
-    const token = generateToken(userverify._id);
+    const token = generateToken(newUser._id);
 
-    console.log(token)
-
+    // ✅ Set cookie
     res.cookie("token", token, {
       httpOnly: true,
-      secure: true,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "none",
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
-    const updateduser = await User.findByIdAndUpdate(
-  userverify._id,
-  { isVerified: true },
-  { new: true, select: "_id username email" }
-);
+    req.session.otp = null;
+    req.session.userData = null;
+    req.session.otpAttempts = null;
+    req.session.otpExpiresAt = null;
 
-console.log("Updateduser :",updateduser)
     return res.status(200).json({
       success: true,
-      message: `OTP Verified ! Hi 👋 ${updateduser?.username}`,
-      user: updateduser
+      message: `OTP verified! Welcome, ${newUser.username}`,
+      user: { username: newUser.username, email: newUser.email }
     });
 
   } catch (error) {
-    console.log("error:", error.message);
-    return res.status(500).json({ success: false, message: "Server Error" });
+    console.error(error);
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
 
-//Deelte user 
+
+//Delte user 
 
 export const deleteUser = async(req,res)=>{
     try {
@@ -156,15 +172,14 @@ export const registerUser = async (req, res) => {
 
         console.log("OTP is : ",otp)
 
-        const newUser = await User.create({ username, email, password: hashedPassword ,otp,otpExpiresIn:expiresAt});
-        
-        await newUser.save()
+         req.session.otp = otp;
+    req.session.otpExpiresAt = expiresAt;
+    req.session.userData = { username, email, password: hashedPassword };
+    req.session.otpAttempts = 0;
 
-        await sendOtpEmail(newUser.email, otp);
+        await sendOtpEmail(email, otp);
 
-        const safeUser = await User.findById(newUser._id).select("_id username email");
-
-        res.status(201).json({success:true, message: "OTP Sent successful",user:safeUser});
+        res.status(201).json({success:true, message: "OTP Sent successful",user:email});
     } catch (error) {
         console.log("error :",error.message)
         res.status(500).json({ message: "Server error", error });

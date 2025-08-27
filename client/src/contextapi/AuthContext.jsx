@@ -1,6 +1,7 @@
 import { createContext, useState, useEffect } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 export const AuthContext = createContext();
 
@@ -8,6 +9,8 @@ export const AuthProvider = ({ children }) => {
   const [isAuth, setIsAuth] = useState(false);
   const [user, setUser] = useState(null); // store logged-in user data if needed
   const [news,setnews] = useState(null)
+
+  const navigate = useNavigate()
 
 
 
@@ -41,8 +44,10 @@ const register = async (formData) => {
     // check if backend sent a message
     if (err.response && err.response.data?.message) {
       toast.error(err.response.data.message); // e.g. "User already exists"
+      return false
     } else {
       toast.error("❌ Unable to Register. Try again later.");
+      return false
     }
   }
 };

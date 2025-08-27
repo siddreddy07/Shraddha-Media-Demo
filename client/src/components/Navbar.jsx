@@ -211,11 +211,16 @@ const Navbar = () => {
     setError('');
     try {
       const response = await register({ username: form.username, email: form.email, password: form.password });
-      console.log('Register response:', response);
-      setUserId(response?._id);
-      await checkAuth();
-      openOTPModal();
-      setLoading(false);
+      if(response){
+        console.log('Register response:', response);
+        setUserId(response?._id);
+        await checkAuth();
+        openOTPModal();
+        setLoading(false);
+      }
+      navigate('/')
+      setLoading(false)
+      setShowRegisterModal(false)
     } catch (err) {
       console.error('Registration error:', err);
       setLoading(false);
@@ -717,7 +722,7 @@ const Navbar = () => {
       )}
       {/* Login Modal */}
       {showLoginModal && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center bg-white bg-opacity-40 backdrop-blur-[2px]">
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-white bg-opacity-40 bg-clip-text backdrop-blur-[2px]">
           <div
             ref={loginModalRef}
             className="bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 relative animate-fade-in"

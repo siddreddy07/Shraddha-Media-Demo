@@ -1,5 +1,6 @@
 import express from 'express'
 import cookieParser from 'cookie-parser';
+import session from "express-session";
 import dotenv from 'dotenv';
 import { connectDb } from './src/config/connectDb.js';
 import cors from 'cors';
@@ -20,6 +21,13 @@ const PORT = process.env.PORT || 8000;
 
 app.use(express.json())
 app.use(cookieParser())
+
+app.use(session({
+  secret:process.env.SESSION_SECRET,
+  resave:false,
+  saveUninitialized:true,
+  cookie:{maxAge:60*1000}
+}))
 
 const allowedOrigins = [
   'https://shraddh-media-frontend.netlify.app',

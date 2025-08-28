@@ -266,8 +266,8 @@ export const deleteArticle = async (req, res) => {
 
 export const getLatestTrendingAndOthers = async (req, res) => {
   try {
-    // 1️⃣ Get top 4 latest news (trending or not)
-    let trendingNews = await News.find({})
+    // 1️⃣ Get top 4 latest TRENDING news only
+    let trendingNews = await News.find({ trending: true })
       .sort({ createdAt: -1 }) // strictly latest first
       .limit(4)
       .select('title description image category trending createdAt')
@@ -278,12 +278,13 @@ export const getLatestTrendingAndOthers = async (req, res) => {
     // 2️⃣ Get all categories
     const categories = await News.distinct('category');
 
-    // 3️⃣ For each category, get latest news except the ones above
+    // 3️⃣ For each category, get latest NON-TRENDING news except the ones above
     const nonTrendingByCategory = {};
     for (let category of categories) {
       const news = await News.find({
         category,
-        _id: { $nin: trendingIds }
+        trending: { $ne: true },   // exclude trending ones
+        _id: { $nin: trendingIds } // exclude already used trending
       })
         .sort({ createdAt: -1 })
         .limit(4)
@@ -293,8 +294,8 @@ export const getLatestTrendingAndOthers = async (req, res) => {
       nonTrendingByCategory[category] = news;
     }
 
-    console.log('Trending : ',trendingNews)
-    console.log('Non Trending News : ',nonTrendingByCategory)
+    console.log('Trending:', trendingNews);
+    console.log('Non Trending News:', nonTrendingByCategory);
 
     res.json({
       success: true,

@@ -278,13 +278,12 @@ export const getLatestTrendingAndOthers = async (req, res) => {
     // 2️⃣ Get all categories
     const categories = await News.distinct('category');
 
-    // 3️⃣ For each category, get latest NON-TRENDING news except the ones above
+    // 3️⃣ For each category, get latest news (trending or non-trending) except top 4 global trending
     const nonTrendingByCategory = {};
     for (let category of categories) {
       const news = await News.find({
         category,
-        trending: { $ne: true },   // exclude trending ones
-        _id: { $nin: trendingIds } // exclude already used trending
+        _id: { $nin: trendingIds } // exclude only top 4 trending
       })
         .sort({ createdAt: -1 })
         .limit(4)
@@ -295,7 +294,7 @@ export const getLatestTrendingAndOthers = async (req, res) => {
     }
 
     console.log('Trending:', trendingNews);
-    console.log('Non Trending News:', nonTrendingByCategory);
+    console.log('Category-wise news:', nonTrendingByCategory);
 
     res.json({
       success: true,
@@ -307,6 +306,7 @@ export const getLatestTrendingAndOthers = async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 };
+
 
 
 

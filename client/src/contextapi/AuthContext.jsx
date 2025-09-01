@@ -58,13 +58,15 @@ const register = async (formData) => {
       const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/login`, formData, {
         withCredentials: true,
       });
-      setIsAuth(true);
-      console.log(res.data.user)
+      if (res.data?.success) {
+        setIsAuth(true);
       setUser(res.data.user);
       checkAuth()
-      toast.success('Login Successfull')
+      toast.success(res.data.message || "✅ Registration Successful!");
+    }
     } catch (err) {
       console.error("Login failed", err);
+      toast.error("Invalid Credentials / Try Again Later")
     }
   };
 

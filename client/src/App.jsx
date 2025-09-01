@@ -18,11 +18,12 @@ const App = () => {
     const { isAuth,news, user,checkAuth,getallnews, register, login, logout } = useContext(AuthContext);
 
     useEffect(()=>{
-      if(!news){
+      if(!user || !news){
         checkAuth()
         getallnews();
       }
     },[news,user])
+
 
   return (
     <div className='h-full'>

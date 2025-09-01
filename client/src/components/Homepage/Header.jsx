@@ -3,11 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../contextapi/AuthContext";
 
 export default function NewsPage() {
-  const { getallnews, news } = useContext(AuthContext);
+  const { getallnews,checkAuth, news } = useContext(AuthContext);
   const navigate = useNavigate();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+      window.scrollTo(0, 0);
+    
   }, []);
 
   // Map backend category keys to display names

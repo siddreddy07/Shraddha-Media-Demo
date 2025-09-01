@@ -17,12 +17,14 @@ const App = () => {
 
     const { isAuth,news, user,checkAuth,getallnews, register, login, logout } = useContext(AuthContext);
 
-    useEffect(()=>{
-      if(!user || !news){
-        checkAuth()
-        getallnews();
-      }
-    },[news,user])
+useEffect(() => {
+  if (!news?.length<0) {
+    getallnews();
+  }
+  if (!user) {
+    checkAuth();
+  }
+}, [news, user]);
 
 
   return (

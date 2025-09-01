@@ -8,9 +8,11 @@ const Homepage = () => {
   const { getallnews,checkAuth, news } = useContext(AuthContext);
 
   useEffect(()=>{
-    checkAuth()
-    getallnews()
+    
+      getallnews()
      window.scrollTo(0, 0);
+    
+
   },[])
   return (
     <div className='min-h-screen w-full'>

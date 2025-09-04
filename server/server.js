@@ -48,7 +48,7 @@ app.get('/',(req,res)=>{
 })
 
 
-app.use('/api/auth',(req,res)=>{
+app.use('/api/auth',(req,res,next)=>{
   res.set('Cache-Control','no-store, no-cache, must-revalidate');
   next();
 })

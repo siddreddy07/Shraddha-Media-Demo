@@ -20,9 +20,6 @@ console.log(process.env.MONGO_URI)
 // };
 
 
-
-import mongoose from "mongoose";
-
 let cached = global.mongoose; // global storage for the db
 
 if (!cached) cached = global.mongoose = { conn: null, promise: null };

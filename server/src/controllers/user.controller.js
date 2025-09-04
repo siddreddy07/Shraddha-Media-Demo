@@ -6,7 +6,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 import bcrypt from 'bcrypt';
 import { sendOtpEmail } from "../services/sendOtpEmail.js";
-
+import {connectDb} from '../config/connectDb.js'
 
 // Generate JWT token
 const generateToken = (userId) => {
@@ -23,6 +23,8 @@ export const resendotp = async(req,res)=>{
         console.log(req.body)
 
         const {userId} = req.body
+        
+                await connectDb()
 
         const user = await User.findById(userId)
 
@@ -60,6 +62,9 @@ export const resendotp = async(req,res)=>{
 export const verifyOTP = async (req, res) => {
   try {
     const { otp } = req.body;
+
+    
+            await connectDb()
 
     if (!req.session.otp || !req.session.userData) {
       return res.status(400).json({ success: false, message: "OTP expired. Request a new one." });
@@ -134,6 +139,9 @@ export const verifyOTP = async (req, res) => {
 export const deleteUser = async(req,res)=>{
     try {
         const {email} = req.body
+
+        
+                await connectDb()
     
         const user = await User.findOneAndDelete({email})
 
@@ -160,6 +168,10 @@ export const registerUser = async (req, res) => {
     console.log(username)
 
     try {
+
+      
+              await connectDb()
+
         const existingUser = await User.findOne({ email });
         if (existingUser) return res.status(401).json({success:false, message: "User already exists" });
 
@@ -190,6 +202,10 @@ export const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     try {
+
+      
+              await connectDb()
+
         const user = await User.findOne({ email });
         if (!user) return res.status(400).json({ message: "User not found" });
 
@@ -214,6 +230,9 @@ export const loginUser = async (req, res) => {
 
 export const checkauth = async (req, res) => {
   try {
+
+    
+            await connectDb()
     const user = await User.findById(req.userId.id).select('-password -refreshToken -otp -otpExpiresIn');
     if (!user) return res.status(404).json({ message: 'User not found' });
     res.json({ user });
@@ -244,6 +263,9 @@ export const addnewsArticle = async(req,res)=>{
     try {
 
         let imgurl
+
+        
+                await connectDb()
 
         const {id} = req.userId
 

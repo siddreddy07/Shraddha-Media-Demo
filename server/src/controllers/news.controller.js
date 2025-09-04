@@ -2,11 +2,14 @@ import { deleteImage } from "../helpers/upload.js";
 import { News } from "../models/newsarticles.model.js";
 import { User } from "../models/user.model.js";
 import { uploadfile } from "./user.controller.js";
+import {connectDb} from '../config/connectDb.js'
 
 
 export const readArtcile = async (req, res) => {
 
     try {
+
+        await connectDb()
 
         const { id } = req.params;
 
@@ -54,6 +57,7 @@ export const getArticleByCategory = async (req, res) => {
 
   try {
     // Build filter
+    await connectDb()
     const filter = category ? { category } : {};
 
     // 1️⃣ Get latest articles first (priority)
@@ -133,6 +137,9 @@ export const getCategoryNews = async (req, res) => {
     const {id} = req.userId;
     const { category } = req.params;
 
+    
+        await connectDb()
+
     if (!category) {
       return res.status(400).json({ message: "Category is required" });
     }
@@ -175,6 +182,8 @@ export const getCategoryNews = async (req, res) => {
 
 export const editArticle = async (req, res) => {
   try {
+    
+        await connectDb()
     const { id } = req.params;
     const { title, image, description, trending, category } = req.body;
     const uploadedFilePath = req?.file?.path;
@@ -223,6 +232,8 @@ export const editArticle = async (req, res) => {
 
 export const deleteArticle = async (req, res) => {
   try {
+    
+        await connectDb()
     const {id} = req.userId;
     const {articleId} = req.params;
     console.log(articleId)
@@ -266,6 +277,10 @@ export const deleteArticle = async (req, res) => {
 
 export const getLatestTrendingAndOthers = async (req, res) => {
   try {
+
+    
+        await connectDb()
+
     // 1️⃣ Get top 4 latest TRENDING news only
     let trendingNews = await News.find({ trending: true })
       .sort({ createdAt: -1 }) // strictly latest first

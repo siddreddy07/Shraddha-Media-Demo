@@ -2,7 +2,6 @@ import express from 'express'
 import cookieParser from 'cookie-parser';
 import session from "express-session";
 import dotenv from 'dotenv';
-import { connectDb } from './src/config/connectDb.js';
 import cors from 'cors';
 
 
@@ -61,5 +60,4 @@ app.use('/api/news',newsRoutes)
 
 app.listen(PORT, ()=>{
     console.log(`Server is running on port ${PORT}`);
-    connectDb();
 })

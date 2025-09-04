@@ -48,8 +48,14 @@ app.get('/',(req,res)=>{
 })
 
 
+app.use('/api/auth',(req,res)=>{
+  res.set('Cache-Control','no-store, no-cache, must-revalidate');
+  next();
+})
 
 app.use('/api/auth',userRoutes)
+
+
 
 app.use('/api/news',newsRoutes)
 

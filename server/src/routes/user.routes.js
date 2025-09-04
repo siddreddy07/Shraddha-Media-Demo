@@ -6,6 +6,12 @@ import { User } from '../models/user.model.js';
 
 const router = express.Router();
 
+router.use('/api/auth',(req,res,next)=>{
+  res.set('Cache-Control','no-store, no-cache, must-revalidate');
+  next();
+})
+
+
 export const upload = multer({
     storage:diskStorage({}),
     limits: {fileSize: 5 * 1024 * 1024},

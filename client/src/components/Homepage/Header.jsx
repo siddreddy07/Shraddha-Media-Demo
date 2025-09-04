@@ -89,7 +89,70 @@ export default function NewsPage() {
 
   // If news is not yet loaded, show loading state
   if (!news?.trendingNews && !news?.nonTrendingByCategory) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <div className="min-h-screen cursor-progress flex w-full bg-transparent items-start mt-16 lg:mt-20 justify-center">
+
+      <div className="grid md:grid-cols-3 gap-4 w-full p-4 lg:px-20">
+  {/* Main Story Skeleton */}
+  <div className="md:col-span-2 animate-pulse">
+    <div className="h-64 md:h-96 bg-gray-300 rounded-lg mb-3"></div>
+    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
+    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
+    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+  </div>
+
+  {/* Smaller Stories Skeletons */}
+  <div className="space-y-4 animate-pulse md:mt-0">
+    {[1, 2, 3].map((_, i) => (
+      <div key={i} className="flex gap-3">
+        {/* Image */}
+        <div className="w-32 h-28 bg-gray-300 rounded-md flex-shrink-0"></div>
+
+        {/* Text */}
+        <div className="flex flex-col justify-between flex-1">
+          <div className="h-4 w-3/4 bg-gray-300 rounded mb-2 mt-2"></div>
+          <div className="h-3 w-full bg-gray-200 rounded mb-1"></div>
+          <div className="flex justify-between w-full">
+            <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+            <div className="h-3 w-1/6 bg-gray-300 rounded"></div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+    <div className="lg:flex hidden items-start w-[100vw] gap-10">
+
+    <div className="md:col-span-2 w-64 animate-pulse">
+    <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
+    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
+    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
+    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+  </div>
+    <div className="md:col-span-2 w-64 animate-pulse">
+    <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
+    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
+    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
+    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+  </div>
+    <div className="md:col-span-2 w-64 animate-pulse">
+    <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
+    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
+    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
+    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+  </div>
+    <div className="md:col-span-2 hidden xl:block w-64 animate-pulse">
+    <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
+    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
+    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
+    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+  </div>
+
+    </div>
+
+</div>
+
+
+    </div>;
   }
 
   return (

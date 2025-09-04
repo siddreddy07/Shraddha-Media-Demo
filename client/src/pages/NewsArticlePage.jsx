@@ -120,8 +120,59 @@ const NewsArticlePage = () => {
   // Show loading message while fetching data
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <p className="text-gray-600 text-lg">Loading article...</p>
+      <div className="min-h-screen bg-transparent w-full flex items-center justify-center">
+
+        <div className="min-h-screen w-full mt-10 animate-pulse">
+  {/* Main container */}
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-24 py-8">
+    {/* Grid for article and sidebar */}
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Main article section */}
+      <div className="lg:col-span-2 space-y-4">
+        {/* Title / Back */}
+        <div className="h-8 w-48 bg-gray-300 rounded"></div>
+
+        {/* Main article card */}
+        <div className="bg-white rounded-lg shadow-md overflow-hidden space-y-4">
+          <div className="h-44 md:h-72 xl:h-[56vh] bg-gray-300 w-full rounded"></div>
+          <div className="p-6 space-y-4">
+            <div className="h-6 w-3/4 bg-gray-300 rounded"></div>
+            <div className="flex justify-between gap-4">
+              <div className="h-4 w-1/4 bg-gray-300 rounded"></div>
+              <div className="h-4 w-1/6 bg-gray-300 rounded"></div>
+            </div>
+            <div className="space-y-2">
+              <div className="h-3 w-full bg-gray-200 rounded"></div>
+              <div className="h-3 w-full bg-gray-200 rounded"></div>
+              <div className="h-3 w-5/6 bg-gray-200 rounded"></div>
+              <div className="h-6 w-32 bg-gray-300 rounded mt-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Sidebar for previous articles */}
+      <div className="lg:col-span-1 space-y-4">
+        <div className="h-6 w-40 bg-gray-300 rounded mb-2"></div>
+
+        {[1, 2, 3, 4].map((_, i) => (
+          <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden space-y-2">
+            <div className="h-24 xl:h-28 w-full bg-gray-300 rounded"></div>
+            <div className="p-4 space-y-2">
+              <div className="h-4 w-5/6 bg-gray-300 rounded"></div>
+              <div className="flex justify-between gap-2">
+                <div className="h-3 w-1/3 bg-gray-200 rounded"></div>
+                <div className="h-3 w-1/6 bg-gray-200 rounded"></div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+
       </div>
     );
   }

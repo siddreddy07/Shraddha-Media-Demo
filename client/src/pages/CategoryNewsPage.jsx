@@ -78,11 +78,88 @@ const CategoryNewsPage = () => {
   const mainStory = newsData.latest[0] || {};
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <div className="min-h-screen flex cursor-progress items-center w-full bg-transparent justify-center">
+
+      <div className="min-h-screen w-full mt-4 md:px-16 p-0 lg:p-0">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {/* Category Title Skeleton */}
+    <div className="h-10 w-1/3 bg-gray-300 rounded mb-2 animate-pulse"></div>
+    <div className="h-4 w-2/3 bg-gray-200 rounded mb-6 animate-pulse"></div>
+
+    {/* Mobile Layout Skeleton */}
+    <div className="md:hidden">
+      {/* Main Story */}
+      <div className='ring-1 ring-gray-300 group rounded-lg p-4 bg-white shadow-md animate-pulse'>
+        <div className="h-64 bg-gray-300 rounded mb-4"></div>
+        <div className="h-6 bg-gray-300 rounded w-3/4 mb-2"></div>
+        <div className="h-4 bg-gray-300 rounded w-1/2 mb-2"></div>
+        <div className="h-4 bg-gray-300 rounded w-1/4 mb-4"></div>
+        <div className="h-20 bg-gray-200 rounded"></div>
+      </div>
+
+      {/* Smaller Stories */}
+      <div className="mt-6 space-y-4">
+        {[1, 2, 3].map((_, i) => (
+          <div key={i} className="flex gap-3 animate-pulse">
+            <div className="w-32 h-28 bg-gray-300 rounded-md flex-shrink-0 hidden md:block"></div>
+            <div className="flex flex-col justify-between flex-1">
+              <div className="h-64 bg-gray-300 rounded mb-2 mt-2 w-full"></div>
+              <div className="h-3 bg-gray-200 rounded mb-1 w-full"></div>
+              <div className="flex justify-between w-full">
+                <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+                <div className="h-3 w-1/6 bg-gray-300 rounded"></div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Tab Layout Skeleton */}
+    <div className="md:block hidden lg:hidden">
+      <div className="grid ring-1 ring-gray-300 rounded-lg p-4 bg-white shadow-md grid-cols-1 gap-6 animate-pulse">
+        <div className="h-64 bg-gray-300 rounded mb-4"></div>
+        {[1, 2, 3].map((_, i) => (
+          <div key={i} className="h-40 bg-gray-300 rounded mb-4"></div>
+        ))}
+      </div>
+    </div>
+
+    {/* Desktop Layout Skeleton */}
+    <div className="hidden lg:block">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-pulse">
+        {/* Main Story */}
+        <div className="col-span-2 h-[80vh] bg-gray-300 rounded-lg"></div>
+        {/* Smaller Stories */}
+        <div className="col-span-1 space-y-4">
+          {[1, 2, 3].map((_, i) => (
+            <div key={i} className="h-52 w-80 bg-gray-300 rounded-lg"></div>
+          ))}
+        </div>
+      </div>
+      {/* News Grid Skeleton */}
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+        {[1, 2, 3, 4, 5, 6].map((_, i) => (
+          <div key={i} className="h-64 bg-gray-300 rounded-lg w-80 animate-pulse"></div>
+        ))}
+      </div>
+    </div>
+
+    {/* Pagination Skeleton */}
+    <div className="flex justify-center gap-3 mt-8">
+      <div className="h-8 w-8 bg-gray-300 rounded"></div>
+      <div className="h-8 w-12 bg-gray-300 rounded"></div>
+      <div className="h-8 w-8 bg-gray-300 rounded"></div>
+    </div>
+  </div>
+</div>
+
+
+    </div>;
   }
 
   // Check if both latest and category data are empty
-  if (newsData.latest.length === 0 && currentCategoryData.length === 0) {
+  if (newsData.latest.length === 0 && !loading && currentCategoryData.length === 0) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-4">
         <h2 className="md:text-2xl text-sm font-semibold text-gray-800 mb-4">

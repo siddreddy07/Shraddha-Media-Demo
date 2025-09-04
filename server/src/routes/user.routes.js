@@ -6,7 +6,7 @@ import { User } from '../models/user.model.js';
 
 const router = express.Router();
 
-router.use('/api/auth',(req,res,next)=>{
+router.use((req,res,next)=>{
   res.set('Cache-Control','no-store, no-cache, must-revalidate');
   next();
 })

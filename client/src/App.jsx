@@ -11,6 +11,7 @@ import { AuthContext } from './contextapi/AuthContext'
 import Dashboard from './pages/dashboard'
 import AboutUsPage from './pages/AboutUsPage';
 import ContactUsPage from './pages/ContactUsPage';
+import OnCameraPage from './pages/OnCameraPage';
 
 const App = () => {
 
@@ -43,6 +44,7 @@ useEffect(() => {
               <Route path='/about-us' element={<AboutUsPage/>} />
               <Route path='/contact-us' element={<ContactUsPage/>} />
               <Route path=':category' element={<CategoryNewsPage/>} />
+              <Route path='/news/on-camera' element={<OnCameraPage/>} />
               <Route path='/dashboard/:category' element={<Dashboard/>} />
               <Route path='news/:category/:id' element={<NewsArticlePage/>} />
               <Route path='news/cms' element={

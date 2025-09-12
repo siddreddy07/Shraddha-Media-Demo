@@ -1,15 +1,18 @@
 import React, { useContext, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../contextapi/AuthContext";
+import OnCameraSection from "../../components/OnCameraSection"; // Adjust path based on your project structure
+import { useState } from "react";
 
 export default function NewsPage() {
-  const { getallnews,checkAuth, news } = useContext(AuthContext);
+  const { getallnews, checkAuth, news } = useContext(AuthContext);
   const navigate = useNavigate();
+  const [videos,setvideos] = useState(null)
 
   useEffect(() => {
-      window.scrollTo(0, 0);
-    
-  }, []);
+    window.scrollTo(0, 0);
+    setvideos(news?.oncameravideos)
+  }, [news]);
 
   // Map backend category keys to display names
   const categoryDisplayNames = {
@@ -18,8 +21,9 @@ export default function NewsPage() {
     sports: "Sports",
     "fashion/lifestyle": "Fashion/Lifestyle",
     "business & finance": "Business & Finance",
+    "Health/Fitness": "Health/Fitness",
+    "On Camera": "On Camera",
   };
-
 
   // Collect all trending news items (up to 5)
   const trendingNews = news?.trendingNews?.slice(0, 5) || [];
@@ -74,10 +78,12 @@ export default function NewsPage() {
                 </h4>
                 <div className="text-sm text-gray-600 line-clamp-2 mb-2 article-content" dangerouslySetInnerHTML={{ __html: article.description }}></div>
                 <div className="flex items-center justify-between w-full">
-                <p className="text-[8px] sm:text-xs text-gray-500">
-                  {article.date || new Date(article.createdAt).toLocaleDateString()}
-                </p>
-                <p className="text-[8px] sm:text-xs font-semibold text-[#7a5515]">~ {article?.user_id?.username}</p>
+                  <p className="text-[8px] sm:text-xs text-gray-500">
+                    {article.date || new Date(article.createdAt).toLocaleDateString()}
+                  </p>
+                  <p className="text-[8px] sm:text-xs font-semibold text-[#7a5515]">
+                    ~ {article?.user_id?.username}
+                  </p>
                 </div>
               </div>
             </div>
@@ -89,70 +95,47 @@ export default function NewsPage() {
 
   // If news is not yet loaded, show loading state
   if (!news?.trendingNews && !news?.nonTrendingByCategory) {
-    return <div className="min-h-screen cursor-progress flex w-full bg-transparent items-start mt-16 lg:mt-20 justify-center">
-
-      <div className="grid md:grid-cols-3 gap-4 w-full p-4 lg:px-20">
-  {/* Main Story Skeleton */}
-  <div className="md:col-span-2 animate-pulse">
-    <div className="h-64 md:h-96 bg-gray-300 rounded-lg mb-3"></div>
-    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
-    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
-    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
-  </div>
-
-  {/* Smaller Stories Skeletons */}
-  <div className="space-y-4 animate-pulse md:mt-0">
-    {[1, 2, 3].map((_, i) => (
-      <div key={i} className="flex gap-3">
-        {/* Image */}
-        <div className="w-32 h-28 bg-gray-300 rounded-md flex-shrink-0"></div>
-
-        {/* Text */}
-        <div className="flex flex-col justify-between flex-1">
-          <div className="h-4 w-3/4 bg-gray-300 rounded mb-2 mt-2"></div>
-          <div className="h-3 w-full bg-gray-200 rounded mb-1"></div>
-          <div className="flex justify-between w-full">
+    return (
+      <div className="min-h-screen cursor-progress flex w-full bg-transparent items-start mt-16 lg:mt-20 justify-center">
+        <div className="grid md:grid-cols-3 gap-4 w-full p-4 lg:px-20">
+          {/* Main Story Skeleton */}
+          <div className="md:col-span-2 animate-pulse">
+            <div className="h-64 md:h-96 bg-gray-300 rounded-lg mb-3"></div>
+            <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
+            <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
             <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
-            <div className="h-3 w-1/6 bg-gray-300 rounded"></div>
+          </div>
+
+          {/* Smaller Stories Skeletons */}
+          <div className="space-y-4 animate-pulse md:mt-0">
+            {[1, 2, 3].map((_, i) => (
+              <div key={i} className="flex gap-3">
+                <div className="w-32 h-28 bg-gray-300 rounded-md flex-shrink-0"></div>
+                <div className="flex flex-col justify-between flex-1">
+                  <div className="h-4 w-3/4 bg-gray-300 rounded mb-2 mt-2"></div>
+                  <div className="h-3 w-full bg-gray-200 rounded mb-1"></div>
+                  <div className="flex justify-between w-full">
+                    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+                    <div className="h-3 w-1/6 bg-gray-300 rounded"></div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="lg:flex hidden items-start w-[100vw] gap-10">
+            {[1, 2, 3, 4].map((_, i) => (
+              <div key={i} className="md:col-span-2 w-64 animate-pulse">
+                <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
+                <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
+                <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
+                <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-    ))}
-  </div>
-
-    <div className="lg:flex hidden items-start w-[100vw] gap-10">
-
-    <div className="md:col-span-2 w-64 animate-pulse">
-    <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
-    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
-    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
-    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
-  </div>
-    <div className="md:col-span-2 w-64 animate-pulse">
-    <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
-    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
-    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
-    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
-  </div>
-    <div className="md:col-span-2 w-64 animate-pulse">
-    <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
-    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
-    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
-    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
-  </div>
-    <div className="md:col-span-2 hidden xl:block w-64 animate-pulse">
-    <div className="h-64 md:h-64 bg-gray-300 rounded-lg mb-3"></div>
-    <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
-    <div className="h-4 w-1/2 bg-gray-300 rounded mb-1"></div>
-    <div className="h-3 w-1/4 bg-gray-300 rounded"></div>
-  </div>
-
-    </div>
-
-</div>
-
-
-    </div>;
+    );
   }
 
   return (
@@ -176,13 +159,11 @@ export default function NewsPage() {
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4 rounded-b-lg">
                   <h2 className="text-base line-clamp-3 sm:line-clamp-4 md:text-2xl font-bold text-white">{trendingNews[0].title}</h2>
-                  
                   <div className="flex items-center justify-between w-full">
                     <p className="text-sm text-gray-200">
-                    {trendingNews[0].date || new Date(trendingNews[0].createdAt).toLocaleDateString()}
-                  </p>
-                      <p className="text-xs font-bold text-gray-200">~ {trendingNews[0]?.user_id?.username}</p>
-                    
+                      {trendingNews[0].date || new Date(trendingNews[0].createdAt).toLocaleDateString()}
+                    </p>
+                    <p className="text-xs font-bold text-gray-200">~ {trendingNews[0]?.user_id?.username}</p>
                   </div>
                 </div>
               </div>
@@ -197,7 +178,6 @@ export default function NewsPage() {
                     className="flex gap-3 group cursor-pointer justify-between"
                     onClick={() => navigate(`/news/${encodeURIComponent(story.category)}/${story._id}`)}
                   >
-                    {/* Image - hidden on md (tablet), visible on mobile & lg+ */}
                     <div className="block md:hidden mt-4 lg:block flex-shrink-0 w-32 group lg:w-32 h-20 lg:h-28 overflow-hidden rounded-md">
                       <img
                         src={story.image}
@@ -205,23 +185,21 @@ export default function NewsPage() {
                         className="w-full h-full object-cover group-hover:scale-110 transition-all ease-linear duration-300 hover:scale-105"
                       />
                     </div>
-
-                    {/* Text */}
                     <div className="flex flex-col justify-between p-1 flex-1">
                       <h3 className="text-[12px] md:text-[16px] mt-2 group-hover:underline font-semibold text-gray-800 line-clamp-2">
                         {story.title}
                       </h3>
                       <div className="text-[12px] text-gray-600 line-clamp-2 mb-1 article-content" dangerouslySetInnerHTML={{ __html: story.description }}></div>
-                        <div className="flex items-center gap-4 sm:gap-0 justify-between w-full">
-                      <p className="text-[8px] md:text-[10px] lg:text-xs text-gray-500">
-                        {story.date || new Date(story.createdAt).toLocaleDateString()}
-                      </p>
-                      <p className="text-[8px] md:text-[12px] lg:text-xs line-clamp-1 lg:line-clamp-none font-semibold text-[#7a5515]">~ {story?.user_id?.username}</p>
-                        </div>
+                      <div className="flex items-center gap-4 sm:gap-0 justify-between w-full">
+                        <p className="text-[8px] md:text-[10px] lg:text-xs text-gray-500">
+                          {story.date || new Date(story.createdAt).toLocaleDateString()}
+                        </p>
+                        <p className="text-[8px] md:text-[12px] lg:text-xs line-clamp-1 lg:line-clamp-none font-semibold text-[#7a5515]">
+                          ~ {story?.user_id?.username}
+                        </p>
+                      </div>
                     </div>
                   </div>
-
-                  {/* Divider */}
                   {index < arr.length - 1 && <hr className="my-2 border-gray-200" />}
                 </div>
               ))}
@@ -235,9 +213,12 @@ export default function NewsPage() {
         )}
 
         {/* Categories */}
-        {Object.keys(categoryDisplayNames).map((categoryKey) => (
-          renderCategory(categoryKey, news.nonTrendingByCategory?.[categoryKey] || [])
-        ))}
+        {Object.keys(categoryDisplayNames).map((categoryKey) => {
+          if (categoryKey === "On Camera") {
+            return <OnCameraSection videos={videos} navigate={navigate} />;
+          }
+          return renderCategory(categoryKey, news.nonTrendingByCategory?.[categoryKey] || []);
+        })}
       </div>
     </div>
   );

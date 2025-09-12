@@ -86,8 +86,14 @@ const register = async (formData) => {
   const dashboardcategory = async(category)=>{
 
     console.log(category)
+    let res;
 
-    const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/dashboardnews/${encodeURIComponent(category)}`,{withCredentials:true})
+    if(category == 'on-camera'){
+        res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/new/all`,{withCredentials:true})
+    }
+else{
+  res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/dashboardnews/${encodeURIComponent(category)}`,{withCredentials:true})
+}
 
     if(res.data){
         console.log(res.data)
@@ -99,14 +105,27 @@ const register = async (formData) => {
 
   }
 
-  const editSubmit = async(articleid,formData)=>{
+  const editSubmit = async(articleid,formData,category)=>{
 
     try {
 
-    const res = await axios.patch(`${import.meta.env.VITE_BACKEND_URL}/api/news/update/${articleid}`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-        withCredentials: true,
-      });
+      let res;
+      console.log("Category",category)
+
+      if(category === 'on-camera'){
+
+         res = await axios.put(`${import.meta.env.VITE_BACKEND_URL}/api/news/new/update/on-camera/${articleid}`, formData, {
+            headers: { 'Content-Type': 'application/json' },
+            withCredentials: true,
+          });
+      }
+
+      else{
+        res = await axios.patch(`${import.meta.env.VITE_BACKEND_URL}/api/news/update/${articleid}`, formData, {
+           headers: { 'Content-Type': 'multipart/form-data' },
+           withCredentials: true,
+         });
+      }
 
       if(res.data){
         console.log("Edited Successfully")
@@ -191,14 +210,26 @@ const resendOtp = async(userId)=>{
 }
 
 
-  const deleteArticle = async(articleid)=>{
+  const deleteArticle = async(articleid,category)=>{
 
     try {
 
-    const res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/delete/${articleid}`, 
-    {
-        withCredentials: true,
-      });
+      let res;
+
+      if(category === 'on-camera'){
+
+         res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/delete/${articleid}`, 
+        {
+            withCredentials: true,
+          });
+      }
+
+      else {
+        res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/new/delete/on-camera/${articleid}`, 
+       {
+           withCredentials: true,
+         });
+      }
 
       if(res.data){
         console.log("Deleted Successfully")

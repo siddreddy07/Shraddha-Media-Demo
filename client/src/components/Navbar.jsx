@@ -67,6 +67,11 @@ const newsData = {
       { id: 19, title: "Finance & Business 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
       { id: 20, title: "Finance & Business 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },
     ],
+    "Health/Fitness": [
+      { id: 21, title: "Health & Fitness 1", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Market updates." },
+      { id: 22, title: "Health & Fitness 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
+      { id: 23, title: "Health & Fitness 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },
+    ],
   },
 };
 

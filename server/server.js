@@ -7,6 +7,7 @@ import cors from 'cors';
 
 import userRoutes from './src/routes/user.routes.js';
 import newsRoutes from './src/routes/news.routes.js';
+import oncameraRoutes from './src/routes/oncamera.routes.js'
 import { verifyToken } from './src/middlewares/auth.js';
 import { User } from './src/models/user.model.js';
 
@@ -53,6 +54,8 @@ app.use('/api/auth',userRoutes)
 
 
 app.use('/api/news',newsRoutes)
+
+app.use('/api/news/new',oncameraRoutes)
 
 
 

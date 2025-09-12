@@ -25,7 +25,7 @@ const Layout = () => {
           <div className="">
               <a href="/" className="flex items-center">
                   <img src="/SM_White.png" className="h-28" alt="Shraddha Media Logo" />
-                  <span className="self-center text-2xl font-semibold text-white whitespace-nowrap">SHRADDHA MEDIA</span>
+                  <img src="/SM_footer.png" className='md:w-64 w-44 h-4 md:h-6' alt="" />
               </a>
           </div>
       </div>

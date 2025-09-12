@@ -36,7 +36,7 @@ const CategoryNewsPage = () => {
       try {
         setLoading(true);
         const response = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/news-category`, {
-          params: { category, page: currentPage, limit: 15 }
+           params: { category, page: currentPage, limit: 15 }
         });
         setNewsData(response.data.data);
         setTotalPages(response.data.data.totalPages);

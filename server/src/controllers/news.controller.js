@@ -3,6 +3,7 @@ import { News } from "../models/newsarticles.model.js";
 import { User } from "../models/user.model.js";
 import { uploadfile } from "./user.controller.js";
 import {connectDb} from '../config/connectDb.js'
+import { onCamera } from "../models/oncamera.model.js";
 
 
 export const readArtcile = async (req, res) => {
@@ -274,7 +275,6 @@ export const deleteArticle = async (req, res) => {
   }
 };
 
-
 export const getLatestTrendingAndOthers = async (req, res) => {
   try {
 
@@ -311,10 +311,16 @@ export const getLatestTrendingAndOthers = async (req, res) => {
     console.log('Trending:', trendingNews);
     console.log('Category-wise news:', nonTrendingByCategory);
 
+    const videos = await onCamera.find()
+                                .sort({createdAt:-1})
+                                .limit(5)
+                                .populate("user_id")
+
     res.json({
       success: true,
       trendingNews,
-      nonTrendingByCategory
+      nonTrendingByCategory,
+      oncameravideos:videos
     });
   } catch (error) {
     console.error('Error fetching news dashboard:', error);

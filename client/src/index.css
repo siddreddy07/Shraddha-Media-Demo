@@ -1,8 +1,40 @@
 @import "tailwindcss";
 
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap');
+
+
 body{
     background-color: #f3f4f6;
+    
+  font-family: "Cinzel", serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
 }
+
+  
+
+
+/* Minimal scrollbar */
+.dropdown-scroll::-webkit-scrollbar {
+  width: 4px;   /* thin */
+}
+
+.dropdown-scroll::-webkit-scrollbar-track {
+  background: transparent; /* no track background */
+}
+
+.dropdown-scroll::-webkit-scrollbar-thumb {
+  background: #bbb;        /* simple gray handle */
+  border-radius: 9999px;   /* rounded */
+}
+
+/* Firefox */
+.dropdown-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #bbb transparent;
+}
+
 
 .ql-editor {
   background-color: transparent !important;

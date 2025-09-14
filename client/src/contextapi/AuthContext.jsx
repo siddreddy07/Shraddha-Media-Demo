@@ -218,14 +218,14 @@ const resendOtp = async(userId)=>{
 
       if(category === 'on-camera'){
 
-         res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/delete/${articleid}`, 
-        {
-            withCredentials: true,
-          });
-      }
-
-      else {
         res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/new/delete/on-camera/${articleid}`, 
+       {
+           withCredentials: true,
+         });
+      }
+      
+      else {
+        res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/delete/${articleid}`, 
        {
            withCredentials: true,
          });

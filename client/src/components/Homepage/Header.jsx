@@ -21,7 +21,7 @@ export default function NewsPage() {
     sports: "Sports",
     "fashion/lifestyle": "Fashion/Lifestyle",
     "business & finance": "Business & Finance",
-    "Health/Fitness": "Health/Fitness",
+    "health/fitness": "Health/Fitness",
     "On Camera": "On Camera",
   };
 

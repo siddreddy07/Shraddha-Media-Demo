@@ -15,25 +15,25 @@ body{
   
 
 
-/* Minimal scrollbar */
-.dropdown-scroll::-webkit-scrollbar {
-  width: 4px;   /* thin */
-}
+  /* Minimal scrollbar */
+  .dropdown-scroll::-webkit-scrollbar {
+    width: 4px;   /* thin */
+  }
 
-.dropdown-scroll::-webkit-scrollbar-track {
-  background: transparent; /* no track background */
-}
+  .dropdown-scroll::-webkit-scrollbar-track {
+    background: transparent; /* no track background */
+  }
 
-.dropdown-scroll::-webkit-scrollbar-thumb {
-  background: #bbb;        /* simple gray handle */
-  border-radius: 9999px;   /* rounded */
-}
+  .dropdown-scroll::-webkit-scrollbar-thumb {
+    background: #bbb;        /* simple gray handle */
+    border-radius: 9999px;   /* rounded */
+  }
 
-/* Firefox */
-.dropdown-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #bbb transparent;
-}
+  /* Firefox */
+  .dropdown-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #bbb transparent;
+  }
 
 
 .ql-editor {

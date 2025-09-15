@@ -69,24 +69,28 @@ const handleImageChange = (event) => {
     return;
   }
 
-  // revoke old blob to avoid memory leaks
+  // revoke old blob
   if (imagePreview) {
     URL.revokeObjectURL(imagePreview);
   }
 
   const blobUrl = URL.createObjectURL(file);
 
-  // ✅ tiny delay fixes both Android + iOS rendering
+  // ✅ Force re-render for Safari/Android
+  setImagePreview(""); 
   setTimeout(() => {
     setImagePreview(blobUrl);
-  }, 0);
+  }, 30);
 
   setSelectedFile(file);
   setArticleDetails((prev) => ({ ...prev, image: "" }));
 
-  // ✅ reset input so selecting the same file again still works
-  event.target.value = "";
+  // ✅ Reset input only after preview is applied
+  setTimeout(() => {
+    event.target.value = "";
+  }, 100);
 };
+
 
 
   // Clear image or URL

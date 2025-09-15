@@ -59,7 +59,7 @@ const register = async (formData) => {
         withCredentials: true,
       });
       if (res.data?.success) {
-        setIsAuth(true);
+      setIsAuth(true);
       setUser(res.data.user);
       checkAuth()
       toast.success(res.data.message || "✅ Registration Successful!");

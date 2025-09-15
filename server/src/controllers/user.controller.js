@@ -29,7 +29,7 @@ export const resendOTP = async (req, res) => {
     req.session.otpExpiresAt = Date.now() + OTP_EXPIRY;
     req.session.otpAttempts = 0;
 
-    // await sendOtpEmail(req.session.userData.email, newOtp);
+    await sendOtpEmail(req.session.userData.email, newOtp);
     console.log("OTP : ",newOtp)
 
     return res.status(200).json({ success: true, message: "OTP resent successfully" });
@@ -74,12 +74,19 @@ export const verifyOTP = async (req, res) => {
     await newUser.save()
 
     const istokengenerated = await generateToken(newUser._id)
-
+    
     req.session.destroy(() => {}); // clean session
-
+    
     if(!istokengenerated){
-    return res.status(401).json({ success: true, message: "Unable to login Right now" });
+      return res.status(401).json({ success: true, message: "Unable to login Right now" });
     }
+    
+        res.cookie("token", token, {
+                httpOnly: true,
+                secure:true,
+                sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+                maxAge: 7 * 24 * 60 * 60 * 1000
+            });
 
     return res.status(200).json({ success: true, message: "OTP verified", user: newUser });
   } catch (err) {
@@ -161,7 +168,7 @@ export const loginUser = async (req, res) => {
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) return res.status(400).json({ message: "Invalid credentials" });
 
-        const token = generateToken(user._id);
+        const token = await generateToken(user._id);
 
         res.cookie("token", token, {
             httpOnly: true,
@@ -225,12 +232,11 @@ export const addnewsArticle = async(req,res)=>{
             return res.status(400).json({message: "All fields are required"});
         }
 
-        if(req.file){
-             imgurl = await uploadfile(req.file.path);
-        }
-        else{
-            imgurl = image
-        }
+        if (req.file) {
+  imgurl = await uploadfile(req.file.buffer);
+} else {
+  imgurl = image;
+}
 
         const newscategory = category.toLowerCase()
 

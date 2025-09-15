@@ -13,9 +13,9 @@ router.use((req,res,next)=>{
 
 
 export const upload = multer({
-    storage:diskStorage({}),
-    limits: {fileSize: 5 * 1024 * 1024},
-})
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+});
 
 router.post('/register',registerUser)
 

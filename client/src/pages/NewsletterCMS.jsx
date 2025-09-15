@@ -56,7 +56,7 @@ const NewsletterCMS = () => {
   };
 
 
-  // Handle file or URL input for article image
+// Handle file or URL input for article image
 const handleImageChange = (event) => {
   const file = event.target.files?.[0];
   if (!file) return;
@@ -84,22 +84,15 @@ const handleImageChange = (event) => {
   const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
                    navigator.maxTouchPoints > 1;
 
-  // ✅ Use FileReader for iOS and mobile (more reliable)
-  if (isIOS || isMobile) {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setImagePreview(reader.result); // base64 string
-    };
-    reader.readAsDataURL(file);
-  } else {
-    // ✅ Use blob URLs for desktop & Android (faster, smaller)
-    const blobUrl = URL.createObjectURL(file);
-
-    setImagePreview(""); // force re-render
-    setTimeout(() => {
-      setImagePreview(blobUrl);
-    }, 30);
-  }
+  // ✅ Use FileReader for ALL devices for consistent preview
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    setImagePreview(reader.result); // base64 string works on all devices
+  };
+  reader.onerror = () => {
+    toast.error("Failed to load image preview");
+  };
+  reader.readAsDataURL(file);
 
   setSelectedFile(file);
   setArticleDetails((prev) => ({ ...prev, image: "" }));
@@ -127,6 +120,7 @@ const clearImage = () => {
     fileInputRef.current.value = "";
   }
 };
+
 
 
   // Validate YouTube URL
@@ -314,12 +308,12 @@ const clearImage = () => {
                           <p className="text-gray-600 font-medium">Drag and drop or click to upload image</p>
                           <p className="text-xs text-gray-400">PNG, JPG, JPEG (max 5MB)</p>
                         </label>
-                        <input
+
+                            <input
   id="imageUpload"
   type="file"
   name="file"
   accept="image/*,.heic,.heif"
-  capture="environment"
   onChange={handleImageChange}
   className="hidden"
   disabled={isSubmitting}
@@ -342,6 +336,7 @@ const clearImage = () => {
     </button>
   </div>
 )}
+
                       </div>
                     </div>
                     <RichTextEditor

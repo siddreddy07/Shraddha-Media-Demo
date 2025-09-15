@@ -56,41 +56,36 @@ const NewsletterCMS = () => {
   };
 
   // Handle file or URL input for article image
-  const handleImageChange = (event) => {
-  const file = event.target.files ? event.target.files[0] : null;
-  const value = event.target.value;
+const handleImageChange = (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
 
-  if (file) {
-    if (!["image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
-      toast.error("Only PNG, JPG, or JPEG files are allowed!");
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error("Image must be under 5MB!");
-      return;
-    }
-
-    try {
-      // ✅ use blob URL for preview (better on mobile)
-      const blobUrl = URL.createObjectURL(file);
-      setImagePreview(blobUrl);
-      setArticleDetails((prev) => ({ ...prev, image: "" }));
-      setSelectedFile(file);
-    } catch (err) {
-      // 🔄 fallback to base64 if blob fails
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result);
-        setArticleDetails((prev) => ({ ...prev, image: "" }));
-        setSelectedFile(file);
-      };
-      reader.readAsDataURL(file);
-    }
-  } else {
-    setImagePreview(value);
-    setArticleDetails((prev) => ({ ...prev, image: value }));
-    setSelectedFile(null);
+  if (!["image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
+    toast.error("Only PNG, JPG, or JPEG files are allowed!");
+    return;
   }
+  if (file.size > 5 * 1024 * 1024) {
+    toast.error("Image must be under 5MB!");
+    return;
+  }
+
+  // revoke old blob to avoid memory leaks
+  if (imagePreview) {
+    URL.revokeObjectURL(imagePreview);
+  }
+
+  const blobUrl = URL.createObjectURL(file);
+
+  // ✅ tiny delay fixes both Android + iOS rendering
+  setTimeout(() => {
+    setImagePreview(blobUrl);
+  }, 0);
+
+  setSelectedFile(file);
+  setArticleDetails((prev) => ({ ...prev, image: "" }));
+
+  // ✅ reset input so selecting the same file again still works
+  event.target.value = "";
 };
 
 
@@ -300,7 +295,7 @@ const NewsletterCMS = () => {
                           ref={fileInputRef}
                         />
                         {imagePreview && (
-                          <div className="mt-2 flex items-center justify-between">
+                          <div className="mt-2 flex items-center border-2 border-red-500 justify-between">
                             <img
                               src={imagePreview}
                               alt="Selected Preview"

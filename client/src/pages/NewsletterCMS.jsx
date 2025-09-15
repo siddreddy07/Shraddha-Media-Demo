@@ -292,7 +292,8 @@ const NewsletterCMS = () => {
                         <input
                           id="imageUpload"
                           type="file"
-                          accept="image/png, image/jpeg, image/jpg"
+                          name="file"
+                          accept="image/*"
                           onChange={handleImageChange}
                           className="hidden"
                           disabled={isSubmitting}

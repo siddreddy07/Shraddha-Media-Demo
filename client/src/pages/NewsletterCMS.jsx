@@ -60,10 +60,12 @@ const handleImageChange = (event) => {
   const file = event.target.files?.[0];
   if (!file) return;
 
-  if (!["image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
-    toast.error("Only PNG, JPG, or JPEG files are allowed!");
+  // ✅ allow any image type (PNG, JPEG, JPG, HEIC etc.)
+  if (!file.type.startsWith("image/")) {
+    toast.error("Only image files are allowed!");
     return;
   }
+
   if (file.size > 5 * 1024 * 1024) {
     toast.error("Image must be under 5MB!");
     return;
@@ -74,22 +76,35 @@ const handleImageChange = (event) => {
     URL.revokeObjectURL(imagePreview);
   }
 
-  const blobUrl = URL.createObjectURL(file);
+  // Detect iOS (Safari) - known blob preview issues
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
-  // ✅ Force re-render for Safari/Android
-  setImagePreview(""); 
-  setTimeout(() => {
-    setImagePreview(blobUrl);
-  }, 30);
+  if (isIOS) {
+    // ✅ Use FileReader for iOS Safari
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImagePreview(reader.result); // base64 string
+    };
+    reader.readAsDataURL(file);
+  } else {
+    // ✅ Use blob URLs for desktop & Android (faster, smaller)
+    const blobUrl = URL.createObjectURL(file);
+
+    setImagePreview(""); // force re-render
+    setTimeout(() => {
+      setImagePreview(blobUrl);
+    }, 30);
+  }
 
   setSelectedFile(file);
   setArticleDetails((prev) => ({ ...prev, image: "" }));
 
-  // ✅ Reset input only after preview is applied
+  // ✅ Reset input safely to allow selecting the same file again
   setTimeout(() => {
     event.target.value = "";
   }, 100);
 };
+
 
 
 

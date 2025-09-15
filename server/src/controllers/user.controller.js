@@ -1,5 +1,6 @@
 import { uploadImage } from "../helpers/upload.js";
 import { News } from "../models/newsarticles.model.js";
+import { v4 as uuidv4 } from 'uuid';
 import { User } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import dotenv from 'dotenv'
@@ -7,30 +8,39 @@ dotenv.config()
 import bcrypt from 'bcrypt';
 import { sendOtpEmail } from "../services/sendOtpEmail.js";
 import {connectDb} from '../config/connectDb.js'
+import { getSession,setSession , deleteSession } from "../services/sessions.js";
 
 // Generate JWT token
 const generateToken = async(userId) => {
     return jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES });
 };
 
-const OTP_EXPIRY = 60 * 1000;       // 1 minute in ms
+const OTP_EXPIRY = 180;
 const MAX_OTP_ATTEMPTS = 3;
 
 //resend OTP
 
 export const resendOTP = async (req, res) => {
   try {
-    await connectDb()
-    if (!req.session.otp || !req.session.userData)
+    const { sessionId } = req.body; // frontend sends the sessionId
+    console.log("Session: ",sessionId)
+    const session = await getSession(`otp:${sessionId}`);
+
+    console.log(session)
+
+    if (!session)
       return res.status(400).json({ success: false, message: "Resend window expired. Register again." });
 
     const newOtp = Math.floor(100000 + Math.random() * 900000);
-    req.session.otp = newOtp;
-    req.session.otpExpiresAt = Date.now() + OTP_EXPIRY;
-    req.session.otpAttempts = 0;
+    session.otp = newOtp;
+    session.attempts = 0;
 
-    await sendOtpEmail(req.session.userData.email, newOtp);
-    console.log("OTP : ",newOtp)
+   const data =  await setSession(`otp:${sessionId}`, session, OTP_EXPIRY);
+  if(!data){
+    return res.status(401).json({success:false,message:'Session Expired. Re-register'})
+  }
+    await sendOtpEmail(data.email,newOtp)
+    console.log("Resent OTP:", newOtp);
 
     return res.status(200).json({ success: true, message: "OTP resent successfully" });
   } catch (err) {
@@ -40,53 +50,47 @@ export const resendOTP = async (req, res) => {
 };
 
 
-
 //Verify OTP
 
 export const verifyOTP = async (req, res) => {
   try {
-    const { otp } = req.body;
-    await connectDb()
+    const { sessionId, otp } = req.body; // frontend sends the sessionId
+    const session = await getSession(`otp:${sessionId}`);
 
-    if (!req.session.otp || !req.session.userData)
-      return res.status(400).json({ success: false, message: "OTP expired" });
+    if (!session) return res.status(400).json({ success: false, message: "OTP expired" });
 
-    if (Date.now() > req.session.otpExpiresAt) {
-      req.session.destroy(() => {});
-      return res.status(400).json({ success: false, message: "OTP expired" });
-    }
+    if (parseInt(otp) !== session.otp) {
+      session.attempts += 1;
 
-    if (parseInt(otp) !== req.session.otp) {
-      req.session.otpAttempts += 1;
-
-      if (req.session.otpAttempts >= MAX_OTP_ATTEMPTS) {
-        req.session.destroy(() => {});
+      if (session.attempts >= MAX_OTP_ATTEMPTS) {
+        await deleteSession(`otp:${sessionId}`);
         return res.status(401).json({ success: false, message: "Maximum attempts reached" });
       }
 
+      await setSession(`otp:${sessionId}`, session, OTP_EXPIRY);
       return res.status(400).json({
         success: false,
-        message: `Invalid OTP. Attempts left: ${MAX_OTP_ATTEMPTS - req.session.otpAttempts}`,
+        message: `Invalid OTP. Attempts left: ${MAX_OTP_ATTEMPTS - session.attempts}`,
       });
     }
 
-    const newUser = await User.create(req.session.userData);
-    await newUser.save()
+    // OTP correct → create user
+    const newUser = await User.create({
+      username: session.username,
+      email: session.email,
+      password: session.password,
+    });
 
-    const istokengenerated = await generateToken(newUser._id)
-    
-    req.session.destroy(() => {}); // clean session
-    
-    if(!istokengenerated){
-      return res.status(401).json({ success: true, message: "Unable to login Right now" });
-    }
-    
-        res.cookie("token", token, {
-                httpOnly: true,
-                secure:true,
-                sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-                maxAge: 7 * 24 * 60 * 60 * 1000
-            });
+    await deleteSession(`otp:${sessionId}`);
+
+    const token = await generateToken(newUser._id);
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    });
 
     return res.status(200).json({ success: true, message: "OTP verified", user: newUser });
   } catch (err) {
@@ -94,9 +98,6 @@ export const verifyOTP = async (req, res) => {
     return res.status(500).json({ success: false, message: "Server error" });
   }
 };
-
-
-
 
 
 
@@ -130,31 +131,44 @@ export const deleteUser = async(req,res)=>{
 // ✅ Register new user
 export const registerUser = async (req, res) => {
   try {
-    await connectDb()
+    await connectDb();
     const { username, email, password } = req.body;
 
     const existingUser = await User.findOne({ email });
-
     if (existingUser)
       return res.status(401).json({ success: false, message: "User already exists" });
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const otp = Math.floor(100000 + Math.random() * 900000);
 
-    req.session.otp = otp;
-    req.session.otpExpiresAt = Date.now() + OTP_EXPIRY;
-    req.session.userData = { username, email, password: hashedPassword };
-    req.session.otpAttempts = 0;
+    const sessionId = uuidv4(); // generate temporary session ID
 
-    await sendOtpEmail(email, otp);
-    console.log("OTP : ",otp)
+    // Save OTP + user data in Redis for 1 minute
+    await setSession(`otp:${sessionId}`, {
+      otp,
+      username,
+      email,
+      password: hashedPassword,
+      attempts: 0,
+    }, OTP_EXPIRY);
 
-    return res.status(200).json({ success: true, message: "OTP sent successfully",user:email });
+    await sendOtpEmail(email,otp)
+    console.log("OTP:", otp);
+
+    // Return sessionId to frontend
+    return res.status(200).json({
+      success: true,
+      message: "OTP sent successfully",
+      user:email,
+      sessionId,  // frontend must store this temporarily
+    });
   } catch (err) {
     console.error("Register Error:", err.message);
     return res.status(500).json({ success: false, message: err.message });
   }
 };
+
+
 
 export const loginUser = async (req, res) => {
     const { email, password } = req.body;
@@ -198,76 +212,66 @@ export const checkauth = async (req, res) => {
 }
 
 
-export const uploadfile = async (filepath)=>{
-    try {
+export const uploadfile = async (fileBuffer, filename) => {
+  try {
+    // Example: Cloudinary or S3 uploader that accepts buffer
+    const result = await uploadImage(fileBuffer, filename);
+    console.log("Uploaded inside Upload Fn.", result);
+    return result;
+  } catch (error) {
+    console.log("Error in Upload Fn.", error.message);
+    throw error; // propagate
+  }
+};
 
-        const upload = await uploadImage(filepath)
 
-        const resulturl = upload
 
-        console.log("Uplaoded inside Upload Fn.",resulturl)
+export const addnewsArticle = async (req, res) => {
+  try {
+    await connectDb();
+    const { id } = req.userId;
+    const { title, description, category, isTrending } = req.body;
 
-        return resulturl
-
-    } catch (error) {
-        console.log("Error in Uplaod Fn.", error.message)   
+    if (!title || !description || !category) {
+      return res.status(400).json({ message: "All fields are required" });
     }
-}
 
+    let imgurl;
 
-export const addnewsArticle = async(req,res)=>{
-    try {
-
-        let imgurl
-
-        
-                await connectDb()
-
-        const {id} = req.userId
-
-        const {title,description,category,isTrending} = req.body
-        
-        if(!title || !description || !category){
-            return res.status(400).json({message: "All fields are required"});
-        }
-
-        if (req.file) {
-  imgurl = await uploadfile(req.file.buffer);
-} else {
-  imgurl = image;
-}
-
-        const newscategory = category.toLowerCase()
-
-
-        const newsArticle = await News.create({
-            title,
-            image: imgurl,
-            description,
-            category: newscategory,
-            user_id:id,
-            trending: isTrending,
-            
-        });
-
-        await newsArticle.save();
-
-        await User.findByIdAndUpdate(
-            id,
-            { $push: { news: newsArticle._id } }
-        );
-
-        res.status(201).json({
-            message: "News article added successfully",
-            data: newsArticle
-        });
-
-
-    } catch (error) {
-        console.log("Error in addnewsArticle:", error.message)
-         res.status(500).json({ message: error.message });
+    // ✅ Use req.file if user uploaded a file
+    if (req.file) {
+      imgurl = await uploadfile(req.file.buffer, req.file.originalname);
+      if (!imgurl) {
+        return res.status(500).json({ message: "Image upload failed" });
+      }
+    } else if (req.body.image) {
+      // Optional: fallback to base64 URL if sent
+      imgurl = req.body.image;
+    } else {
+      return res.status(400).json({ message: "Image is required" });
     }
-}
+
+    const newsArticle = await News.create({
+      title,
+      image: imgurl,
+      description,
+      category: category.toLowerCase(),
+      user_id: id,
+      trending: isTrending,
+    });
+
+    await User.findByIdAndUpdate(id, { $push: { news: newsArticle._id } });
+
+    res.status(201).json({
+      message: "News article added successfully",
+      data: newsArticle,
+    });
+  } catch (error) {
+    console.log("Error in addnewsArticle:", error.message);
+    res.status(500).json({ message: error.message });
+  }
+};
+
 
 
 export const logoutUser = async(req,res)=>{

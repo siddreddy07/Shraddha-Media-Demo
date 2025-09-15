@@ -261,6 +261,7 @@ const Navbar = () => {
       console.error('OTP verification error:', err);
       setLoading(false);
       setOtpError(err.message || 'Invalid OTP. Please try again.');
+      closeModals()
     }
   };
 
@@ -274,6 +275,8 @@ const Navbar = () => {
       const response = await resendOtp({userId});
       console.log('Resend OTP response:', response);
       if (!response) {
+        navigate('/')
+        closeModals()
         throw new Error('No userId returned from resend OTP');
       }
       console.log("Response : ",response)
@@ -283,6 +286,8 @@ const Navbar = () => {
       console.error('Resend OTP error:', err);
       setLoading(false);
       setOtpError(err.message || 'Failed to resend OTP.');
+      navigate('/')
+      closeModals()
     }
   };
 

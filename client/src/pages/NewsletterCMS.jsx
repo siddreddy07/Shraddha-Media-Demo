@@ -55,69 +55,63 @@ const NewsletterCMS = () => {
     setArticleDetails((prev) => ({ ...prev, description: html }));
   };
 
-
-// Handle file or URL input for article image
+  // Handle file or URL input for article image
 const handleImageChange = (event) => {
-  const file = event.target.files?.[0];
-  if (!file) return;
+  const file = event.target.files ? event.target.files[0] : null;
+  const value = event.target.value;
 
-  // ✅ allow any image type (PNG, JPEG, JPG, HEIC etc.)
-  if (!file.type.startsWith("image/")) {
-    toast.error("Only image files are allowed!");
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    toast.error("Image must be under 5MB!");
-    return;
-  }
-
-  // revoke old blob
-  if (imagePreview && imagePreview.startsWith('blob:')) {
-    URL.revokeObjectURL(imagePreview);
-  }
-
-  // ✅ Enhanced mobile detection
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  
-  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-                   navigator.maxTouchPoints > 1;
-
-  // ✅ Use FileReader for ALL devices for consistent preview
-  const reader = new FileReader();
-  reader.onloadend = () => {
-    setImagePreview(reader.result); // base64 string works on all devices
-  };
-  reader.onerror = () => {
-    toast.error("Failed to load image preview");
-  };
-  reader.readAsDataURL(file);
-
-  setSelectedFile(file);
-  setArticleDetails((prev) => ({ ...prev, image: "" }));
-
-  // ✅ Reset input safely to allow selecting the same file again
-  setTimeout(() => {
-    if (event.target) {
-      event.target.value = "";
+  if (file) {
+    // ✅ Validate type
+    if (!["image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
+      toast.error("Only PNG, JPG, or JPEG files are allowed!");
+      return;
     }
+
+    // ✅ Validate size
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image must be under 5MB!");
+      return;
+    }
+
+    // ✅ Use blob URL for preview
+    if (imagePreview && imagePreview.startsWith("blob:")) {
+      URL.revokeObjectURL(imagePreview);
+    }
+    const blobUrl = URL.createObjectURL(file);
+    setImagePreview(blobUrl);
+
+    // ✅ Set selected file to send via FormData
+    setSelectedFile(file);
+
+    // Do NOT set articleDetails.image = "" here; backend will use req.file
+    setArticleDetails((prev) => ({ ...prev, image: "" }));
+  } else {
+    // If user enters a URL instead of file
+    setImagePreview(value);
+    setArticleDetails((prev) => ({ ...prev, image: value }));
+    setSelectedFile(null);
+  }
+
+  // ✅ Reset input so user can select same file again
+  setTimeout(() => {
+    if (event.target) event.target.value = "";
   }, 100);
 };
 
-// Clear image or URL
+
+  // Clear image or URL
 const clearImage = () => {
-  setArticleDetails((prev) => ({ ...prev, image: '' }));
+  setArticleDetails((prev) => ({ ...prev, image: "" }));
   setSelectedFile(null);
-  
-  // ✅ Only revoke blob URLs, not base64
-  if (imagePreview && imagePreview.startsWith('blob:')) {
+
+  if (imagePreview && imagePreview.startsWith("blob:")) {
     URL.revokeObjectURL(imagePreview);
   }
-  
-  setImagePreview('');
+
+  setImagePreview("");
+
   if (fileInputRef.current) {
-    fileInputRef.current.value = "";
+    fileInputRef.current.value = null;
   }
 };
 
@@ -131,54 +125,62 @@ const clearImage = () => {
 
   // Handle article form submission
   const handleArticleSubmit = async (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    if (!articleDetails.title || !articleDetails.description || (!articleDetails.image && !selectedFile)) {
-      toast.error('Please fill in title, description, and provide an image (file or URL)!');
-      return;
-    }
+  // ✅ Validate required fields
+  if (!articleDetails.title || !articleDetails.description || (!articleDetails.image && !selectedFile)) {
+    toast.error('Please fill in title, description, and provide an image (file or URL)!');
+    return;
+  }
 
-    setIsSubmitting(true);
+  setIsSubmitting(true);
 
+  try {
     const formData = new FormData();
     formData.append('title', articleDetails.title);
     formData.append('description', articleDetails.description);
     formData.append('category', articleDetails.category);
     formData.append('isTrending', articleDetails.isTrending);
+
+    // ✅ Send file if selected, else send image URL
     if (selectedFile) {
       formData.append('file', selectedFile);
-    } else {
+    } else if (articleDetails.image) {
       formData.append('image', articleDetails.image);
     }
 
-    try {
-      const response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/upload`, formData, {
+    const response = await axios.post(
+      `${import.meta.env.VITE_BACKEND_URL}/api/auth/upload`,
+      formData,
+      {
         headers: { 'Content-Type': 'multipart/form-data' },
         withCredentials: true,
-      });
-
-      if (response.data) {
-        setArticleDetails({
-          title: '',
-          image: '',
-          description: '',
-          category: 'News/Politics',
-          isTrending: false,
-        });
-        setSelectedFile(null);
-        setImagePreview('');
-        if (fileInputRef.current) {
-          fileInputRef.current.value = null;
-        }
-        toast.success(`Article published successfully! ID: ${response.data.data._id}`);
       }
-    } catch (err) {
-      console.error('Error:', err);
-      toast.error('Failed to publish article. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+    );
+
+    if (response.data) {
+      // ✅ Reset state after successful submission
+      setArticleDetails({
+        title: '',
+        image: '',
+        description: '',
+        category: 'News/Politics',
+        isTrending: false,
+      });
+      setSelectedFile(null);
+      setImagePreview('');
+      if (fileInputRef.current) fileInputRef.current.value = null;
+
+      toast.success(`Article published successfully! ID: ${response.data.data._id}`);
     }
-  };
+  } catch (err) {
+    console.error('Error:', err);
+    toast.error('Failed to publish article. Please try again.');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   // Handle video form submission
   const handleVideoSubmit = async (event) => {
@@ -308,35 +310,32 @@ const clearImage = () => {
                           <p className="text-gray-600 font-medium">Drag and drop or click to upload image</p>
                           <p className="text-xs text-gray-400">PNG, JPG, JPEG (max 5MB)</p>
                         </label>
-
-                            <input
-  id="imageUpload"
-  type="file"
-  name="file"
-  accept="image/*,.heic,.heif"
-  onChange={handleImageChange}
-  className="hidden"
-  disabled={isSubmitting}
-  ref={fileInputRef}
-/>
-{imagePreview && (
-  <div className="mt-2 flex items-center justify-between">
-    <img
-      src={imagePreview}
-      alt="Selected Preview"
-      className="w-48 h-auto rounded-lg shadow-md"
-    />
-    <button
-      type="button"
-      onClick={clearImage}
-      className="text-[#7a5515] hover:text-white hover:bg-[#b67522] text-sm"
-      disabled={isSubmitting}
-    >
-      Clear
-    </button>
-  </div>
-)}
-
+                        <input
+                          id="imageUpload"
+                          type="file"
+                          accept="image/png, image/jpeg, image/jpg"
+                          onChange={handleImageChange}
+                          className="hidden"
+                          disabled={isSubmitting}
+                          ref={fileInputRef}
+                        />
+                        {imagePreview && (
+                          <div className="mt-2 flex items-center justify-between">
+                            <img
+                              src={imagePreview}
+                              alt="Selected Preview"
+                              className="w-48 h-auto rounded-lg shadow-md"
+                            />
+                            <button
+                              type="button"
+                              onClick={clearImage}
+                              className="text-[#7a5515] hover:text-white hover:bg-[#b67522] text-sm"
+                              disabled={isSubmitting}
+                            >
+                              Clear
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                     <RichTextEditor

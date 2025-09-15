@@ -139,7 +139,7 @@ export const registerUser = async (req, res) => {
     req.session.userData = { username, email, password: hashedPassword };
     req.session.otpAttempts = 0;
 
-    // await sendOtpEmail(email, otp);
+    await sendOtpEmail(email, otp);
     console.log("OTP : ",otp)
 
     return res.status(200).json({ success: true, message: "OTP sent successfully",user:email });
@@ -153,8 +153,6 @@ export const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     try {
-
-      
               await connectDb()
 
         const user = await User.findOne({ email });
@@ -172,7 +170,7 @@ export const loginUser = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
-        res.json({success:true, user:user.username, message: "Login successful" });
+        return res.status(200).json({success:true, user:user.username, message: "Login successful" });
     } catch (error) {
         res.status(500).json({ message: "Server error", error });
     }

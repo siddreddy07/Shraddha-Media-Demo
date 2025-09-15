@@ -1,17 +1,15 @@
-import { createClient } from "redis";
+import { Redis } from "@upstash/redis";
 
 let redisClient;
 
 export function getRedis() {
   if (!redisClient) {
-    redisClient = createClient({
-      url: process.env.REDIS_URL, // Upstash REST URL or TCP
+    redisClient = new Redis({
+      url: process.env.UPSTASH_REDIS_REST_URL,
+      token: process.env.UPSTASH_REDIS_REST_TOKEN,
     });
 
-    redisClient.on("connect", () => console.log("✅ Redis connected"));
-    redisClient.on("error", (err) => console.error("❌ Redis error:", err));
-
-    redisClient.connect().catch(console.error);
+    console.log("✅ Redis ready (Upstash REST)");
   }
   return redisClient;
 }

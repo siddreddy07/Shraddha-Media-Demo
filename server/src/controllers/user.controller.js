@@ -225,9 +225,8 @@ export const addnewsArticle = async(req,res)=>{
 
         const {id} = req.userId
 
-        const {title,image,description,category,isTrending} = req.body
-        console.log(image)
-
+        const {title,description,category,isTrending} = req.body
+        
         if(!title || !description || !category){
             return res.status(400).json({message: "All fields are required"});
         }

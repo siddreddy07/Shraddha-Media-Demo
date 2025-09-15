@@ -1,6 +1,7 @@
 import express from 'express'
 import cookieParser from 'cookie-parser';
 import session from "express-session";
+import {RedisStore} from "connect-redis";
 import dotenv from 'dotenv';
 import cors from 'cors';
 
@@ -10,24 +11,35 @@ import newsRoutes from './src/routes/news.routes.js';
 import oncameraRoutes from './src/routes/oncamera.routes.js'
 import { verifyToken } from './src/middlewares/auth.js';
 import { User } from './src/models/user.model.js';
+import { getRedis } from './src/services/redis.js';
 
 
 dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 8000;
 
+const redisClient = getRedis();
+
+app.use(
+  session({
+    store: new RedisStore({ client: redisClient }),
+    secret: process.env.SESSION_SECRET || "your-secret",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+  secure: process.env.NODE_ENV === "production",        // true in prod, false locally
+  httpOnly: true,
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  maxAge: 2 * 60 * 1000,
+},
+  })
+);
 
 
 
 app.use(express.json())
 app.use(cookieParser())
 
-app.use(session({
-  secret:process.env.SESSION_SECRET,
-  resave:false,
-  saveUninitialized:true,
-  cookie:{maxAge:60*1000}
-}))
 
 const allowedOrigins = [
   'https://shraddh-media-frontend.netlify.app',
@@ -46,6 +58,7 @@ console.log('')
 app.get('/',(req,res)=>{
     res.send("Hello from Sharda Media")
 })
+
 
 
 

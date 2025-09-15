@@ -57,30 +57,42 @@ const NewsletterCMS = () => {
 
   // Handle file or URL input for article image
   const handleImageChange = (event) => {
-    const file = event.target.files ? event.target.files[0] : null;
-    const value = event.target.value;
-    if (file) {
-      if (!['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
-        toast.error('Only PNG, JPG, or JPEG files are allowed!');
-        return;
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        toast.error('Image must be under 5MB!');
-        return;
-      }
+  const file = event.target.files ? event.target.files[0] : null;
+  const value = event.target.value;
+
+  if (file) {
+    if (!["image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
+      toast.error("Only PNG, JPG, or JPEG files are allowed!");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image must be under 5MB!");
+      return;
+    }
+
+    try {
+      // ✅ use blob URL for preview (better on mobile)
+      const blobUrl = URL.createObjectURL(file);
+      setImagePreview(blobUrl);
+      setArticleDetails((prev) => ({ ...prev, image: "" }));
+      setSelectedFile(file);
+    } catch (err) {
+      // 🔄 fallback to base64 if blob fails
       const reader = new FileReader();
       reader.onloadend = () => {
         setImagePreview(reader.result);
-        setArticleDetails((prev) => ({ ...prev, image: '' }));
+        setArticleDetails((prev) => ({ ...prev, image: "" }));
         setSelectedFile(file);
       };
       reader.readAsDataURL(file);
-    } else {
-      setImagePreview(value);
-      setArticleDetails((prev) => ({ ...prev, image: value }));
-      setSelectedFile(null);
     }
-  };
+  } else {
+    setImagePreview(value);
+    setArticleDetails((prev) => ({ ...prev, image: value }));
+    setSelectedFile(null);
+  }
+};
+
 
   // Clear image or URL
   const clearImage = () => {

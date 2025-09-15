@@ -9,52 +9,36 @@ import { sendOtpEmail } from "../services/sendOtpEmail.js";
 import {connectDb} from '../config/connectDb.js'
 
 // Generate JWT token
-const generateToken = (userId) => {
+const generateToken = async(userId) => {
     return jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES });
 };
 
+const OTP_EXPIRY = 60 * 1000;       // 1 minute in ms
+const MAX_OTP_ATTEMPTS = 3;
 
 //resend OTP
 
-export const resendotp = async(req,res)=>{
+export const resendOTP = async (req, res) => {
+  try {
+    await connectDb()
+    if (!req.session.otp || !req.session.userData)
+      return res.status(400).json({ success: false, message: "Resend window expired. Register again." });
 
-    try {
+    const newOtp = Math.floor(100000 + Math.random() * 900000);
+    req.session.otp = newOtp;
+    req.session.otpExpiresAt = Date.now() + OTP_EXPIRY;
+    req.session.otpAttempts = 0;
 
-        console.log(req.body)
+    // await sendOtpEmail(req.session.userData.email, newOtp);
+    console.log("OTP : ",newOtp)
 
-        const {userId} = req.body
-        
-                await connectDb()
+    return res.status(200).json({ success: true, message: "OTP resent successfully" });
+  } catch (err) {
+    console.error("Resend OTP Error:", err.message);
+    return res.status(500).json({ success: false, message: "Server error" });
+  }
+};
 
-        const user = await User.findById(userId)
-
-        if(!user){
-            return res.status(400).json({success:false,message:"Unable to Resend OTP Register Now"})
-        }
-
-        
-        const otp = Math.floor(100000 + Math.random() * 900000)
-
-        const expiresIn = 60 * 1000
-        const expiresAt = Date.now() + expiresIn
-
-        console.log("Resend OTP : ",otp)
-          
-        await sendOtpEmail(user.email, otp);
-
-        const newUser = await User.findByIdAndUpdate(userId,{otp,otpExpiresIn:expiresAt},{ new: true, select: "_id username email" });
-        
-        
-        res.status(201).json({success:true, message: "OTP Sent successful",user:newUser});
-
-
-
-    } catch (error) {
-        console.log("Error : ",error.message)
-        return res.status(500).json({success:false,message:"Internal Server Error"})
-    }
-
-}
 
 
 //Verify OTP
@@ -62,75 +46,50 @@ export const resendotp = async(req,res)=>{
 export const verifyOTP = async (req, res) => {
   try {
     const { otp } = req.body;
+    await connectDb()
 
-    
-            await connectDb()
+    if (!req.session.otp || !req.session.userData)
+      return res.status(400).json({ success: false, message: "OTP expired" });
 
-    if (!req.session.otp || !req.session.userData) {
-      return res.status(400).json({ success: false, message: "OTP expired. Request a new one." });
+    if (Date.now() > req.session.otpExpiresAt) {
+      req.session.destroy(() => {});
+      return res.status(400).json({ success: false, message: "OTP expired" });
     }
-
-    const now = Date.now();
-
-    if (now > req.session.otpExpiresAt) {
-      // Clear session
-      req.session.otp = null;
-      req.session.userData = null;
-      req.session.otpAttempts = null;
-      req.session.otpExpiresAt = null;
-
-      return res.status(400).json({ success: false, message: "OTP expired. Request a new one." });
-    }
-
-    req.session.otpAttempts = req.session.otpAttempts || 0;
 
     if (parseInt(otp) !== req.session.otp) {
       req.session.otpAttempts += 1;
 
-      if (req.session.otpAttempts >= 3) {
-        // Clear session after max attempts
-        req.session.otp = null;
-        req.session.userData = null;
-        req.session.otpAttempts = null;
-        req.session.otpExpiresAt = null;
-
-        return res.status(400).json({ success: false, message: "Maximum OTP attempts reached. Please request a new OTP." });
+      if (req.session.otpAttempts >= MAX_OTP_ATTEMPTS) {
+        req.session.destroy(() => {});
+        return res.status(401).json({ success: false, message: "Maximum attempts reached" });
       }
 
       return res.status(400).json({
         success: false,
-        message: `Invalid OTP. You have ${3 - req.session.otpAttempts} attempts left.`
+        message: `Invalid OTP. Attempts left: ${MAX_OTP_ATTEMPTS - req.session.otpAttempts}`,
       });
     }
 
     const newUser = await User.create(req.session.userData);
+    await newUser.save()
 
-    const token = generateToken(newUser._id);
+    const istokengenerated = await generateToken(newUser._id)
 
-    // ✅ Set cookie
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "none",
-      maxAge: 7 * 24 * 60 * 60 * 1000
-    });
+    req.session.destroy(() => {}); // clean session
 
-    req.session.otp = null;
-    req.session.userData = null;
-    req.session.otpAttempts = null;
-    req.session.otpExpiresAt = null;
+    if(!istokengenerated){
+    return res.status(401).json({ success: true, message: "Unable to login Right now" });
+    }
 
-    return res.status(200).json({
-      success: true,
-      message: `OTP verified! Welcome, ${newUser.username}`,
-      user: { username: newUser.username, email: newUser.email }
-    });
-
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, message: "Server error" });
+    return res.status(200).json({ success: true, message: "OTP verified", user: newUser });
+  } catch (err) {
+    console.error("Verify OTP Error:", err.message);
+    return res.status(500).json({ success: false, message: "Server error" });
   }
 };
+
+
+
 
 
 
@@ -163,39 +122,31 @@ export const deleteUser = async(req,res)=>{
 
 // ✅ Register new user
 export const registerUser = async (req, res) => {
+  try {
+    await connectDb()
     const { username, email, password } = req.body;
 
-    console.log(username)
+    const existingUser = await User.findOne({ email });
 
-    try {
+    if (existingUser)
+      return res.status(401).json({ success: false, message: "User already exists" });
 
-      
-              await connectDb()
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const otp = Math.floor(100000 + Math.random() * 900000);
 
-        const existingUser = await User.findOne({ email });
-        if (existingUser) return res.status(401).json({success:false, message: "User already exists" });
-
-        const hashedPassword = await bcrypt.hash(password, 10);
-
-        const otp = Math.floor(100000 + Math.random() * 900000)
-
-        const expiresIn = 60 * 1000
-        const expiresAt = Date.now() + expiresIn
-
-        console.log("OTP is : ",otp)
-
-         req.session.otp = otp;
-    req.session.otpExpiresAt = expiresAt;
+    req.session.otp = otp;
+    req.session.otpExpiresAt = Date.now() + OTP_EXPIRY;
     req.session.userData = { username, email, password: hashedPassword };
     req.session.otpAttempts = 0;
 
-        await sendOtpEmail(email, otp);
+    // await sendOtpEmail(email, otp);
+    console.log("OTP : ",otp)
 
-        res.status(201).json({success:true, message: "OTP Sent successful",user:email});
-    } catch (error) {
-        console.log("error :",error.message)
-        res.status(500).json({ message: "Server error", error });
-    }
+    return res.status(200).json({ success: true, message: "OTP sent successfully",user:email });
+  } catch (err) {
+    console.error("Register Error:", err.message);
+    return res.status(500).json({ success: false, message: err.message });
+  }
 };
 
 export const loginUser = async (req, res) => {

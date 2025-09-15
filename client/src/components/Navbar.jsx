@@ -554,13 +554,14 @@ const Navbar = () => {
             ) : (
               <>
                 <div
-                  className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
-                >
-                  <button
-                    onClick={() => {
+                onClick={() => {
                       openLoginModal();
                       toggleMenu();
                     }}
+                  className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+                >
+                  <button
+                    
                     className="text-gray-600 group-hover:text-white capitalize text-sm font-medium"
                   >
                     Login
@@ -568,13 +569,14 @@ const Navbar = () => {
                   <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
                 </div>
                 <div
-                  className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
-                >
-                  <button
-                    onClick={() => {
+                onClick={() => {
                       openRegisterModal();
                       toggleMenu();
                     }}
+                  className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+                >
+                  <button
+                    
                     className="text-gray-600 group-hover:text-white capitalize text-sm font-medium"
                   >
                     Register
@@ -662,15 +664,16 @@ const Navbar = () => {
                   <hr className="border-gray-300 transition-colors duration-300 group-hover:border-white" />
                 </div>
                 <div
-                  className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
-                >
-                  <button
-                    className="text-gray-600 group-hover:text-white capitalize text-sm font-medium w-full text-left"
-                    onClick={() => {
+                onClick={() => {
                       logout();
                       navigate('/');
                       toggleLargeScreenMenu();
                     }}
+                  className="group rounded-md transition-none duration-500 p-2 ease-in-out group hover:bg-[#7a5515] cursor-pointer"
+                >
+                  <button
+                    className="text-gray-600 group-hover:text-white capitalize text-sm font-medium w-full text-left"
+                    
                   >
                     Logout
                   </button>

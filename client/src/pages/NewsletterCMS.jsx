@@ -55,6 +55,7 @@ const NewsletterCMS = () => {
     setArticleDetails((prev) => ({ ...prev, description: html }));
   };
 
+
   // Handle file or URL input for article image
 const handleImageChange = (event) => {
   const file = event.target.files?.[0];
@@ -72,15 +73,19 @@ const handleImageChange = (event) => {
   }
 
   // revoke old blob
-  if (imagePreview) {
+  if (imagePreview && imagePreview.startsWith('blob:')) {
     URL.revokeObjectURL(imagePreview);
   }
 
-  // Detect iOS (Safari) - known blob preview issues
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  // ✅ Enhanced mobile detection
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+                   navigator.maxTouchPoints > 1;
 
-  if (isIOS) {
-    // ✅ Use FileReader for iOS Safari
+  // ✅ Use FileReader for iOS and mobile (more reliable)
+  if (isIOS || isMobile) {
     const reader = new FileReader();
     reader.onloadend = () => {
       setImagePreview(reader.result); // base64 string
@@ -101,22 +106,28 @@ const handleImageChange = (event) => {
 
   // ✅ Reset input safely to allow selecting the same file again
   setTimeout(() => {
-    event.target.value = "";
+    if (event.target) {
+      event.target.value = "";
+    }
   }, 100);
 };
 
+// Clear image or URL
+const clearImage = () => {
+  setArticleDetails((prev) => ({ ...prev, image: '' }));
+  setSelectedFile(null);
+  
+  // ✅ Only revoke blob URLs, not base64
+  if (imagePreview && imagePreview.startsWith('blob:')) {
+    URL.revokeObjectURL(imagePreview);
+  }
+  
+  setImagePreview('');
+  if (fileInputRef.current) {
+    fileInputRef.current.value = "";
+  }
+};
 
-
-
-  // Clear image or URL
-  const clearImage = () => {
-    setArticleDetails((prev) => ({ ...prev, image: '' }));
-    setSelectedFile(null);
-    setImagePreview('');
-    if (fileInputRef.current) {
-      fileInputRef.current.value = null;
-    }
-  };
 
   // Validate YouTube URL
   const isValidYouTubeUrl = (url) => {
@@ -304,32 +315,33 @@ const handleImageChange = (event) => {
                           <p className="text-xs text-gray-400">PNG, JPG, JPEG (max 5MB)</p>
                         </label>
                         <input
-                          id="imageUpload"
-                          type="file"
-                          name="file"
-                          accept="image/*"
-                          onChange={handleImageChange}
-                          className="hidden"
-                          disabled={isSubmitting}
-                          ref={fileInputRef}
-                        />
-                        {imagePreview && (
-                          <div className="mt-2 flex items-center border-2 border-red-500 justify-between">
-                            <img
-                              src={imagePreview}
-                              alt="Selected Preview"
-                              className="w-48 h-auto rounded-lg shadow-md"
-                            />
-                            <button
-                              type="button"
-                              onClick={clearImage}
-                              className="text-[#7a5515] hover:text-white hover:bg-[#b67522] text-sm"
-                              disabled={isSubmitting}
-                            >
-                              Clear
-                            </button>
-                          </div>
-                        )}
+  id="imageUpload"
+  type="file"
+  name="file"
+  accept="image/*,.heic,.heif"
+  capture="environment"
+  onChange={handleImageChange}
+  className="hidden"
+  disabled={isSubmitting}
+  ref={fileInputRef}
+/>
+{imagePreview && (
+  <div className="mt-2 flex items-center justify-between">
+    <img
+      src={imagePreview}
+      alt="Selected Preview"
+      className="w-48 h-auto rounded-lg shadow-md"
+    />
+    <button
+      type="button"
+      onClick={clearImage}
+      className="text-[#7a5515] hover:text-white hover:bg-[#b67522] text-sm"
+      disabled={isSubmitting}
+    >
+      Clear
+    </button>
+  </div>
+)}
                       </div>
                     </div>
                     <RichTextEditor

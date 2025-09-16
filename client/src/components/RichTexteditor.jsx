@@ -9,7 +9,7 @@ const BlockEmbed = Quill.import("blots/block/embed");
 class YoutubeBlot extends BlockEmbed {
   static blotName = "youtube";
   static tagName = "div";
-  static className = "youtube-embed";
+  static className = "youtube-embed-wrapper";
 
   static create(videoId) {
     const node = super.create();
@@ -17,40 +17,25 @@ class YoutubeBlot extends BlockEmbed {
 
     const thumbnail = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
 
-    // Show thumbnail with play button
     node.innerHTML = `
-  <div style="position: relative; display: inline-block; cursor: pointer;">
-    <img src="${thumbnail}" style="max-width: 100%; border-radius: 8px;" />
-    <div style="position: absolute; 
-                top: 50%; 
-                left: 50%;
-                transform: translate(-50%, -50%);
-                background: rgba(0,0,0,0.6);
-                border-radius: 50%; 
-                width: 60px; 
-                height: 60px; 
-                display: flex; 
-                align-items: center; 
-                justify-content: center;
-                font-size: 28px; 
-                color: white;">
-      ▶
-    </div>
-  </div>
-`;
+      <div class="youtube-thumbnail" data-video="${videoId}">
+        <img src="${thumbnail}" alt="YouTube video thumbnail" />
+        <div class="youtube-play-button">▶</div>
+      </div>
+    `;
 
-
-    // On click → replace with iframe
+    // Replace thumbnail with iframe on click
     node.addEventListener("click", () => {
       node.innerHTML = `
-        <iframe 
-          width="560" 
-          height="315" 
-          src="https://www.youtube.com/embed/${videoId}?autoplay=1"
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+        <div class="youtube-iframe-container">
+          <iframe 
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+            title="YouTube video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
       `;
     });
 

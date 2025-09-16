@@ -76,7 +76,7 @@ export default function NewsPage() {
                 <h4 className="text-[12px] md:text-md group-hover:underline lg:text-lg font-semibold text-gray-800 line-clamp-2 text-clip mb-2">
                   {article.title}
                 </h4>
-                <div className="text-sm text-gray-600 line-clamp-2 mb-2 article-content" dangerouslySetInnerHTML={{ __html: article.description }}></div>
+                <div className="text-sm text-gray-600 lg:h-30 h-20 overflow-hidden line-clamp-4 lg:line-clamp-6 mb-2 article-content" dangerouslySetInnerHTML={{ __html: article.description }}></div>
                 <div className="flex items-center justify-between w-full">
                   <p className="text-[8px] sm:text-xs text-gray-500">
                     {article.date || new Date(article.createdAt).toLocaleDateString()}

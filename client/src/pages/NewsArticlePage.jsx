@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { ChevronFirst } from 'lucide-react';
+import ArticleContent from '../components/ArticleContent';
 
 // Main component for the news article page
 const NewsArticlePage = () => {
@@ -217,12 +218,7 @@ const NewsArticlePage = () => {
                   </p>
                 </div>
                 <div className="space-y-4">
-                  <div
-                    className="text-gray-600 article-content text-start"
-                    dangerouslySetInnerHTML={{
-                      __html: isExpanded ? fullText : shortText
-                    }}
-                  ></div>
+                  <ArticleContent html={isExpanded ? fullText : shortText} />
                   {showReadMore && (
                     <button
                       onClick={toggleExpand}

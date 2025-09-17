@@ -12,13 +12,8 @@ export default defineConfig({
     ViteSitemap({
       hostname: 'https://shraddhamedia.com',
       onBeforeBuild: () => {
-        const publicPath = path.resolve(__dirname, 'public', 'robots.txt');
-        const distPath = path.resolve(__dirname, 'dist', 'robots.txt');
-
-        if (!fs.existsSync(distPath) && fs.existsSync(publicPath)) {
-          fs.mkdirSync(path.dirname(distPath), { recursive: true });
-          fs.copyFileSync(publicPath, distPath);
-        }
+    // Only log; do NOT copy — let Vite handle public folder
+    console.log('Sitemap build starting...');
       },
     }),
   ],

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import CategoryAd from "./CategoryAd";
+import InArticleAd from "./InArticleAd";
 
 export default function ArticleContent({ html }) {
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function ArticleContent({ html }) {
       />
 
       {/* Render CategoryAd only if html has actual content */}
-      {html && html.trim() !== "" && <CategoryAd />}
+      {html && html.trim() !== "" && <InArticleAd />}
     </div>
   );
 }

@@ -7,5 +7,6 @@ import ViteSitemap from 'vite-plugin-sitemap'
 export default defineConfig({
   plugins: [react(),tailwindcss(),ViteSitemap({
       hostname: 'https://shraddhamedia.com',
+        generateRobotsTxt: true,
     })],
 })

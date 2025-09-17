@@ -31,7 +31,7 @@ const NewsletterCMS = () => {
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
 
-  const categoryList = ['News/Politics', 'Movies & OTT', 'Sports', 'Fashion/Lifestyle', 'Business', 'Health/Fitness'];
+  const categoryList = ['News/Politics', 'Movies & OTT', 'Sports', 'Fashion/Lifestyle', 'Business', 'Health/Fitness','Editorial'];
 
   useEffect(() => {
     window.scrollTo(0, 0);

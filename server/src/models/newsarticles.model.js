@@ -14,7 +14,8 @@ const newsArticleSchema = new mongoose.Schema({
         "sports",
         "fashion/lifestyle",
         "business & finance",
-        "health/fitness"
+        "health/fitness",
+        "editorial"
       ],
       default: "news/politics",
       index: true

@@ -16,6 +16,7 @@ const Dashboard = () => {
     'fashion/lifestyle',
     'business & finance',
     'health/fitness',
+    'editorial',
     'on-camera'
   ];
   const activeCategory = validCategories.includes(category) ? category : 'news/politics';

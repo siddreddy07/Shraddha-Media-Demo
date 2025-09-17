@@ -8,7 +8,7 @@ import { MdOutlineFacebook } from "react-icons/md";
 import { RiWhatsappFill } from "react-icons/ri";
 import { AiTwotoneLike } from "react-icons/ai";
 import { PiShareFat } from "react-icons/pi";
-import ShareBar from '../components/Sharebar';
+import ShareBar from '../components/ShareBar';
 
 // Main component for the news article page
 const NewsArticlePage = () => {

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import CategoryAd from "./CategoryAd";
 
 export default function ArticleContent({ html }) {
   useEffect(() => {
@@ -31,9 +32,15 @@ export default function ArticleContent({ html }) {
   }, [html]); // runs every time html changes
 
   return (
-    <div
-      className="text-gray-600 article-content text-start"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div className="article-content-wrapper">
+      {/* Article content */}
+      <div
+        className="text-gray-600 article-content text-start"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+
+      {/* Render CategoryAd only if html has actual content */}
+      {html && html.trim() !== "" && <CategoryAd />}
+    </div>
   );
 }

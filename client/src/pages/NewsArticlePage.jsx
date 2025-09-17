@@ -3,12 +3,19 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { ChevronFirst } from 'lucide-react';
 import ArticleContent from '../components/ArticleContent';
+import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
+import { MdOutlineFacebook } from "react-icons/md";
+import { RiWhatsappFill } from "react-icons/ri";
+import { AiTwotoneLike } from "react-icons/ai";
+import { PiShareFat } from "react-icons/pi";
+import ShareBar from '../components/Sharebar';
 
 // Main component for the news article page
 const NewsArticlePage = () => {
   // Get category and id from the URL (e.g., /news/Fashion%2FLifestyle/6895a91ce01dcde9ce07a48b)
   const { category, id } = useParams();
   const decodedCategory = decodeURIComponent(category);
+  const url = window.location.href;
 
   // State to store article data, loading status, error, and text expansion
   const [currentarticle, setcurrentarticle] = useState(null);
@@ -217,12 +224,13 @@ const NewsArticlePage = () => {
                     ~ {currentarticle?.user_id?.username || 'Anonymous'}
                   </p>
                 </div>
+                <ShareBar url={url} title={currentarticle?.title}/>
                 <div className="space-y-4">
                   <ArticleContent html={isExpanded ? fullText : shortText} />
                   {showReadMore && (
                     <button
                       onClick={toggleExpand}
-                      className="text-[#b67522] font-medium hover:underline focus:outline-none"
+                      className="text-[#b67522] cursor-pointer font-medium hover:underline focus:outline-none"
                     >
                       {isExpanded ? 'Read Less' : 'Read More'}
                     </button>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../contextapi/AuthContext";
 import OnCameraSection from "../../components/OnCameraSection"; // Adjust path based on your project structure
 import { useState } from "react";
+import CategoryAd from "../CategoryAd";
 
 export default function NewsPage() {
   const { getallnews, checkAuth, news } = useContext(AuthContext);
@@ -45,6 +46,7 @@ export default function NewsPage() {
 
     return (
       <div className="mt-8">
+        <CategoryAd/>
         <div className="flex justify-between items-center">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-amber-800 pl-3">
             {displayName}
@@ -58,6 +60,7 @@ export default function NewsPage() {
             </button>
           )}
         </div>
+        
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {articles.slice(0, 3).map((article) => (
             <div
@@ -215,7 +218,7 @@ export default function NewsPage() {
         {/* Categories */}
         {Object.keys(categoryDisplayNames).map((categoryKey) => {
           if (categoryKey === "On Camera") {
-            return <OnCameraSection videos={videos} navigate={navigate} />;
+            return  <OnCameraSection videos={videos} navigate={navigate} />
           }
           return renderCategory(categoryKey, news.nonTrendingByCategory?.[categoryKey] || []);
         })}

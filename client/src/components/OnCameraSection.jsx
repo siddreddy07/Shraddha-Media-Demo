@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import CategoryAd from "./CategoryAd";
 
 const OnCameraSection = ({ videos }) => {
   const [selectedVideo, setSelectedVideo] = useState(null);
@@ -52,10 +53,12 @@ const OnCameraSection = ({ videos }) => {
 
   return (
     <div className="mt-8">
+      <CategoryAd/>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-2xl md:text-3xl border-l-4 border-amber-800 font-bold text-gray-800 pl-3">
           On Camera
         </h2>
+        
         {videos && videos.length > 4 && (
           <Link
             to="/news/on-camera"
@@ -65,6 +68,7 @@ const OnCameraSection = ({ videos }) => {
           </Link>
         )}
       </div>
+        
 
       {displayVideos.length === 0 ? (
         <div className="text-gray-600">No Videos have been published yet</div>

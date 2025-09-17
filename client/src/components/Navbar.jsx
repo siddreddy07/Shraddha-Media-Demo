@@ -47,7 +47,7 @@ const newsData = {
       { id: 7, title: "Politics News 2", image: "https://via.placeholder.com/400x250", date: "3h ago", description: "Major policy changes discussed." },
       { id: 8, title: "Politics News 3", image: "https://via.placeholder.com/400x250", date: "5h ago", description: "Global political insights." },
     ],
-    "movies & ott": [
+    "movies & OTT": [
       { id: 9, title: "OTT & Movies 1", image: "https://via.placeholder.com/400x250", date: "2h ago", description: "New releases on streaming platforms." },
       { id: 10, title: "OTT & Movies 2", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Movie industry trends." },
       { id: 11, title: "OTT & Movies 3", image: "https://via.placeholder.com/400x250", date: "h ago", description: "Upcoming OTT series." },
@@ -71,6 +71,11 @@ const newsData = {
       { id: 21, title: "Health & Fitness 1", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Market updates." },
       { id: 22, title: "Health & Fitness 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
       { id: 23, title: "Health & Fitness 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },
+    ],
+    "Editorial": [
+      { id: 24, title: "Editorial 1", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Market updates." },
+      { id: 25, title: "Editorial 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
+      { id: 26, title: "Editorial 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },
     ],
   },
 };

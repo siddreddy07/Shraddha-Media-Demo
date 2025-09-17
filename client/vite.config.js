@@ -11,7 +11,6 @@ export default defineConfig({
     tailwindcss(),
     ViteSitemap({
       hostname: 'https://shraddhamedia.com',
-      // Ensure robots.txt exists before generating sitemap
       onBeforeBuild: () => {
         const publicPath = path.resolve(__dirname, 'public', 'robots.txt');
         const distPath = path.resolve(__dirname, 'dist', 'robots.txt');
@@ -24,3 +23,4 @@ export default defineConfig({
     }),
   ],
 });
+

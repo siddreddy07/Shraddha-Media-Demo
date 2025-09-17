@@ -11,10 +11,6 @@ export default defineConfig({
     tailwindcss(),
     ViteSitemap({
       hostname: 'https://shraddhamedia.com',
-      onBeforeBuild: () => {
-    // Only log; do NOT copy — let Vite handle public folder
-    console.log('Sitemap build starting...');
-      },
     }),
   ],
 });

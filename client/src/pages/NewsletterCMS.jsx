@@ -58,9 +58,9 @@ const handleImageChange = (event) => {
 
   if (!file) return;
 
-  const allowedTypes = ["image/png", "image/jpeg", "image/jpg", "image/heic", "image/heif"];
+  const allowedTypes = ["image/png", "image/jpeg", "image/jpg"];
   if (!allowedTypes.includes(file.type)) {
-    toast.error("Only PNG, JPG, JPEG or HEIC images are allowed!");
+    toast.error("Only PNG, JPG, or JPEG images are allowed!");
     return;
   }
 
@@ -69,19 +69,20 @@ const handleImageChange = (event) => {
     return;
   }
 
-  if (imagePreview && imagePreview.startsWith("blob:")) {
-    URL.revokeObjectURL(imagePreview);
-  }
+  // ✅ Use FileReader for universal preview
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    setImagePreview(reader.result); // result is base64 string
+  };
+  reader.readAsDataURL(file);
 
-  const blobUrl = URL.createObjectURL(file);
-  setImagePreview(blobUrl);   // ✅ Preview URL
   setSelectedFile(file);
   setArticleDetails((prev) => ({ ...prev, image: "" }));
 
-  setTimeout(() => {
-    event.target.value = "";
-  }, 100);
+  // ❌ Don’t reset immediately (breaks mobile)
+  // If you really need reset: setTimeout(() => { event.target.value = ""; }, 500);
 };
+
 
 
 

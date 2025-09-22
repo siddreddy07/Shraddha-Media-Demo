@@ -11,7 +11,6 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 8000;
 
-// Middlewares
 app.use(express.json());
 app.use(cookieParser());
 
@@ -29,7 +28,6 @@ app.use(
   })
 );
 
-// Routes
 app.get("/", (req, res) => {
   res.send("Hello from Sharda Media");
 });
@@ -38,7 +36,6 @@ app.use("/api/auth", userRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/news/new", oncameraRoutes);
 
-// Start server
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });

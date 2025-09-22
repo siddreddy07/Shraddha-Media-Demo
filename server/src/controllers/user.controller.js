@@ -10,7 +10,7 @@ import { sendOtpEmail } from "../services/sendOtpEmail.js";
 import {connectDb} from '../config/connectDb.js'
 import { getSession,setSession , deleteSession } from "../services/sessions.js";
 
-// Generate JWT token
+
 const generateToken = async(userId) => {
     return jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES });
 };
@@ -18,11 +18,10 @@ const generateToken = async(userId) => {
 const OTP_EXPIRY = 180;
 const MAX_OTP_ATTEMPTS = 3;
 
-//resend OTP
 
 export const resendOTP = async (req, res) => {
   try {
-    const { sessionId } = req.body; // frontend sends the sessionId
+    const { sessionId } = req.body;
     console.log("Session: ",sessionId)
     const session = await getSession(`otp:${sessionId}`);
 
@@ -50,7 +49,6 @@ export const resendOTP = async (req, res) => {
 };
 
 
-//Verify OTP
 
 export const verifyOTP = async (req, res) => {
   try {
@@ -101,7 +99,6 @@ export const verifyOTP = async (req, res) => {
 
 
 
-//Delte user 
 
 export const deleteUser = async(req,res)=>{
     try {
@@ -128,7 +125,6 @@ export const deleteUser = async(req,res)=>{
 
 
 
-// ✅ Register new user
 export const registerUser = async (req, res) => {
   try {
     await connectDb();
@@ -141,9 +137,8 @@ export const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
     const otp = Math.floor(100000 + Math.random() * 900000);
 
-    const sessionId = uuidv4(); // generate temporary session ID
+    const sessionId = uuidv4(); 
 
-    // Save OTP + user data in Redis for 1 minute
     await setSession(`otp:${sessionId}`, {
       otp,
       username,
@@ -155,12 +150,11 @@ export const registerUser = async (req, res) => {
     await sendOtpEmail(email,otp)
     console.log("OTP:", otp);
 
-    // Return sessionId to frontend
     return res.status(200).json({
       success: true,
       message: "OTP sent successfully",
       user:email,
-      sessionId,  // frontend must store this temporarily
+      sessionId,  
     });
   } catch (err) {
     console.error("Register Error:", err.message);

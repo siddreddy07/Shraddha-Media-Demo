@@ -1,7 +1,6 @@
 import { getRedis } from "./redis.js";
 const redis = getRedis();
 
-// Save session with TTL
 export const setSession = async (key, value, ttlSeconds) => {
   try {
     await redis.set(key, JSON.stringify(value), { ex: ttlSeconds });
@@ -11,7 +10,6 @@ export const setSession = async (key, value, ttlSeconds) => {
 };
 
 
-// Get session
 export const getSession = async (key) => {
   try {
     const data = await redis.get(key); // already parsed object
@@ -26,7 +24,6 @@ export const getSession = async (key) => {
 
 
 
-// Delete session
 export const deleteSession = async (key) => {
   try {
     await redis.del(key);

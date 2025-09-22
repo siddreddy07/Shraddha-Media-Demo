@@ -37,69 +37,54 @@ const NewsletterCMS = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  // Update article details
   const updateArticleDetails = (event) => {
     const { name, value, type, checked } = event.target;
     const newValue = type === 'checkbox' ? checked : value;
     setArticleDetails((prev) => ({ ...prev, [name]: newValue }));
   };
 
-  // Update video details
   const updateVideoDetails = (event) => {
     const { name, value } = event.target;
     setVideoDetails((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Handle description change from ReactQuill
   const handleDescriptionChange = (html) => {
     setArticleDetails((prev) => ({ ...prev, description: html }));
   };
 
-  // Handle file or URL input for article image
 const handleImageChange = (event) => {
-  const file = event.target.files ? event.target.files[0] : null;
-  const value = event.target.value;
+  const file = event.target.files?.[0];
+  console.log("File:", file);
 
-  if (file) {
-    // ✅ Validate type
-    if (!["image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
-      toast.error("Only PNG, JPG, or JPEG files are allowed!");
-      return;
-    }
+  if (!file) return;
 
-    // ✅ Validate size
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error("Image must be under 5MB!");
-      return;
-    }
-
-    // ✅ Use blob URL for preview
-    if (imagePreview && imagePreview.startsWith("blob:")) {
-      URL.revokeObjectURL(imagePreview);
-    }
-    const blobUrl = URL.createObjectURL(file);
-    setImagePreview(blobUrl);
-
-    // ✅ Set selected file to send via FormData
-    setSelectedFile(file);
-
-    // Do NOT set articleDetails.image = "" here; backend will use req.file
-    setArticleDetails((prev) => ({ ...prev, image: "" }));
-  } else {
-    // If user enters a URL instead of file
-    setImagePreview(value);
-    setArticleDetails((prev) => ({ ...prev, image: value }));
-    setSelectedFile(null);
+  const allowedTypes = ["image/png", "image/jpeg", "image/jpg", "image/heic", "image/heif"];
+  if (!allowedTypes.includes(file.type)) {
+    toast.error("Only PNG, JPG, JPEG or HEIC images are allowed!");
+    return;
   }
 
-  // ✅ Reset input so user can select same file again
+  if (file.size > 5 * 1024 * 1024) {
+    toast.error("Image must be under 5MB!");
+    return;
+  }
+
+  if (imagePreview && imagePreview.startsWith("blob:")) {
+    URL.revokeObjectURL(imagePreview);
+  }
+
+  const blobUrl = URL.createObjectURL(file);
+  setImagePreview(blobUrl);   // ✅ Preview URL
+  setSelectedFile(file);
+  setArticleDetails((prev) => ({ ...prev, image: "" }));
+
   setTimeout(() => {
-    if (event.target) event.target.value = "";
+    event.target.value = "";
   }, 100);
 };
 
 
-  // Clear image or URL
+
 const clearImage = () => {
   setArticleDetails((prev) => ({ ...prev, image: "" }));
   setSelectedFile(null);
@@ -117,17 +102,14 @@ const clearImage = () => {
 
 
 
-  // Validate YouTube URL
   const isValidYouTubeUrl = (url) => {
     const regex = /^(https?:\/\/)?(www\.)?(youtube\.com\/embed\/|youtu\.be\/|youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/;
     return regex.test(url);
   };
 
-  // Handle article form submission
   const handleArticleSubmit = async (event) => {
   event.preventDefault();
 
-  // ✅ Validate required fields
   if (!articleDetails.title || !articleDetails.description || (!articleDetails.image && !selectedFile)) {
     toast.error('Please fill in title, description, and provide an image (file or URL)!');
     return;
@@ -142,7 +124,6 @@ const clearImage = () => {
     formData.append('category', articleDetails.category);
     formData.append('isTrending', articleDetails.isTrending);
 
-    // ✅ Send file if selected, else send image URL
     if (selectedFile) {
       formData.append('file', selectedFile);
     } else if (articleDetails.image) {
@@ -159,7 +140,6 @@ const clearImage = () => {
     );
 
     if (response.data) {
-      // ✅ Reset state after successful submission
       setArticleDetails({
         title: '',
         image: '',
@@ -182,7 +162,6 @@ const clearImage = () => {
 };
 
 
-  // Handle video form submission
   const handleVideoSubmit = async (event) => {
     event.preventDefault();
 

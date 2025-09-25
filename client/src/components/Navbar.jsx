@@ -353,10 +353,10 @@ const Navbar = () => {
             />
           </svg>
         </button>
-          <div onClick={()=> navigate('/')} className="h-10 w-52 cursor-pointer flex items-center justify-center lg:w-64 overflow-hidden mx-auto xl:mx-18">
+          <div onClick={()=> navigate('/')} className="h-10 w-52 cursor-pointer flex items-center justify-center lg:-ml-10 xl:ml-0 lg:w-64 overflow-hidden mx-auto xl:mx-18">
             <img
-              src="/SM_new.png"
-              className="h-full w-auto object-cover object-center mt-4 xl:mt-6 transform scale-700 md:scale-800 lg:scale-800 origin-center"
+              src="/SM_black.png"
+              className="h-full w-auto object-cover object-center mt-2 xl:mt-2 transform scale-550 md:scale-700 lg:scale-600 origin-center"
               alt="Logo"
             />
           </div>

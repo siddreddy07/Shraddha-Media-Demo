@@ -115,11 +115,12 @@ export default function RichTextEditor({ value, onChange }) {
   );
 
   return (
-    <div className="w-full space-y-2">
+    <div className="w-full relative h-72 space-y-2">
       <ReactQuill
         ref={quillRef}
         theme="snow"
         value={content}
+        className="absolute w-full h-full"
         onChange={(html) => {
           setContent(html);
           onChange(html);

@@ -35,6 +35,11 @@ body{
     scrollbar-color: #bbb transparent;
   }
 
+.ql-editor strong,
+.ql-editor b {
+  font-weight: bold !important;
+}
+
 
 .ql-editor {
   background-color: transparent !important;
@@ -45,6 +50,17 @@ body{
   background-color: transparent !important;
   color: inherit !important;
 }
+
+.article-content strong,
+.article-content b {
+  font-weight: bold !important;
+}
+
+.article-content em,
+.article-content i {
+  font-style: italic !important;
+}
+
 
 .article-content * {
   background-color: transparent !important;

@@ -57,42 +57,40 @@ export const getArticleByCategory = async (req, res) => {
   const limit = parseInt(req.query.limit) || 20;
 
   try {
-    // Build filter
-    await connectDb()
+    await connectDb();
+
+    // 1️⃣ Build filter
     const filter = category ? { category } : {};
 
-    // 1️⃣ Get latest articles first (priority)
+    // 2️⃣ Fetch latest (all, sorted)
     const latestArticles = await News.find(filter)
       .sort({ createdAt: -1 })
       .populate("user_id", "username");
 
-    // 2️⃣ Get trending articles but exclude those already in latest
-    const latestIds = new Set(latestArticles.map(a => a._id.toString()));
+    // 3️⃣ Fetch trending (exclude latest IDs)
+    const latestIds = latestArticles.map((a) => a._id.toString());
     const trendingArticles = await News.find({
       ...filter,
       trending: true,
-      _id: { $nin: Array.from(latestIds) }
+      _id: { $nin: latestIds }
     })
       .sort({ createdAt: -1 })
       .populate("user_id", "username");
 
-    // 3️⃣ Merge latest + trending (latest first)
-    const allArticles = [...latestArticles, ...trendingArticles];
+    // 4️⃣ Merge (latest always first, then trending)
+    const combined = [...latestArticles, ...trendingArticles];
 
-    // 4️⃣ Pagination indexes
+    // 5️⃣ Pagination
     const start = (page - 1) * limit;
-    const end = start + limit;
+    const paginated = combined.slice(start, start + limit);
 
-    // 5️⃣ Get top 4 for "latest" section
-    const latest = allArticles.slice(start, start + 4);
+    // 6️⃣ Pick top 4 as "latest"
+    const latest = paginated.slice(0, 4);
 
-    // 6️⃣ Get next 11 for "categories"
-    const latestSet = new Set(latest.map(a => a._id.toString()));
-    const remainingArticles = allArticles
-      .filter(a => !latestSet.has(a._id.toString()))
-      .slice(0, 11);
+    // 7️⃣ Remaining (up to 11) for categories
+    const remaining = paginated.slice(4, 15);
 
-    // 7️⃣ Format articles
+    // 8️⃣ Format helper
     const formatArticle = (article) => ({
       id: article._id,
       title: article.title,
@@ -101,19 +99,18 @@ export const getArticleByCategory = async (req, res) => {
       description: article.description,
       category: article.category,
       trending: article.trending,
-      user: article.user_id?.username || null
+      user: article.user_id?.username || null,
     });
 
-    // 8️⃣ Group remainingArticles by category
+    // 9️⃣ Group remaining by category
     const categories = {};
-    remainingArticles.forEach(article => {
-      const cat = article.category;
-      if (!categories[cat]) categories[cat] = [];
-      categories[cat].push(formatArticle(article));
+    remaining.forEach((a) => {
+      if (!categories[a.category]) categories[a.category] = [];
+      categories[a.category].push(formatArticle(a));
     });
 
-    // 9️⃣ Total pages
-    const totalPages = Math.ceil(allArticles.length / limit);
+    // 🔟 Total pages
+    const totalPages = Math.ceil(combined.length / limit);
 
     return res.status(200).json({
       success: true,
@@ -121,15 +118,15 @@ export const getArticleByCategory = async (req, res) => {
         latest: latest.map(formatArticle),
         categories,
         currentPage: page,
-        totalPages
-      }
+        totalPages,
+      },
     });
-
   } catch (error) {
     console.error("Error fetching articles:", error);
     return res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
+
 
 
 

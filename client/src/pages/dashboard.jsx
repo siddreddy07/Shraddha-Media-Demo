@@ -437,13 +437,13 @@ const Dashboard = () => {
                     {fileError && <p className="text-red-500 text-sm">{fileError}</p>}
                   </div>
                   <RichTextEditor value={form.description} onChange={handleDescriptionChange} />
-                  <div className="flex items-center">
+                  <div className="flex items-center mt-12">
                     <input
                       type="checkbox"
                       name="trending"
                       checked={form.trending}
                       onChange={handleChange}
-                      className="h-4 w-4 text-zinc-800 focus:ring-[#7a5515] border-gray-300 rounded"
+                      className="h-4 w-4  text-zinc-800 focus:ring-[#7a5515] border-gray-300 rounded"
                     />
                     <label className="ml-2 text-gray-700 text-sm">Is Trending</label>
                   </div>

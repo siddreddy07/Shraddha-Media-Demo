@@ -362,13 +362,13 @@ const Navbar = () => {
           </div>
         <nav className="hidden lg:flex space-x-6">
           {Object.keys(newsData.categories).map((category) => (
-            <Link
-              to={`/${encodeURIComponent(category)}`}
+            <span
+              onClick={() => navigate(`/${encodeURIComponent(category.toLowerCase())}`)}
               key={category}
-              className="text-gray-600 hover:text-[#7a5515] capitalize text-[12px] lg:text-sm xl:text-lg font-medium"
+              className="text-gray-600 cursor-pointer hover:text-[#7a5515] capitalize text-[12px] lg:text-sm xl:text-lg font-medium"
             >
               {category}
-            </Link>
+            </span>
           ))}
         </nav>
         <div className="flex items-center space-x-4 relative">

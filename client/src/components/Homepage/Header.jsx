@@ -18,7 +18,7 @@ export default function NewsPage() {
   // Map backend category keys to display names
   const categoryDisplayNames = {
     "news/politics": "News/Politics",
-    "movies & ott": "Movies & Ott",
+    "movies & ott": "Movies & OTT",
     sports: "Sports",
     "fashion/lifestyle": "Fashion/Lifestyle",
     "business & finance": "Business & Finance",
@@ -55,7 +55,7 @@ export default function NewsPage() {
           {articles.length > 3 && (
             <button
               className="text-sm cursor-pointer text-amber-800 hover:underline"
-              onClick={() => navigate(`/${encodeURIComponent(categoryKey)}`)}
+              onClick={() => navigate(`/${encodeURIComponent(categoryKey.toLowerCase())}`)}
             >
               Show More
             </button>

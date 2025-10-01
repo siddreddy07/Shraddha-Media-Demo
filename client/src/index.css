@@ -66,6 +66,16 @@ body{
   background-color: transparent !important;
   color: inherit !important;
 }
+
+.ql-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white; /* 👈 keeps it solid over content */
+}
+
+
+
 .youtube-embed-wrapper {
   display: block;
   width: 100%;

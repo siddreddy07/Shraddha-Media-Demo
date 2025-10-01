@@ -115,57 +115,61 @@ export default function RichTextEditor({ value, onChange }) {
   );
 
   return (
-    <div className="w-full relative h-72 space-y-2">
-      <ReactQuill
-        ref={quillRef}
-        theme="snow"
-        value={content}
-        className="absolute w-full h-full"
-        onChange={(html) => {
-          setContent(html);
-          onChange(html);
-        }}
-        modules={modules}
-        placeholder="Write your content here..."
+    <div className="w-full flex flex-col">
+  {/* Editor wrapper with controlled height */}
+  <div className="flex-1 min-h-[200px] max-h-[300px] overflow-y-auto">
+    <ReactQuill
+      ref={quillRef}
+      theme="snow"
+      value={content}
+      className="h-full ql-toolbar"
+      onChange={(html) => {
+        setContent(html);
+        onChange(html);
+      }}
+      modules={modules}
+      placeholder="Write your content here..."
+    />
+  </div>
+
+  {/* Inputs neatly below editor */}
+  {showImageInput && (
+    <div className="flex items-center gap-2 p-2 border-t bg-gray-50">
+      <input
+        type="text"
+        value={imageUrl}
+        onChange={(e) => setImageUrl(e.target.value)}
+        placeholder="Paste image URL"
+        className="flex-1 p-1 border rounded"
       />
-
-      {/* Image Input */}
-      {showImageInput && (
-        <div className="flex items-center gap-2 p-2 border rounded bg-gray-50">
-          <input
-            type="text"
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
-            placeholder="Paste image URL"
-            className="flex-1 p-1 border rounded"
-          />
-          <button
-            onClick={insertImage}
-            className="px-3 py-1 bg-[#ba7823] text-white rounded hover:bg-[#7a5515]"
-          >
-            Insert
-          </button>
-        </div>
-      )}
-
-      {/* YouTube Input */}
-      {showYoutubeInput && (
-        <div className="flex items-center gap-2 p-2 border rounded bg-gray-50">
-          <input
-            type="text"
-            value={youtubeUrl}
-            onChange={(e) => setYoutubeUrl(e.target.value)}
-            placeholder="Paste YouTube link"
-            className="flex-1 p-1 border rounded"
-          />
-          <button
-            onClick={insertYoutube}
-            className="px-3 py-1 bg-[#ba7823] text-white rounded cursor-pointer hover:bg-[#7a5515]"
-          >
-            Insert
-          </button>
-        </div>
-      )}
+      <button
+        onClick={insertImage}
+        className="px-3 py-1 bg-[#ba7823] text-white rounded hover:bg-[#7a5515]"
+      >
+        Insert
+      </button>
     </div>
+  )}
+
+  {showYoutubeInput && (
+    <div className="flex items-center gap-2 p-2 border-t bg-gray-50">
+      <input
+        type="text"
+        value={youtubeUrl}
+        onChange={(e) => setYoutubeUrl(e.target.value)}
+        placeholder="Paste YouTube link"
+        className="flex-1 p-1 border rounded"
+      />
+      <button
+        onClick={insertYoutube}
+        className="px-3 py-1 bg-[#ba7823] text-white rounded cursor-pointer hover:bg-[#7a5515]"
+      >
+        Insert
+      </button>
+    </div>
+  )}
+</div>
+
+
   );
 }

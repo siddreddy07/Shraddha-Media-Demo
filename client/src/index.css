@@ -1,16 +1,15 @@
 @import "tailwindcss";
-
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap');
 
 
-body{
-    background-color: #f3f4f6;
-    
+body {
+  background-color: #f3f4f6;
   font-family: "Cinzel", serif;
   font-optical-sizing: auto;
   font-weight: 300;
   font-style: normal;
 }
+
 
   
 

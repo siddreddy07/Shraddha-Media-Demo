@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import OnCamera from './OnCamera';
 
 const CategoryNewsPage = () => {
   const { category } = useParams();
@@ -74,7 +75,12 @@ const CategoryNewsPage = () => {
   };
 
   const displayCategory = category ? category.charAt(0).toUpperCase() + category.slice(1) : "Latest";
-  const currentCategoryData = newsData.categories[category] || [];
+  // category is from route/query
+const currentCategoryData =
+  category === "on camera"
+    ? newsData?.data?.articles || []   // on camera articles
+    : newsData?.data?.categories?.[category] || []; // other categories
+
   const mainStory = newsData.latest[0] || {};
 
   if (loading) {
@@ -177,6 +183,15 @@ const CategoryNewsPage = () => {
 
   return (
     <div className="min-h-screen mt-4 md:px-16 p-0 lg:p-0">
+      {
+        category === 'on camera' ? <OnCamera latest={newsData.latest}            // top latest articles
+        currentSlide={currentSlide}         // current slide index
+        nextSlide={nextSlide}               // slide next handler
+        prevSlide={prevSlide}               // slide previous handler
+        categories={newsData.categories}    // all category groupings (optional)
+        currentPage={currentPage}           // current pagination page
+        totalPages={totalPages}             // total pages
+        onPageChange={handlePageChange}  /> : 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">{displayCategory.toUpperCase()}</h1>
         <p className="text-gray-600 mb-6">
@@ -485,6 +500,7 @@ const CategoryNewsPage = () => {
           </ul>
         )}
       </div>
+      }
     </div>
   );
 };

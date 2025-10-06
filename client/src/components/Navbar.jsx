@@ -77,6 +77,11 @@ const newsData = {
       { id: 25, title: "Editorial 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
       { id: 26, title: "Editorial 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },
     ],
+    "On Camera": [
+      { id: 27, title: "Editorial 1", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Market updates." },
+      { id: 28, title: "Editorial 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
+      { id: 29, title: "Editorial 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },
+    ],
   },
 };
 
@@ -470,7 +475,7 @@ const Navbar = () => {
               <hr className="border-2 bg-[#7a5515] rounded-full border-[#7a5515]" />
             </div>
           )}
-          <div className="space-y-2">
+          <div className="space-y-2 hidden md:block">
             <h2 className="text-[#7a5515] font-bold text-sm md:text-lg px-2">
               Categories
               <hr className="bg-[#7a5515]" />

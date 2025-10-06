@@ -279,7 +279,12 @@ const resendOtp = async () => {
 
   const getallnews = async()=>{
     try {
-        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/get-news`)
+
+      const isMobile = window.innerWidth < 768;
+      let res
+      if(!isMobile){
+         res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/get-news`)
+      }
         const {data} = res
         console.log("res : ",data)
         setnews(data)

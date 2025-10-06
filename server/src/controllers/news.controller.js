@@ -51,6 +51,7 @@ function getPublicIdFromUrl(url) {
 
 
 
+
 export const getArticleByCategory = async (req, res) => {
   const category = req.query.category?.toLowerCase();
   const page = parseInt(req.query.page) || 1;
@@ -59,66 +60,74 @@ export const getArticleByCategory = async (req, res) => {
   try {
     await connectDb();
 
-    // 1️⃣ Build filter
-    const filter = category ? { category } : {};
+    // 1️⃣ Choose model
+    const Model = category === "on camera" ? onCamera : News;
 
-    // 2️⃣ Fetch latest (all, sorted)
-    const latestArticles = await News.find(filter)
+    const filter = category && category !== "on camera" ? { category } : {};
+
+    // 2️⃣ Fetch latest
+    const latestArticles = await Model.find(filter)
       .sort({ createdAt: -1 })
       .populate("user_id", "username");
 
-    // 3️⃣ Fetch trending (exclude latest IDs)
+    // 3️⃣ Fetch trending (skip for on camera)
     const latestIds = latestArticles.map((a) => a._id.toString());
-    const trendingArticles = await News.find({
-      ...filter,
-      trending: true,
-      _id: { $nin: latestIds }
-    })
-      .sort({ createdAt: -1 })
-      .populate("user_id", "username");
+    const trendingArticles =
+      category === "on camera"
+        ? []
+        : await News.find({
+            ...filter,
+            trending: true,
+            _id: { $nin: latestIds },
+          })
+            .sort({ createdAt: -1 })
+            .populate("user_id", "username");
 
-    // 4️⃣ Merge (latest always first, then trending)
+    // 4️⃣ Merge
     const combined = [...latestArticles, ...trendingArticles];
 
     // 5️⃣ Pagination
     const start = (page - 1) * limit;
     const paginated = combined.slice(start, start + limit);
 
-    // 6️⃣ Pick top 4 as "latest"
-    const latest = paginated.slice(0, 4);
-
-    // 7️⃣ Remaining (up to 11) for categories
-    const remaining = paginated.slice(4, 15);
-
-    // 8️⃣ Format helper
     const formatArticle = (article) => ({
       id: article._id,
       title: article.title,
       image: article.image,
-      date: article.date,
+      date: article.date || article.createdAt,
       description: article.description,
       category: article.category,
       trending: article.trending,
       user: article.user_id?.username || null,
+      url: article.url || null,
     });
 
-    // 9️⃣ Group remaining by category
-    const categories = {};
+    // 6️⃣ Latest + remaining
+    const latest = paginated.slice(0, 4);
+    const remaining = paginated.slice(4, 15);
+
+    // 7️⃣ Group remaining by category
+    const categoriesMap = {};
+
+    // Ensure at least the main category exists in the map
+    if (category === "on camera") {
+      categoriesMap["on camera"] = [];
+    }
+
     remaining.forEach((a) => {
-      if (!categories[a.category]) categories[a.category] = [];
-      categories[a.category].push(formatArticle(a));
+      const cat = a.category || (category === "on camera" ? "on camera" : "uncategorized");
+      if (!categoriesMap[cat]) categoriesMap[cat] = [];
+      categoriesMap[cat].push(formatArticle(a));
     });
 
-    // 🔟 Total pages
-    const totalPages = Math.ceil(combined.length / limit);
-
+    // 8️⃣ Response
     return res.status(200).json({
       success: true,
       data: {
         latest: latest.map(formatArticle),
-        categories,
+        categories: categoriesMap,
         currentPage: page,
-        totalPages,
+        totalPages: Math.ceil(combined.length / limit),
       },
     });
   } catch (error) {
@@ -126,6 +135,9 @@ export const getArticleByCategory = async (req, res) => {
     return res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
+
+
+
 
 
 
@@ -324,6 +336,50 @@ export const getLatestTrendingAndOthers = async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 };
+
+
+
+export const getlatestbyCategoryinHome = async (req, res) => {
+  try {
+    await connectDb();
+
+    const { category } = req.params;
+    if (!category)
+      return res.status(400).json({ message: "Category is required" });
+
+    let latestItems = [];
+
+    if (category.toLowerCase() === "on camera") {
+      // Fetch latest 5 videos from onCamera collection
+      latestItems = await onCamera.find()
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .populate("user_id", "username"); // only username
+    } else {
+      // Fetch latest 5 news for other categories
+      latestItems = await News.find({ category })
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .populate("user_id", "username"); // only username
+    }
+
+    res.status(200).json({
+      success: true,
+      category,
+      count: latestItems.length,
+      news: latestItems, // you can rename to "videos" if needed for onCamera
+    });
+  } catch (error) {
+    console.error("Error fetching latest items:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error while fetching latest items by category",
+    });
+  }
+};
+
+
+
 
 
 

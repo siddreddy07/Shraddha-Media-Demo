@@ -17,15 +17,34 @@ const App = () => {
 
 
     const { isAuth,news, user,checkAuth,getallnews, register, login, logout } = useContext(AuthContext);
-
+      
 useEffect(() => {
-  if (!news?.length<0) {
-    getallnews();
-  }
-  if (!user) {
-    checkAuth();
-  }
+  const checkAndFetchNews = () => {
+    const isMobile = window.innerWidth < 768;
+
+    // Only fetch if desktop/tablet and news not loaded yet
+    if (!isMobile && (!news || news.length === 0)) {
+      getallnews();
+    }
+
+    // Check auth if user not logged in
+    if (!user) {
+      checkAuth();
+    }
+  };
+
+  // Initial check
+  checkAndFetchNews();
+
+  // Add resize listener
+  window.addEventListener('resize', checkAndFetchNews);
+
+  // Cleanup listener on unmount
+  return () => {
+    window.removeEventListener('resize', checkAndFetchNews);
+  };
 }, [news, user]);
+
 
 
   return (

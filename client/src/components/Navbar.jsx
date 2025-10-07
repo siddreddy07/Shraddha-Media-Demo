@@ -358,7 +358,7 @@ const Navbar = () => {
             />
           </svg>
         </button>
-          <div onClick={()=> navigate('/')} className="h-10 w-52 cursor-pointer flex items-center justify-center lg:-ml-10 xl:ml-0 lg:w-64 overflow-hidden mx-auto xl:mx-18">
+          <div onClick={()=> navigate('/')} className="h-10 md:w-52 w-full cursor-pointer flex items-center justify-center -ml-10 sm:ml-16 md:ml-54 lg:-ml-10 xl:-ml-0 lg:w-64 overflow-hidden mx-auto xl:mx-18">
             <img
               src="/SM_black.png"
               className="h-full w-auto object-cover object-center mt-2 xl:mt-2 transform scale-550 md:scale-700 lg:scale-600 origin-center"

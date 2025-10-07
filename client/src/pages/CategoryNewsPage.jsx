@@ -27,6 +27,13 @@ const CategoryNewsPage = () => {
     return `${Math.floor(hours / 24)}d ago`;
   };
 
+  const generateSlug = (text = '') => {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-') // replace spaces/symbols with -
+    .replace(/^-+|-+$/g, ''); // trim leading/trailing dashes
+};
+
   // 🟢 Reusable fetch function
   const fetchNews = async (page = 1) => {
     try {
@@ -189,7 +196,7 @@ const CategoryNewsPage = () => {
       {/* Main story + sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {mainStory.id && (
-          <Link to={`/news/${encodeURIComponent(category)}/${encodeURIComponent(mainStory.title)}/${mainStory.id}`} className="col-span-1 lg:col-span-2">
+          <Link to={`/news/${encodeURIComponent(category)}/${generateSlug(mainStory.title)}/${mainStory.id}`} className="col-span-1 lg:col-span-2">
             <div className="bg-white rounded-lg overflow-hidden shadow-md relative">
               {mainStory.trending && (
                 <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg">Trending</span>
@@ -214,7 +221,7 @@ const CategoryNewsPage = () => {
                 <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
                   {newsData.latest.slice(1, 4).map((item) => (
                     <div key={item.id} className="w-full flex-shrink-0 px-2">
-                      <Link to={`/news/${encodeURIComponent(category)}/${encodeURIComponent(item.title)}/${item.id}`}>
+                      <Link to={`/news/${encodeURIComponent(category)}/${generateSlug(item.title)}/${item.id}`}>
                         <div className="bg-white rounded-lg overflow-hidden shadow-md relative">
                           {item.trending && (
                             <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg">Trending</span>
@@ -239,7 +246,7 @@ const CategoryNewsPage = () => {
 
             <div className="hidden lg:flex space-y-2 gap-2 flex-col">
               {newsData.latest.slice(1, 4).map((item) => (
-                <Link to={`/news/${encodeURIComponent(category)}/${encodeURIComponent(item.title)}/${item.id}`} key={item.id}>
+                <Link to={`/news/${encodeURIComponent(category)}/${generateSlug(item.title)}/${item.id}`} key={item.id}>
                   <div className="bg-white rounded-lg overflow-hidden shadow-md relative hover:shadow-lg transition-shadow">
                     {item.trending && (
                       <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg">Trending</span>
@@ -265,7 +272,7 @@ const CategoryNewsPage = () => {
           <h2 className="text-2xl font-bold text-gray-800 border-l-4 border-[#7a5515] pl-3">News</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
             {currentCategoryData.map((item) => (
-              <Link to={`/news/${encodeURIComponent(category)}/${encodeURIComponent(item.title)}/${item.id}`} key={item.id}>
+              <Link to={`/news/${encodeURIComponent(category)}/${generateSlug(item.title)}/${item.id}`} key={item.id}>
                 <div className="bg-white rounded-lg overflow-hidden shadow-md relative hover:shadow-lg transition-shadow">
                   {item.trending && (
                     <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg">Trending</span>

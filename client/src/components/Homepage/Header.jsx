@@ -30,6 +30,13 @@ export default function NewsPage() {
   // Collect all trending news items (up to 5)
   const trendingNews = news?.trendingNews?.slice(0, 5) || [];
 
+  const generateSlug = (text = '') => {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-') // replace spaces/symbols with -
+    .replace(/^-+|-+$/g, ''); // trim leading/trailing dashes
+};
+
   const renderCategory = (categoryKey, articles) => {
     const displayName = categoryDisplayNames[categoryKey] || categoryKey.charAt(0).toUpperCase() + categoryKey.slice(1);
 
@@ -67,7 +74,7 @@ export default function NewsPage() {
             <div
               key={article._id}
               className="bg-white rounded-lg mt-2 overflow-hidden group shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer"
-              onClick={() => navigate(`/news/${encodeURIComponent(categoryKey)}/${encodeURIComponent(article.title)}/${article._id}`)}
+              onClick={() => navigate(`/news/${encodeURIComponent(categoryKey)}/${generateSlug(article.title)}/${article._id}`)}
             >
               <div className="w-full h-28 md:h-44 overflow-hidden">
                 <img
@@ -154,7 +161,7 @@ export default function NewsPage() {
               <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">Top Stories</h1>
               <div
                 className="relative overflow-hidden rounded-lg cursor-pointer"
-                onClick={() => navigate(`/news/${encodeURIComponent(trendingNews[0].category)}/${encodeURIComponent(trendingNews[0].title)}/${trendingNews[0]._id}`)}
+                onClick={() => navigate(`/news/${encodeURIComponent(trendingNews[0].category)}/${generateSlug(trendingNews[0].title)}/${trendingNews[0]._id}`)}
               >
                 <img
                   src={trendingNews[0].image}
@@ -180,7 +187,7 @@ export default function NewsPage() {
                 <div key={story._id}>
                   <div
                     className="flex gap-3 group cursor-pointer justify-between"
-                    onClick={() => navigate(`/news/${encodeURIComponent(story.category)}/${encodeURIComponent(story.title)}/${story._id}`)}
+                    onClick={() => navigate(`/news/${encodeURIComponent(story.category)}/${generateSlug(story.title)}/${story._id}`)}
                   >
                     <div className="block md:hidden mt-4 lg:block flex-shrink-0 w-32 group lg:w-32 h-20 lg:h-28 overflow-hidden rounded-md">
                       <img

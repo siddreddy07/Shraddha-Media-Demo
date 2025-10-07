@@ -43,12 +43,19 @@ const getEmbedUrl = (url) => {
 };
 
 const Mobview = () => {
-  const [selectedCategory, setSelectedCategory] = useState('Top Stories');
+const [selectedCategory, setSelectedCategory] = useState(() => {
+  return localStorage.getItem('selectedCategory') || 'Top Stories';
+});
   const [newsData, setNewsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [fullscreenVideo, setFullscreenVideo] = useState(null);
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+  localStorage.setItem('selectedCategory', selectedCategory);
+}, [selectedCategory]);
+
 
   useEffect(() => {
     const fetchNews = async () => {
@@ -68,6 +75,13 @@ const Mobview = () => {
     };
     fetchNews();
   }, [selectedCategory]);
+
+  const generateSlug = (text = '') => {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-') // replace spaces/symbols with -
+    .replace(/^-+|-+$/g, ''); // trim leading/trailing dashes
+};
 
   const truncateText = (htmlText, maxChars) => {
     if (!htmlText) return '';
@@ -168,7 +182,7 @@ const Mobview = () => {
               <div
                 onClick={() => {
                   if (news?.category) {
-                    navigate(`/news/${encodeURIComponent(news.category)}/${encodeURIComponent(news.title)}/${news._id}`);
+                    navigate(`/news/${encodeURIComponent(news.category)}/${generateSlug(news.title)}/${news._id}`);
                   }
                 }}
                 className="p-2"

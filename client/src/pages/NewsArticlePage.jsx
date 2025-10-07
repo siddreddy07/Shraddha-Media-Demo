@@ -114,6 +114,13 @@ const NewsArticlePage = () => {
     setIsExpanded(!isExpanded);
   };
 
+  const generateSlug = (text = '') => {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-') // replace spaces/symbols with -
+    .replace(/^-+|-+$/g, ''); // trim leading/trailing dashes
+};
+
   const navigate = useNavigate();
 
   // Short version of the article text (700-800 characters)
@@ -249,7 +256,7 @@ const NewsArticlePage = () => {
               <div className="grid lg:grid-cols-1 grid-cols-1 sm:grid-cols-2 gap-4">
                 {previousArticles.map((article) => (
                   <Link
-                    to={`/news/${encodeURIComponent(article.category)}/${encodeURIComponent(article.title)}/${article.id}`}
+                    to={`/news/${encodeURIComponent(article.category)}/${generateSlug(article.title)}/${article.id}`}
                     key={article.id}
                     className="block"
                   >

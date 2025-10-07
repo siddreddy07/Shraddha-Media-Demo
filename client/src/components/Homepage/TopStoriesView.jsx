@@ -34,6 +34,13 @@ const TopStoriesView = ({ newsData }) => {
 
   const navigate = useNavigate();
 
+  const generateSlug = (text = '') => {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-') // replace spaces/symbols with -
+    .replace(/^-+|-+$/g, ''); // trim leading/trailing dashes
+};
+
   const latestStory = topStories[0];
   const smallStories = topStories.slice(1, 4);
 
@@ -79,7 +86,7 @@ const TopStoriesView = ({ newsData }) => {
         <div
           onClick={() =>
             navigate(
-              `/news/${encodeURIComponent(latestStory.category)}/${encodeURIComponent(
+              `/news/${encodeURIComponent(latestStory.category)}/${generateSlug(
                 latestStory.title
               )}/${latestStory._id}`
             )
@@ -110,7 +117,7 @@ const TopStoriesView = ({ newsData }) => {
         className="flex gap-2 items-start border-b border-zinc-200 pb-2 cursor-pointer"
         onClick={() =>
           navigate(
-            `/news/${encodeURIComponent(story.category)}/${encodeURIComponent(
+            `/news/${encodeURIComponent(story.category)}/${generateSlug(
               story.title
             )}/${story._id}`
           )
@@ -174,7 +181,7 @@ const TopStoriesView = ({ newsData }) => {
             <div
               onClick={() =>
                 navigate(
-                  `/news/${encodeURIComponent(firstItem.category)}/${encodeURIComponent(
+                  `/news/${encodeURIComponent(firstItem.category)}/${generateSlug(
                     firstItem.title
                   )}/${firstItem._id}`
                 )
@@ -204,7 +211,7 @@ const TopStoriesView = ({ newsData }) => {
         className="flex gap-2 items-start border-b border-zinc-200 pb-2 cursor-pointer"
         onClick={() =>
           navigate(
-            `/news/${encodeURIComponent(item.category)}/${encodeURIComponent(
+            `/news/${encodeURIComponent(item.category)}/${generateSlug(
               item.title
             )}/${item._id}`
           )

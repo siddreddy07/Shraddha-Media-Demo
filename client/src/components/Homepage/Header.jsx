@@ -154,7 +154,7 @@ export default function NewsPage() {
               <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">Top Stories</h1>
               <div
                 className="relative overflow-hidden rounded-lg cursor-pointer"
-                onClick={() => navigate(`/news/${encodeURIComponent(trendingNews[0].category)}/${trendingNews[0]._id}`)}
+                onClick={() => navigate(`/news/${encodeURIComponent(trendingNews[0].category)}/${encodeURIComponent(trendingNews[0].title)}/${trendingNews[0]._id}`)}
               >
                 <img
                   src={trendingNews[0].image}
@@ -180,7 +180,7 @@ export default function NewsPage() {
                 <div key={story._id}>
                   <div
                     className="flex gap-3 group cursor-pointer justify-between"
-                    onClick={() => navigate(`/news/${encodeURIComponent(story.category)}/${story._id}`)}
+                    onClick={() => navigate(`/news/${encodeURIComponent(story.category)}/${encodeURIComponent(story.title)}/${story._id}`)}
                   >
                     <div className="block md:hidden mt-4 lg:block flex-shrink-0 w-32 group lg:w-32 h-20 lg:h-28 overflow-hidden rounded-md">
                       <img

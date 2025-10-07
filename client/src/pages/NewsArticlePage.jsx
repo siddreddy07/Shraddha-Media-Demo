@@ -249,7 +249,7 @@ const NewsArticlePage = () => {
               <div className="grid lg:grid-cols-1 grid-cols-1 sm:grid-cols-2 gap-4">
                 {previousArticles.map((article) => (
                   <Link
-                    to={`/news/${encodeURIComponent(article.category)}/${article.id}`}
+                    to={`/news/${encodeURIComponent(article.category)}/${encodeURIComponent(article.title)}/${article.id}`}
                     key={article.id}
                     className="block"
                   >

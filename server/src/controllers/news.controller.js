@@ -347,28 +347,93 @@ export const getlatestbyCategoryinHome = async (req, res) => {
     if (!category)
       return res.status(400).json({ message: "Category is required" });
 
-    let latestItems = [];
+    // If "Top Stories" → return special response
+    if (category.toLowerCase() === "top stories") {
+      // 1️⃣ Fetch latest 4 news as top stories
+      const topStories = await News.find()
+        .sort({ createdAt: -1 })
+        .limit(4)
+        .populate("user_id", "username");
 
-    if (category.toLowerCase() === "on camera") {
-      // Fetch latest 5 videos from onCamera collection
-      latestItems = await onCamera.find()
+      const topStoryIds = topStories.map((item) => item._id);
+
+      // 2️⃣ Define other categories
+      const categories = [
+        "News/Politics",
+        "Movies & OTT",
+        "Sports",
+        "Fashion/Lifestyle",
+        "Business & Finance",
+        "Health/Fitness",
+        "Editorial"
+      ];
+
+      // 3️⃣ Fetch latest 5 news per category, excluding top stories
+      const categoryNews = {};
+      for (const cat of categories) {
+        const latest = await News.find({
+          category: cat.toLowerCase(),
+          _id: { $nin: topStoryIds },
+        })
+          .sort({ createdAt: -1 })
+          .limit(5)
+          .populate("user_id", "username");
+
+        categoryNews[cat] = latest;
+      }
+
+      // 4️⃣ Fetch On Camera videos
+      const onCameraVideos = await onCamera.find()
         .sort({ createdAt: -1 })
         .limit(5)
-        .populate("user_id", "username"); // only username
-    } else {
-      // Fetch latest 5 news for other categories
-      latestItems = await News.find({ category })
-        .sort({ createdAt: -1 })
-        .limit(5)
-        .populate("user_id", "username"); // only username
+        .populate("user_id", "username");
+
+      return res.status(200).json({
+        success: true,
+        topStories,
+        categoryNews,
+        onCameraVideos,
+      });
     }
 
-    res.status(200).json({
+    // If "On Camera"
+    if (category.toLowerCase() === "on camera") {
+      const latestItems = await onCamera.find()
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .populate("user_id", "username");
+
+      return res.status(200).json({
+        success: true,
+        category,
+        count: latestItems.length,
+        news: latestItems,
+      });
+    }
+
+    // For other categories → exclude top stories
+    const topStories = await News.find()
+      .sort({ createdAt: -1 })
+      .limit(4)
+      .select("_id");
+
+    const topStoryIds = topStories.map((item) => item._id);
+
+    const latestItems = await News.find({
+      category,
+      _id: { $nin: topStoryIds },
+    })
+      .sort({ createdAt: -1 })
+      .limit(5)
+      .populate("user_id", "username");
+
+    return res.status(200).json({
       success: true,
       category,
       count: latestItems.length,
-      news: latestItems, // you can rename to "videos" if needed for onCamera
+      news: latestItems,
     });
+
   } catch (error) {
     console.error("Error fetching latest items:", error);
     res.status(500).json({
@@ -377,6 +442,7 @@ export const getlatestbyCategoryinHome = async (req, res) => {
     });
   }
 };
+
 
 
 

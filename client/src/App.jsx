@@ -65,7 +65,7 @@ useEffect(() => {
               <Route path='/:category' element={<CategoryNewsPage/>} />
               <Route path='/news/on-camera' element={<OnCameraPage/>} />
               <Route path='/dashboard/:category' element={<Dashboard/>} />
-              <Route path='news/:category/:id' element={<NewsArticlePage/>} />
+              <Route path='news/:category/:title/:id' element={<NewsArticlePage/>} />
               <Route path='news/cms' element={
       isAuth
         ? <NewsletterCMS />

@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import TopStoriesView from './TopStoriesView';
 
 const categories = [
+  'Top Stories',
   'News/Politics',
   'Movies & OTT',
   'Sports',
@@ -41,7 +43,7 @@ const getEmbedUrl = (url) => {
 };
 
 const Mobview = () => {
-  const [selectedCategory, setSelectedCategory] = useState('News/Politics');
+  const [selectedCategory, setSelectedCategory] = useState('Top Stories');
   const [newsData, setNewsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [fullscreenVideo, setFullscreenVideo] = useState(null);
@@ -56,7 +58,7 @@ const Mobview = () => {
         const res = await axios.get(
           `${import.meta.env.VITE_BACKEND_URL}/api/news/get-news/${encodedCategory}`
         );
-        setNewsData(res.data.news || []);
+        setNewsData(res.data.news || res.data);
       } catch (error) {
         console.error('Error fetching news:', error);
         setNewsData([]);
@@ -66,9 +68,6 @@ const Mobview = () => {
     };
     fetchNews();
   }, [selectedCategory]);
-
-
-  console.log("News Data :",newsData)
 
   const truncateText = (htmlText, maxChars) => {
     if (!htmlText) return '';
@@ -110,91 +109,89 @@ const Mobview = () => {
       </div>
 
       {/* News Section */}
-      <main className="px-6 py-6 max-w-4xl mx-auto">
-        <div className="space-y-6">
-          {loading ? (
-            Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="bg-white rounded-xl shadow-sm overflow-hidden animate-pulse">
-                <div className="w-full h-64 bg-gray-300" />
-                <div className="p-5 space-y-3">
-                  <div className="h-5 bg-gray-300 rounded w-3/4 mx-auto" />
-                  <div className="h-3 bg-gray-200 rounded w-5/6 mx-auto" />
-                  <div className="flex justify-between mt-4 text-xs text-gray-400">
-                    <div className="h-3 w-16 bg-gray-200 rounded" />
-                    <div className="h-3 w-24 bg-gray-200 rounded" />
-                  </div>
+      <main className="px-6 py-6 max-w-4xl mx-auto space-y-10">
+        {loading ? (
+          Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="bg-white rounded-xl shadow-sm overflow-hidden animate-pulse">
+              <div className="w-full h-64 bg-gray-300" />
+              <div className="p-5 space-y-3">
+                <div className="h-5 bg-gray-300 rounded w-3/4 mx-auto" />
+                <div className="h-3 bg-gray-200 rounded w-5/6 mx-auto" />
+                <div className="flex justify-between mt-4 text-xs text-gray-400">
+                  <div className="h-3 w-16 bg-gray-200 rounded" />
+                  <div className="h-3 w-24 bg-gray-200 rounded" />
                 </div>
               </div>
-            ))
-          ) : newsData.length > 0 ? (
-            newsData.map((news) => (
-              <div
-                key={news._id}
-                className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow"
-              >
-                {/* Image or Video */}
-                {selectedCategory.toLowerCase() === 'on camera' && news.url ? (
-                  <div className="relative w-full h-64 bg-black flex items-center justify-center cursor-pointer">
-                    {/* Iframe */}
-                    <iframe
-                      src={getEmbedUrl(news.url)}
-                      title={news.title}
-                      className="w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                    {/* Play button overlay */}
-                    <div
-                      onClick={() => setFullscreenVideo(getEmbedUrl(news.url))}
-                      className="absolute flex items-center justify-center w-16 h-16 bg-black bg-opacity-40 rounded-full text-white text-4xl hover:bg-opacity-60 transition cursor-pointer"
-                    >
-                      ▶
-                    </div>
+            </div>
+          ))
+        ) : selectedCategory === "Top Stories" ? (
+          <TopStoriesView newsData={newsData} truncateText={truncateText} />
+        ) : newsData.length > 0 ? (
+          newsData.map((news) => (
+            <div
+              key={news._id}
+              className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow"
+            >
+              {/* Image or Video */}
+              {selectedCategory.toLowerCase() === 'on camera' && news.url ? (
+                <div className="relative w-full h-64 bg-black flex items-center justify-center cursor-pointer">
+                  <iframe
+                    src={getEmbedUrl(news.url)}
+                    title={news.title}
+                    className="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                  <div
+                    onClick={() => setFullscreenVideo(getEmbedUrl(news.url))}
+                    className="absolute flex items-center justify-center w-16 h-16 bg-black bg-opacity-40 rounded-full text-white text-4xl hover:bg-opacity-60 transition cursor-pointer"
+                  >
+                    ▶
                   </div>
-                ) : (
-                  <div className="relative w-full h-64">
-                    <img
-                      src={news.image}
-                      alt={news.title}
-                      className="w-full h-full object-cover"
-                    />
-                    {news.trending && (
-                      <span className="absolute top-3 left-3 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-sm shadow">
-                        Trending
-                      </span>
-                    )}
-                  </div>
-                )}
+                </div>
+              ) : (
+                <div className="relative w-full h-64">
+                  <img
+                    src={news.image}
+                    alt={news.title}
+                    className="w-full h-full object-cover"
+                  />
+                  {news.trending && (
+                    <span className="absolute top-3 left-3 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-sm shadow">
+                      Trending
+                    </span>
+                  )}
+                </div>
+              )}
 
-                <div
-                  onClick={() => {
-  if (news?.category) {
-    navigate(`/news/${encodeURIComponent(news.category)}/${news._id}`);
-  }
-}}
-                  className="p-2"
-                >
-                  <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 text-start">
-                    {news.title}
-                  </h3>
-                  <p className="text-gray-600 text-xs mt-2 line-clamp-3 text-start">
-                    {truncateText(news.description, 180)}
-                  </p>
-                  <div className="mt-3 flex justify-between items-center text-xs text-gray-500">
-                    <span className="font-semibold text-[#7a5515]">
-                      {formatRelativeTime(news.createdAt || news.date || news.updatedAt)}
-                    </span>
-                    <span className="font-semibold text-[#7a5515]">
-                      ~ {news.user_id?.username || 'Admin'}
-                    </span>
-                  </div>
+              <div
+                onClick={() => {
+                  if (news?.category) {
+                    navigate(`/news/${encodeURIComponent(news.category)}/${encodeURIComponent(news.title)}/${news._id}`);
+                  }
+                }}
+                className="p-2"
+              >
+                <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 text-start">
+                  {news.title}
+                </h3>
+                <p className="text-gray-600 text-xs mt-2 line-clamp-3 text-start">
+                  {truncateText(news.description, 180)}
+                </p>
+                <div className="mt-3 flex justify-between items-center text-xs text-gray-500">
+                  <span className="font-semibold text-[#7a5515]">
+                    {formatRelativeTime(news.createdAt || news.date || news.updatedAt)}
+                  </span>
+                  <span className="font-semibold text-[#7a5515]">
+                    ~ {news.user_id?.username || 'Admin'}
+                  </span>
                 </div>
               </div>
-            ))
-          ) : (
-            <p className="text-center text-gray-500">No news found.</p>
-          )}
-        </div>
+            </div>
+          ))
+        ) : (
+          <p className="text-center text-gray-500">No news found.</p>
+        )}
       </main>
 
       {/* Fullscreen Video Overlay */}

@@ -67,7 +67,7 @@ export default function NewsPage() {
             <div
               key={article._id}
               className="bg-white rounded-lg mt-2 overflow-hidden group shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer"
-              onClick={() => navigate(`/news/${encodeURIComponent(categoryKey)}/${article._id}`)}
+              onClick={() => navigate(`/news/${encodeURIComponent(categoryKey)}/${encodeURIComponent(article.title)}/${article._id}`)}
             >
               <div className="w-full h-28 md:h-44 overflow-hidden">
                 <img

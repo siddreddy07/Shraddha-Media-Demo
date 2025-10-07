@@ -96,7 +96,7 @@ const TopStoriesView = ({ newsData }) => {
           </h2>
           <div className="text-gray-500 text-xs flex justify-between">
             <span className="text-[#7a5515] font-sans font-semibold">{getTimeAgo(latestStory.createdAt)}</span>
-            <span className="text-[#7a5515]">~{latestStory.user_id.username}</span>
+            <span className="text-[#7a5515] font-semibold">~{latestStory.user_id.username}</span>
           </div>
         </div>
       )}
@@ -136,7 +136,7 @@ const TopStoriesView = ({ newsData }) => {
           </div>
           <div className="text-gray-500 text-[11px] flex justify-between">
             <span className="text-[#7a5515] font-sans font-semibold">{getTimeAgo(story.createdAt)}</span>
-            <span className="text-[#7a5515]">~{story.user_id.username}</span>
+            <span className="text-[#7a5515] font-semibold">~{story.user_id.username}</span>
           </div>
         </div>
       </div>
@@ -191,7 +191,7 @@ const TopStoriesView = ({ newsData }) => {
               </h3>
               <div className="text-gray-500 text-xs flex justify-between">
                 <span className="text-[#7a5515] font-sans font-semibold">{getTimeAgo(firstItem.createdAt)}</span>
-                <span className="text-[#7a5515]">~{firstItem.user_id.username}</span>
+                <span className="text-[#7a5515] font-semibold">~{firstItem.user_id.username}</span>
               </div>
             </div>
 
@@ -230,7 +230,7 @@ const TopStoriesView = ({ newsData }) => {
           </div>
           <div className="text-gray-500 text-[11px] flex justify-between">
             <span className="text-[#7a5515] font-sans font-semibold">{getTimeAgo(item.createdAt)}</span>
-            <span className="text-[#7a5515]">~{item.user_id.username}</span>
+            <span className="text-[#7a5515] font-semibold">~{item.user_id.username}</span>
           </div>
         </div>
       </div>

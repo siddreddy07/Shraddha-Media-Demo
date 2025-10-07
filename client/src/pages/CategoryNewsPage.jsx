@@ -10,9 +10,11 @@ const CategoryNewsPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [isFetchingMore, setIsFetchingMore] = useState(false); // 🟢 Added
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
 
+  // Format "time ago"
   const timeAgo = (dateString) => {
     const date = new Date(dateString);
     const now = new Date();
@@ -25,25 +27,74 @@ const CategoryNewsPage = () => {
     return `${Math.floor(hours / 24)}d ago`;
   };
 
+  // 🟢 Reusable fetch function
+  const fetchNews = async (page = 1) => {
+    try {
+      if (page === 1) setLoading(true);
+      else setIsFetchingMore(true);
+
+      const response = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/news-category`, {
+        params: { category, page, limit: 15 }
+      });
+
+      const data = response.data.data;
+
+      if (page === 1) {
+        setNewsData(data);
+      } else {
+        // Append new category data
+        setNewsData((prev) => ({
+          ...prev,
+          categories: {
+            ...prev.categories,
+            [category]: [
+              ...(prev.categories[category] || []),
+              ...(data.categories?.[category] || [])
+            ]
+          }
+        }));
+      }
+
+      setTotalPages(data.totalPages);
+      setLoading(false);
+      setIsFetchingMore(false);
+    } catch (error) {
+      console.error('Error fetching news:', error);
+      setLoading(false);
+      setIsFetchingMore(false);
+    }
+  };
+
+  // 🟢 First load
   useEffect(() => {
     window.scrollTo(0, 0);
-    const fetchNews = async () => {
-      try {
-        setLoading(true);
-        const response = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/news-category`, {
-          params: { category, page: currentPage, limit: 15 }
-        });
-        setNewsData(response.data.data);
-        setTotalPages(response.data.data.totalPages);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching news:', error);
-        setLoading(false);
+    setCurrentPage(1);
+    fetchNews(1);
+  }, [category]);
+
+  // 🟢 Infinite Scroll Logic
+  useEffect(() => {
+    const handleScroll = () => {
+      if (
+        window.innerHeight + document.documentElement.scrollTop + 300 >=
+          document.documentElement.scrollHeight &&
+        !isFetchingMore &&
+        currentPage < totalPages
+      ) {
+        setCurrentPage((prev) => prev + 1);
       }
     };
-    fetchNews();
-  }, [category, currentPage]);
 
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentPage, totalPages, isFetchingMore]);
+
+  // 🟢 Fetch next page when currentPage updates
+  useEffect(() => {
+    if (currentPage > 1) fetchNews(currentPage);
+  }, [currentPage]);
+
+  // --- Slide logic ---
   useEffect(() => {
     if (newsData.latest.length > 1 && window.innerWidth < 1024) {
       const interval = setInterval(() => {
@@ -53,45 +104,29 @@ const CategoryNewsPage = () => {
     }
   }, [newsData.latest]);
 
-  const totalSlides = Math.max(1, newsData.latest.length - 1); // At least 1, up to 3 from slice(1, 4)
+  const totalSlides = Math.max(1, newsData.latest.length - 1);
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % totalSlides);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % totalSlides);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
-  };
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchMove = (e) => {
-    touchEndX.current = e.touches[0].clientX;
-  };
-
+  const handleTouchStart = (e) => (touchStartX.current = e.touches[0].clientX);
+  const handleTouchMove = (e) => (touchEndX.current = e.touches[0].clientX);
   const handleTouchEnd = () => {
     if (touchStartX.current && touchEndX.current) {
       const diffX = touchStartX.current - touchEndX.current;
-      if (diffX > 50) {
-        nextSlide(); // Swipe left
-      } else if (diffX < -50) {
-        prevSlide(); // Swipe right
-      }
+      if (diffX > 50) nextSlide();
+      else if (diffX < -50) prevSlide();
     }
     touchStartX.current = null;
     touchEndX.current = null;
   };
 
-  const handlePageChange = (newPage) => {
-    if (newPage >= 1 && newPage <= totalPages) setCurrentPage(newPage);
-  };
-
-  const displayCategory = category ? category.charAt(0).toUpperCase() + category.slice(1) : "Latest";
-  const currentCategoryData = category === "on camera" ? newsData?.data?.articles || [] : newsData?.categories?.[category] || [];
+  const displayCategory = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'Latest';
+  const currentCategoryData = category === 'on camera'
+    ? newsData?.data?.articles || []
+    : newsData?.categories?.[category] || [];
   const mainStory = newsData.latest[0] || {};
 
+  // --- Loading skeleton (unchanged) ---
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
@@ -139,11 +174,11 @@ const CategoryNewsPage = () => {
         categories={newsData.categories}
         currentPage={currentPage}
         totalPages={totalPages}
-        onPageChange={handlePageChange}
       />
     );
   }
 
+  // --- Your main layout ---
   return (
     <div className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <h1 className="text-3xl mt-4 md:text-4xl font-bold text-gray-800 mb-2">{displayCategory.toUpperCase()}</h1>
@@ -151,17 +186,18 @@ const CategoryNewsPage = () => {
         {category ? `Latest reports and analysis on ${displayCategory.toLowerCase()}.` : "Top headlines and breaking news."}
       </p>
 
+      {/* Main story + sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {mainStory.id && (
-          <Link to={`/news/${encodeURIComponent(category)}/${mainStory.id}`} className="col-span-1 lg:col-span-2">
+          <Link to={`/news/${encodeURIComponent(category)}/${encodeURIComponent(mainStory.title)}/${mainStory.id}`} className="col-span-1 lg:col-span-2">
             <div className="bg-white rounded-lg overflow-hidden shadow-md relative">
               {mainStory.trending && (
                 <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg">Trending</span>
               )}
-              <img src={mainStory.image} alt={mainStory.title} className="w-full h-64 lg:h-[80vh] object-cover object-top" />
+              <img src={mainStory.image} alt={mainStory.title} className="w-full h-64 lg:h-[70vh] xl:h-[60vh] 2xl:h-[30vh] object-cover object-top" />
               <div className="p-4">
                 <h2 className="text-xl lg:text-2xl font-semibold text-gray-800 line-clamp-2 mb-2 hover:underline">{mainStory.title}</h2>
-                <p className="text-sm text-gray-600 line-clamp-3" dangerouslySetInnerHTML={{ __html: mainStory.description }}></p>
+                <p className="text-sm text-gray-600 line-clamp-6 xl:line-clamp-10" dangerouslySetInnerHTML={{ __html: mainStory.description }}></p>
                 <div className="flex items-center justify-between mt-2">
                   <p className="text-xs text-gray-500">{timeAgo(mainStory.date)}</p>
                   <p className="text-xs font-semibold text-[#7a5515]">~ {mainStory?.user || 'Anonymous'}</p>
@@ -170,8 +206,9 @@ const CategoryNewsPage = () => {
             </div>
           </Link>
         )}
+
         {newsData.latest.length > 1 && (
-          <div className="col-span-1">
+          <div className="flex flex-col">
             <div className="lg:hidden relative" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
               <div className="overflow-hidden">
                 <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
@@ -196,12 +233,13 @@ const CategoryNewsPage = () => {
                   ))}
                 </div>
               </div>
-              <button onClick={prevSlide} className="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-2 rounded-full" aria-label="Previous slide">&lt;</button>
-              <button onClick={nextSlide} className="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-2 rounded-full" aria-label="Next slide">&gt;</button>
+              <button onClick={prevSlide} className="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-2 rounded-full">&lt;</button>
+              <button onClick={nextSlide} className="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-2 rounded-full">&gt;</button>
             </div>
-            <div className="hidden lg:block space-y-4">
+
+            <div className="hidden lg:flex space-y-2 gap-2 flex-col">
               {newsData.latest.slice(1, 4).map((item) => (
-                <Link to={`/news/${encodeURIComponent(category)}/${item.id}`} key={item.id}>
+                <Link to={`/news/${encodeURIComponent(category)}/${encodeURIComponent(item.title)}/${item.id}`} key={item.id}>
                   <div className="bg-white rounded-lg overflow-hidden shadow-md relative hover:shadow-lg transition-shadow">
                     {item.trending && (
                       <span className="absolute top-0 left-0 bg-[#7a5515] text-white text-xs font-semibold px-2 py-1 rounded-br-lg">Trending</span>
@@ -248,35 +286,19 @@ const CategoryNewsPage = () => {
         </div>
       )}
 
-      {totalPages > 1 && (
-        <ul className="flex justify-center gap-3 mt-8">
-          <li>
-            <button
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="grid size-8 place-content-center rounded border border-gray-200 hover:bg-gray-50 disabled:opacity-50"
-              aria-label="Previous page"
-            >
-              <svg className="size-4" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clipRule="evenodd" />
-              </svg>
-            </button>
-          </li>
-          <li className="text-sm font-medium">{currentPage}/{totalPages}</li>
-          <li>
-            <button
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="grid size-8 place-content-center rounded border border-gray-200 hover:bg-gray-50 disabled:opacity-50"
-              aria-label="Next page"
-            >
-              <svg className="size-4" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-              </svg>
-            </button>
-          </li>
-        </ul>
-      )}
+      {/* 🟢 Loader for infinite scroll */}
+      {isFetchingMore ? (
+        <div className="flex justify-center my-6">
+          <p className="text-gray-500 text-sm">Loading more news...</p>
+        </div>
+      ) : <div
+  className="flex justify-center my-4 -mb-4 cursor-pointer hover:text-[#7a5515] transition-colors"
+  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+>
+  <p className="text-gray-500 text-sm">Scroll To Top...</p>
+</div>
+
+        }
     </div>
   );
 };

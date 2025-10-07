@@ -97,7 +97,7 @@ const Mobview = () => {
           </div>
         </header>
 
-        <div className="bg-zinc-100 py-1 flex justify-between items-center z-10 border-b border-gray-200">
+        <div className={`bg-zinc-100 py-1 ${selectedCategory === 'Top Stories' ? 'hidden' : 'flex'} justify-between items-center z-10 border-b border-gray-200`}>
           <h2 className="text-xl ml-6 font-bold text-gray-900">{selectedCategory}</h2>
           <h1
             onClick={() => navigate(`/${encodeURIComponent(selectedCategory.toLowerCase())}`)}
@@ -106,10 +106,11 @@ const Mobview = () => {
             View More
           </h1>
         </div>
+              
       </div>
 
       {/* News Section */}
-      <main className="px-6 py-6 max-w-4xl mx-auto space-y-10">
+      <main className="px-6 py-6 max-w-4xl mx-auto space-y-3">
         {loading ? (
           Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="bg-white rounded-xl shadow-sm overflow-hidden animate-pulse">
@@ -179,7 +180,7 @@ const Mobview = () => {
                   {truncateText(news.description, 180)}
                 </p>
                 <div className="mt-3 flex justify-between items-center text-xs text-gray-500">
-                  <span className="font-semibold text-[#7a5515]">
+                  <span className="font-semibold font-sans text-[#7a5515]">
                     {formatRelativeTime(news.createdAt || news.date || news.updatedAt)}
                   </span>
                   <span className="font-semibold text-[#7a5515]">

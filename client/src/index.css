@@ -11,6 +11,26 @@ body {
 }
 
 
+@layer utilities {
+  @media (max-width: 455px) {
+    .ml-mobile-lg {
+      margin-left: 2.5rem;
+    }
+  }
+
+  @media (max-width: 395px) {
+    .ml-mobile-md {
+      margin-left: 1.45rem;
+    }
+  }
+
+  @media (max-width: 320px) {
+    .ml-mobile-sm {
+      margin-left: -0.6rem;
+    }
+  }
+}
+
   
 
 

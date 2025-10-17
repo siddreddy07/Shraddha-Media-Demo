@@ -47,7 +47,7 @@ const newsData = {
       { id: 7, title: "Politics News 2", image: "https://via.placeholder.com/400x250", date: "3h ago", description: "Major policy changes discussed." },
       { id: 8, title: "Politics News 3", image: "https://via.placeholder.com/400x250", date: "5h ago", description: "Global political insights." },
     ],
-    "movies & ott": [
+    "movies & OTT": [
       { id: 9, title: "OTT & Movies 1", image: "https://via.placeholder.com/400x250", date: "2h ago", description: "New releases on streaming platforms." },
       { id: 10, title: "OTT & Movies 2", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Movie industry trends." },
       { id: 11, title: "OTT & Movies 3", image: "https://via.placeholder.com/400x250", date: "h ago", description: "Upcoming OTT series." },
@@ -487,7 +487,7 @@ const Navbar = () => {
               >
                 <Link
                   onClick={toggleMenu}
-                  to={`/${encodeURIComponent(category)}`}
+                  to={`/${encodeURIComponent(category.toLowerCase())}`}
                   className="text-gray-600 group-hover:text-white capitalize text-sm font-medium"
                 >
                   {category}

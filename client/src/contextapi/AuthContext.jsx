@@ -13,6 +13,19 @@ export const AuthProvider = ({ children }) => {
   const navigate = useNavigate()
 
 
+   const [selectedOption, setSelectedOption] = useState(null);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("option");
+    if (stored) setSelectedOption(stored);
+  }, []);
+
+  useEffect(() => {
+    if (selectedOption) {
+      localStorage.setItem("option", selectedOption);
+    }
+  }, [selectedOption]);
+
 
   const checkAuth = async () => {
       try {
@@ -295,7 +308,7 @@ const resendOtp = async () => {
   }
 
   return (
-    <AuthContext.Provider value={{ isAuth, user,news,deleteArticle,getallnews,resendOtp,verifyotp, register,editSubmit, checkAuth,dashboardcategory, login, logout }}>
+    <AuthContext.Provider value={{ isAuth, user,news,deleteArticle,selectedOption, setSelectedOption,getallnews,resendOtp,verifyotp, register,editSubmit, checkAuth,dashboardcategory, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

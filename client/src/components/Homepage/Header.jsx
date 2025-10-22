@@ -62,7 +62,7 @@ export default function NewsPage() {
           {articles.length > 3 && (
             <button
               className="text-sm cursor-pointer text-amber-800 hover:underline"
-              onClick={() => navigate(`/${encodeURIComponent(categoryKey.toLowerCase())}`)}
+              onClick={() => {navigate(`/${encodeURIComponent(categoryKey.toLowerCase())}`) ; localStorage.setItem("option",categoryKey.toLowerCase().trim())}}
             >
               Show More
             </button>

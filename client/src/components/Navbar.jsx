@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useContext } from 'react';
 import { AuthContext } from '../contextapi/AuthContext.jsx';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 const newsData = {
   latest: [
@@ -102,12 +102,17 @@ const Navbar = () => {
   const [userId, setUserId] = useState(null);
   const { isAuth, user, checkAuth,resendOtp, register, login, logout, verifyotp } = useContext(AuthContext);
   const navigate = useNavigate();
+  // const [selectedoption,setselectedoption] = useState()
   const userMenuRef = useRef(null);
   const loginModalRef = useRef(null);
   const registerModalRef = useRef(null);
   const otpModalRef = useRef(null);
   const largeScreenMenuRef = useRef(null);
   const otpInputs = useRef([]);
+
+  const {selectedOption,setSelectedOption} = useContext(AuthContext)
+
+  const {category} = useParams()
 
   // Toggle mobile menu
   const toggleMenu = () => {
@@ -326,6 +331,27 @@ const Navbar = () => {
     };
   }, []);
 
+  
+  useEffect(()=>{
+    if (!category) return;
+    const saved = localStorage.getItem("option")
+    const formatted = category.toLowerCase().trim();
+    if(saved){
+      if (selectedOption !== formatted) {
+        setSelectedOption(formatted);
+      }
+      else{
+        setSelectedOption(saved)
+      }
+    }
+    else{
+      setSelectedOption(category)
+    }
+  }, [category])
+
+
+console.log("Selected option",selectedOption)
+
   // Handle OTP timer
   useEffect(() => {
     let interval;
@@ -359,7 +385,7 @@ const Navbar = () => {
           </svg>
         </button>
           <div className="h-10 md:w-52 w-64 cursor-pointer flex items-center justify-center ml-8 ml-mobile-lg ml-mobile-md ml-mobile-sm md:ml-54 lg:-ml-10 xl:-ml-0 lg:w-64 overflow-hidden mx-auto xl:mx-18">
-            <img onClick={()=> navigate('/')}
+            <img onClick={()=> {navigate('/'); localStorage.removeItem("option");setSelectedOption("home")}}
               src="/SM_black.png"
               className="h-full w-auto object-cover object-center mt-2 xl:mt-2 transform scale-550 md:scale-700 lg:scale-600 origin-center"
               alt="Logo"
@@ -368,9 +394,12 @@ const Navbar = () => {
         <nav className="hidden lg:flex space-x-6">
           {Object.keys(newsData.categories).map((category) => (
             <span
-              onClick={() => navigate(`/${encodeURIComponent(category.toLowerCase())}`)}
+              onClick={() => {navigate(`/${encodeURIComponent(category.toLowerCase())}`);
+              setSelectedOption(category.toLowerCase().trim());
+              localStorage.setItem('option',category.toLowerCase().trim())
+            }}
               key={category}
-              className="text-gray-600 cursor-pointer hover:text-[#7a5515] capitalize text-[12px] lg:text-sm xl:text-lg font-medium"
+              className={` cursor-pointer hover:text-[#7a5515] ${selectedOption === category.toLowerCase() ? 'text-[#7a5515] underline font-semibold' : 'text-gray-600'} capitalize text-[12px] lg:text-sm xl:text-lg font-medium`}
             >
               {category}
             </span>

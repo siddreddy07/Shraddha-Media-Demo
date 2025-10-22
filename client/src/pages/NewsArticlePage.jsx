@@ -109,6 +109,11 @@ const NewsArticlePage = () => {
     getArticle();
   }, [id]);
 
+
+  useEffect(()=>{
+    localStorage.setItem("option",category.toLowerCase().trim())
+  },[category])
+
   // Toggle between short and full article text
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);

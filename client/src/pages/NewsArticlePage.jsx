@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { ChevronFirst } from 'lucide-react';
@@ -9,6 +9,7 @@ import { RiWhatsappFill } from "react-icons/ri";
 import { AiTwotoneLike } from "react-icons/ai";
 import { PiShareFat } from "react-icons/pi";
 import ShareBar from '../components/ShareBar';
+import { AuthContext } from '../contextapi/AuthContext';
 
 // Main component for the news article page
 const NewsArticlePage = () => {
@@ -23,6 +24,8 @@ const NewsArticlePage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isExpanded, setIsExpanded] = useState(false);
+  
+    const {selectedOption,setSelectedOption,previousPath} = useContext(AuthContext)
 
   // Default article to show if the API fails
   const defaultArticle = {
@@ -49,6 +52,12 @@ const NewsArticlePage = () => {
     const days = Math.floor(hours / 24);
     return `${days}d ago`;
   };
+
+  const handleback = ()=>{
+
+    navigate(-1)
+
+  }
 
   // Function to trim text to ~700-800 characters at the last complete word
   const trimText = (text, maxLength = 800) => {
@@ -108,6 +117,8 @@ const NewsArticlePage = () => {
 
     getArticle();
   }, [id]);
+
+ console.log("Prev Path : ",previousPath)  
 
 
   useEffect(()=>{
@@ -208,7 +219,7 @@ const NewsArticlePage = () => {
           <div className="lg:col-span-2">
             <div className="font-bold text-[18px] md:text-lg xl:text-2xl flex items-center gap-2 text-2xl mt-8">
               <h1
-                onClick={() => navigate(-1)}
+                onClick={() => handleback() }
                 className="text-[#7a5515] cursor-pointer"
                 role="button"
                 tabIndex={0}

@@ -112,6 +112,7 @@ const Navbar = () => {
 
   const {selectedOption,setSelectedOption} = useContext(AuthContext)
 
+
   const {category} = useParams()
 
   // Toggle mobile menu

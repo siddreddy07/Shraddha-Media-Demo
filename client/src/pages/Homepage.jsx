@@ -6,7 +6,7 @@ import Mobview from '../components/Homepage/Mobview';
 
 const Homepage = () => {
 
-  const { getallnews,checkAuth, news } = useContext(AuthContext);
+  const { getallnews,checkAuth, news,setSelectedOption } = useContext(AuthContext);
 
   useEffect(()=>{
     const isMobile = window.innerWidth < 768;
@@ -15,7 +15,7 @@ const Homepage = () => {
       getallnews()
     }
      window.scrollTo(0, 0);
-    
+    setSelectedOption("home")
 
   },[])
   return (

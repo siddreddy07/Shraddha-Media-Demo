@@ -27,6 +27,8 @@ export const AuthProvider = ({ children }) => {
   }, [selectedOption]);
 
 
+
+
   const checkAuth = async () => {
       try {
         const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/auth/me`, { withCredentials: true });
@@ -308,7 +310,7 @@ const resendOtp = async () => {
   }
 
   return (
-    <AuthContext.Provider value={{ isAuth, user,news,deleteArticle,selectedOption, setSelectedOption,getallnews,resendOtp,verifyotp, register,editSubmit, checkAuth,dashboardcategory, login, logout }}>
+    <AuthContext.Provider value={{ isAuth, user,news,deleteArticle ,selectedOption, setSelectedOption,getallnews,resendOtp,verifyotp, register,editSubmit, checkAuth,dashboardcategory, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

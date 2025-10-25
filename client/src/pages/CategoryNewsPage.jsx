@@ -72,6 +72,21 @@ const CategoryNewsPage = () => {
     }
   };
 
+  const CATEGORY_LIST = [
+    {name:"sports",title:"Sports"},
+    {name:"news/politics",title:"News/Politics"},
+    {name:"movies & ott",title:"Movies & OTT"},
+    {name:"fashion/lifestyle",title:"Fashion/Lifestyle"},
+    {name:"business & finance",title:"Business & Finance"},
+    {name:"health/fitness",title:"Health/Fitness"},
+    {name:"editorial",title:"Editorial"},
+    {name:"oncamera",title:"On Camera"},
+  ]
+
+  const CateogryListName = CATEGORY_LIST.find(cat=> cat.name === category.toLowerCase().trim())
+  console.log("Category :",category.toLowerCase().trim())
+  console.log("Catefory list name :",CateogryListName)
+
   // 🟢 First load
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -188,9 +203,9 @@ const CategoryNewsPage = () => {
   // --- Your main layout ---
   return (
     <div className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl mt-4 md:text-4xl font-bold text-gray-800 mb-2">{displayCategory.toUpperCase()}</h1>
+      <h1 className="text-3xl mt-4 md:text-4xl font-bold text-gray-800 mb-2">{CateogryListName.title}</h1>
       <p className="text-gray-600 mb-6">
-        {category ? `Latest reports and analysis on ${displayCategory.toLowerCase()}.` : "Top headlines and breaking news."}
+        {category ? `Latest reports and analysis on ${CateogryListName.title}.` : "Top headlines and breaking news."}
       </p>
 
       {/* Main story + sidebar */}
@@ -269,7 +284,7 @@ const CategoryNewsPage = () => {
 
       {currentCategoryData.length > 0 && (
         <div className="mt-6">
-          <h2 className="text-2xl font-bold text-gray-800 border-l-4 border-[#7a5515] pl-3">News</h2>
+          <h2 className="text-2xl font-bold text-gray-800 border-l-4 border-[#7a5515] pl-3">{CateogryListName.title}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
             {currentCategoryData.map((item) => (
               <Link to={`/news/${encodeURIComponent(category)}/${generateSlug(item.title)}/${item.id}`} key={item.id}>

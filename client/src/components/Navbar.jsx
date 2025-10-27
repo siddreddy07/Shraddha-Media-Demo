@@ -332,13 +332,18 @@ const Navbar = () => {
     };
   }, []);
 
+
+  console.log("Category : ",category)
   
   useEffect(()=>{
-    if (!category) return;
+    if (!category) {
+      setSelectedOption('Top Stories')
+       return };
+   
     const saved = localStorage.getItem("option")
     const formatted = category.toLowerCase().trim();
     if(saved){
-      if (selectedOption !== formatted) {
+      if (saved !== formatted) {
         setSelectedOption(formatted);
       }
       else{

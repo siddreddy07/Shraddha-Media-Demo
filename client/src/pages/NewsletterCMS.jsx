@@ -11,7 +11,7 @@ const NewsletterCMS = () => {
     title: '',
     image: '',
     description: '',
-    category: 'News/Politics',
+    category: 'News',
     isTrending: false,
   });
 
@@ -31,7 +31,7 @@ const NewsletterCMS = () => {
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
 
-  const categoryList = ['News/Politics', 'Movies & OTT', 'Sports', 'Fashion/Lifestyle', 'Business', 'Health/Fitness','Editorial'];
+  const categoryList = ['News', 'Entertainment', 'Sports', 'Lifestyle', 'Business', 'Health','Editorial'];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -145,7 +145,7 @@ const clearImage = () => {
         title: '',
         image: '',
         description: '',
-        category: 'News/Politics',
+        category: 'News',
         isTrending: false,
       });
       setSelectedFile(null);
@@ -208,7 +208,7 @@ const clearImage = () => {
         <header className="bg-white shadow-md p-4 rounded-lg mb-6 flex justify-between items-center">
           <h1 className="text-3xl font-bold text-gray-800">News CMS</h1>
           <button
-            onClick={() => navigate(`/dashboard/${encodeURIComponent('news/politics')}`)}
+            onClick={() => navigate(`/dashboard/${encodeURIComponent('News')}`)}
             className="cursor-pointer rounded-xl px-2 text-[#7a5515] hover:bg-transparent hover:border-2 hover:border-[#7a5515]"
           >
             Dashboard

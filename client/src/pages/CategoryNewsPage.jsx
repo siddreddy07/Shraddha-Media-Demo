@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 import OnCamera from './OnCamera';
+import { Helmet } from 'react-helmet-async';
 
 const CategoryNewsPage = () => {
   const { category } = useParams();
@@ -74,11 +75,11 @@ const CategoryNewsPage = () => {
 
   const CATEGORY_LIST = [
     {name:"sports",title:"Sports"},
-    {name:"news/politics",title:"News/Politics"},
-    {name:"movies & ott",title:"Movies & OTT"},
-    {name:"fashion/lifestyle",title:"Fashion/Lifestyle"},
-    {name:"business & finance",title:"Business & Finance"},
-    {name:"health/fitness",title:"Health/Fitness"},
+    {name:"news",title:"News"},
+    {name:"entertainment",title:"Entertainment"},
+    {name:"lifestyle",title:"Lifestyle"},
+    {name:"finance",title:"Finance"},
+    {name:"health",title:"Health"},
     {name:"editorial",title:"Editorial"},
     {name:"oncamera",title:"On Camera"},
   ]
@@ -200,9 +201,56 @@ const CategoryNewsPage = () => {
     );
   }
 
+
+  // ✅ SEO + JSON-LD for Category Page
+const siteName = "ShraddhaMedia"; // ← replace with your site’s name
+const siteUrl = "https://shraddhamedia.com"; // ← replace with your real domain
+const categoryTitle = displayCategory || "News";
+const url = `${siteUrl}/category/${encodeURIComponent(category)}`;
+const categoryDescription = `Explore the latest ${categoryTitle} articles and stories on ${siteName}.`;
+
+const jsonLdCategory = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": `${categoryTitle} News`,
+  "description": categoryDescription,
+  "url": url,
+  "numberOfItems": currentCategoryData.length,
+  "itemListElement": currentCategoryData.map((article, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "url": `${siteUrl}/news/${encodeURIComponent(article.category)}/${generateSlug(article.title)}/${article._id}`,
+    "name": article.title,
+  })),
+};
+
+
   // --- Your main layout ---
   return (
     <div className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Helmet>
+      <title>{`${categoryTitle} | ${siteName}`}</title>
+      <meta name="description" content={categoryDescription} />
+      <link rel="canonical" href={url} />
+
+      {/* OpenGraph */}
+      <meta property="og:type" content="website" />
+      <meta property="og:title" content={`${categoryTitle} | ${siteName}`} />
+      <meta property="og:description" content={categoryDescription} />
+      <meta property="og:url" content={url} />
+      <meta property="og:image" content={`${siteUrl}/default-category-image.jpg`} />
+
+      {/* Twitter */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={`${categoryTitle} | ${siteName}`} />
+      <meta name="twitter:description" content={categoryDescription} />
+      <meta name="twitter:image" content={`${siteUrl}/default-category-image.jpg`} />
+
+      {/* JSON-LD */}
+      <script type="application/ld+json">
+        {JSON.stringify(jsonLdCategory)}
+      </script>
+    </Helmet>
       <h1 className="text-3xl mt-4 md:text-4xl font-bold text-gray-800 mb-2">{CateogryListName.title}</h1>
       <p className="text-gray-600 mb-6">
         {category ? `Latest reports and analysis on ${CateogryListName.title}.` : "Top headlines and breaking news."}

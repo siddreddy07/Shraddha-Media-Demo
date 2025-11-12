@@ -17,12 +17,12 @@ export default function NewsPage() {
 
   // Map backend category keys to display names
   const categoryDisplayNames = {
-    "news/politics": "News/Politics",
-    "movies & ott": "Movies & OTT",
-    sports: "Sports",
-    "fashion/lifestyle": "Fashion/Lifestyle",
-    "business & finance": "Business & Finance",
-    "health/fitness": "Health/Fitness",
+    "news": "News",
+    "entertainment": "Entertainment",
+    "sports": "Sports",
+    "lifestyle": "Lifestyle",
+    "finance": "Finance",
+    "health": "Health",
     "editorial": "Editorial",
     "On Camera": "On Camera",
   };

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://shraddha-media-backend.vercel.app/sitemap.xml

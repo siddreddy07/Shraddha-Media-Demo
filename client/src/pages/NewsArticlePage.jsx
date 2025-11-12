@@ -10,6 +10,7 @@ import { AiTwotoneLike } from "react-icons/ai";
 import { PiShareFat } from "react-icons/pi";
 import ShareBar from '../components/ShareBar';
 import { AuthContext } from '../contextapi/AuthContext';
+import { Helmet } from 'react-helmet-async';
 
 // Main component for the news article page
 const NewsArticlePage = () => {
@@ -208,10 +209,72 @@ const NewsArticlePage = () => {
     );
   }
 
+
+const seoTitle = currentarticle?.title
+    ? `${currentarticle.title} | ${decodedCategory} | ShraddhaMedia`
+    : 'News Article | ShraddhaMedia';
+  const seoDescription = currentarticle?.description
+    ? currentarticle.description.slice(0, 150)
+    : 'Read the latest news and stories on YourSiteName.';
+  const seoImage = currentarticle?.image || 'https://shraddhamedia.com/SM_black.png';
+
+
+  const jsonLd = currentarticle && {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": currentarticle.title,
+    "image": [seoImage],
+    "datePublished": new Date().toISOString(),
+    "author": {
+      "@type": "Person",
+      "name": currentarticle?.user_id?.username || "Anonymous"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ShraddhaMedia",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://shraddhamedia.com/SM_black.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": url
+    }
+  };
+
+
   // Show the article page
   return (
     <div className="min-h-screen bg-gray-100">
       {/* Main container */}
+
+         <Helmet>
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+        <link rel="canonical" href={url} />
+
+        {/* OpenGraph */}
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={seoTitle} />
+        <meta property="og:description" content={seoDescription} />
+        <meta property="og:image" content={seoImage} />
+        <meta property="og:url" content={url} />
+
+        {/* Twitter / X */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seoTitle} />
+        <meta name="twitter:description" content={seoDescription} />
+        <meta name="twitter:image" content={seoImage} />
+
+        {/* JSON-LD structured data */}
+        {jsonLd && (
+          <script type="application/ld+json">
+            {JSON.stringify(jsonLd)}
+          </script>
+        )}
+      </Helmet>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-24 py-8">
         {/* Grid for article and sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

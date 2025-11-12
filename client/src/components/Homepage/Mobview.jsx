@@ -5,12 +5,12 @@ import TopStoriesView from './TopStoriesView';
 
 const categories = [
   'Top Stories',
-  'News/Politics',
-  'Movies & OTT',
+  'News',
+  'Entertainment',
   'Sports',
-  'Fashion/Lifestyle',
-  'Business & Finance',
-  'Health/Fitness',
+  'Lifestyle',
+  'Finance',
+  'Health',
   'Editorial',
   'On Camera'
 ];

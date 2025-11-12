@@ -359,12 +359,12 @@ export const getlatestbyCategoryinHome = async (req, res) => {
 
       // 2️⃣ Define other categories
       const categories = [
-        "News/Politics",
-        "Movies & OTT",
+        "News",
+        "Entertainment",
         "Sports",
-        "Fashion/Lifestyle",
-        "Business & Finance",
-        "Health/Fitness",
+        "Lifestyle",
+        "Finance",
+        "Health",
         "Editorial"
       ];
 

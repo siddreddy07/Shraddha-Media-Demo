@@ -2,12 +2,12 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 
 const categories = [
-  "News/Politics",
-  "Movies & OTT",
+  "News",
+  "Entertainment",
   "Sports",
-  "Fashion/Lifestyle",
-  "Business & Finance",
-  "Health/Fitness",
+  "Lifestyle",
+  "Finance",
+  "Health",
   "Editorial",
   "On Camera",
 ];

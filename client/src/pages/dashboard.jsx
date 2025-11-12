@@ -10,16 +10,16 @@ const Dashboard = () => {
   const { isAuth, news, editSubmit, deleteArticle, dashboardcategory } = useContext(AuthContext);
   const { category } = useParams();
   const validCategories = [
-    'news/politics',
-    'movies & ott',
+    'news',
+    'entertainment',
     'sports',
-    'fashion/lifestyle',
-    'business & finance',
-    'health/fitness',
+    'lifestyle',
+    'finance',
+    'health',
     'editorial',
     'on-camera'
   ];
-  const activeCategory = validCategories.includes(category) ? category : 'news/politics';
+  const activeCategory = validCategories.includes(category) ? category : 'News';
   const [newsItems, setNewsItems] = useState([]);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -30,7 +30,7 @@ const Dashboard = () => {
     description: '', 
     url: '', 
     trending: false, 
-    category: 'news/politics', 
+    category: 'News', 
     file: null 
   });
   const [error, setError] = useState('');
@@ -114,7 +114,7 @@ const Dashboard = () => {
     setShowEditModal(false);
     setShowDeleteModal(false);
     setCurrentNews(null);
-    setForm({ title: '', image: '', description: '', url: '', trending: false, category: 'news/politics', file: null });
+    setForm({ title: '', image: '', description: '', url: '', trending: false, category: 'News', file: null });
     setError('');
     setFileError('');
   };

@@ -9,15 +9,15 @@ const newsArticleSchema = new mongoose.Schema({
     category: {
       type: String,
       enum: [
-        "news/politics",
-        "movies & ott",
+        "news",
+        "entertainment",
         "sports",
-        "fashion/lifestyle",
-        "business & finance",
-        "health/fitness",
+        "lifestyle",
+        "finance",
+        "health",
         "editorial"
       ],
-      default: "news/politics",
+      default: "news",
       index: true
     },
      user_id: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },

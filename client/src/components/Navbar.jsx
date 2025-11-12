@@ -42,12 +42,12 @@ const newsData = {
     },
   ],
   categories: {
-    "news/politics": [
+    "News": [
       { id: 6, title: "Politics News 1", image: "https://via.placeholder.com/400x250", date: "1h ago", description: "Key political updates." },
       { id: 7, title: "Politics News 2", image: "https://via.placeholder.com/400x250", date: "3h ago", description: "Major policy changes discussed." },
       { id: 8, title: "Politics News 3", image: "https://via.placeholder.com/400x250", date: "5h ago", description: "Global political insights." },
     ],
-    "movies & OTT": [
+    "Entertainment": [
       { id: 9, title: "OTT & Movies 1", image: "https://via.placeholder.com/400x250", date: "2h ago", description: "New releases on streaming platforms." },
       { id: 10, title: "OTT & Movies 2", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Movie industry trends." },
       { id: 11, title: "OTT & Movies 3", image: "https://via.placeholder.com/400x250", date: "h ago", description: "Upcoming OTT series." },
@@ -57,17 +57,17 @@ const newsData = {
       { id: 13, title: "Sports News 2", image: "https://via.placeholder.com/400x250", date: "2h ago", description: "Athlete spotlight." },
       { id: 14, title: "Sports News 3", image: "https://via.placeholder.com/400x250", date: "5h ago", description: "Game recaps and scores." },
     ],
-    "fashion/lifestyle": [
+    "Lifestyle": [
       { id: 15, title: "Fashion & Lifestyle 1", image: "https://via.placeholder.com/400x250", date: "3h ago", description: "Top fashion trends." },
       { id: 16, title: "Fashion & Lifestyle 2", image: "https://via.placeholder.com/400x250", date: "5h ago", description: "Lifestyle tips and tricks." },
       { id: 17, title: "Fashion & Lifestyle 3", image: "https://via.placeholder.com/400x250", date: "7h ago", description: "Designer spotlight." },
     ],
-    "business & finance": [
+    "Finance": [
       { id: 18, title: "Finance & Business 1", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Market updates." },
       { id: 19, title: "Finance & Business 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
       { id: 20, title: "Finance & Business 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },
     ],
-    "Health/Fitness": [
+    "Health": [
       { id: 21, title: "Health & Fitness 1", image: "https://via.placeholder.com/400x250", date: "4h ago", description: "Market updates." },
       { id: 22, title: "Health & Fitness 2", image: "https://via.placeholder.com/400x250", date: "6h ago", description: "Business strategies." },
       { id: 23, title: "Health & Fitness 3", image: "https://via.placeholder.com/400x250", date: "8h ago", description: "Economic forecasts." },

@@ -36,9 +36,13 @@ app.get("/", (req, res) => {
   res.send("Hello from Sharda Media");
 });
 
+app.get("/ping", (req, res) => res.status(200).send("alive"));
+
+
 app.use("/api/auth", userRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/news/new", oncameraRoutes);
+
 
 app.use("/",sitemapRoute)
 

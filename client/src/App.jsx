@@ -12,6 +12,8 @@ import Dashboard from './pages/dashboard'
 import AboutUsPage from './pages/AboutUsPage';
 import ContactUsPage from './pages/ContactUsPage';
 import OnCameraPage from './pages/OnCameraPage';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsAndConditions from './pages/TermsAndConditions';
 
 const App = () => {
 
@@ -61,6 +63,8 @@ useEffect(() => {
            
               <Route index element={<Homepage/>} />
               <Route path='/about-us' element={<AboutUsPage/>} />
+              <Route path='/privacy-policy' element={<PrivacyPolicy/>} />
+              <Route path='/terms' element={<TermsAndConditions/>} />
               <Route path='/contact-us' element={<ContactUsPage/>} />
               <Route path='/:category' element={<CategoryNewsPage/>} />
               <Route path='/news/on-camera' element={<OnCameraPage/>} />

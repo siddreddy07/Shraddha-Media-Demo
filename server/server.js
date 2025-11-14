@@ -51,9 +51,9 @@ app.get("/ping", (req, res) => res.status(200).send("alive"));
 app.use("/api/auth", userRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/news/new", oncameraRoutes);
-app.use("/", sitemapMain); // Changed from "/" to specific path
-app.use("/", sitemapPosts);
-app.use("/", sitemapNews);
+app.use("/api", sitemapMain); // Changed from "/" to specific path
+app.use("/api", sitemapPosts);
+app.use("/api", sitemapNews);
 
 // ✅ Serve static files from React build
 const frontendPath = path.join(__dirname, "../client/dist");

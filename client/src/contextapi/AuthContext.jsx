@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
 
   const checkAuth = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/auth/me`, { withCredentials: true });
+        const res = await axios.get(`${""}/api/auth/me`, { withCredentials: true });
         setIsAuth(true);
         setUser(res.data.user);
       } catch {
@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }) => {
 const register = async (formData) => {
   try {
     const res = await axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/auth/register`,
+      `${""}/api/auth/register`,
       formData,
       { withCredentials: true }
     );
@@ -76,7 +76,7 @@ const register = async (formData) => {
 
   const login = async (formData) => {
     try {
-      const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/login`, formData, {
+      const res = await axios.post(`${""}/api/auth/login`, formData, {
         withCredentials: true,
       });
       if (res.data?.success) {
@@ -92,7 +92,7 @@ const register = async (formData) => {
   };
 
   const logout = async() => {
-     const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/auth/logout`,{},{withCredentials:true})
+     const res = await axios.post(`${""}/api/auth/logout`,{},{withCredentials:true})
      if(res){
          setIsAuth(false);
          setUser(null);
@@ -110,10 +110,10 @@ const register = async (formData) => {
     let res;
 
     if(category == 'on-camera'){
-        res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/new/all`,{withCredentials:true})
+        res = await axios.get(`${""}/api/news/new/all`,{withCredentials:true})
     }
 else{
-  res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/dashboardnews/${encodeURIComponent(category)}`,{withCredentials:true})
+  res = await axios.get(`${""}/api/news/dashboardnews/${encodeURIComponent(category)}`,{withCredentials:true})
 }
 
     if(res.data){
@@ -135,14 +135,14 @@ else{
 
       if(category === 'on-camera'){
 
-         res = await axios.put(`${import.meta.env.VITE_BACKEND_URL}/api/news/new/update/on-camera/${articleid}`, formData, {
+         res = await axios.put(`${""}/api/news/new/update/on-camera/${articleid}`, formData, {
             headers: { 'Content-Type': 'application/json' },
             withCredentials: true,
           });
       }
 
       else{
-        res = await axios.patch(`${import.meta.env.VITE_BACKEND_URL}/api/news/update/${articleid}`, formData, {
+        res = await axios.patch(`${""}/api/news/update/${articleid}`, formData, {
            headers: { 'Content-Type': 'multipart/form-data' },
            withCredentials: true,
          });
@@ -183,7 +183,7 @@ const verifyotp = async (formData) => {
   try {
     // ✅ Send request
     const res = await axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/auth/verifyotp`,
+      `${""}/api/auth/verifyotp`,
       { ...formData, sessionId }, // send sessionId along with OTP
       { withCredentials: true }
     );
@@ -233,7 +233,7 @@ const resendOtp = async () => {
 
   try {
     const res = await axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/auth/resendotp`,
+      `${""}/api/auth/resendotp`,
       { sessionId }, // send only sessionId
       { withCredentials: true }
     );
@@ -262,14 +262,14 @@ const resendOtp = async () => {
 
       if(category === 'on-camera'){
 
-        res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/new/delete/on-camera/${articleid}`, 
+        res = await axios.delete(`${""}/api/news/new/delete/on-camera/${articleid}`, 
        {
            withCredentials: true,
          });
       }
       
       else {
-        res = await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/api/news/delete/${articleid}`, 
+        res = await axios.delete(`${""}/api/news/delete/${articleid}`, 
        {
            withCredentials: true,
          });
@@ -298,7 +298,7 @@ const resendOtp = async () => {
       const isMobile = window.innerWidth < 768;
       let res
       if(!isMobile){
-         res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/get-news`)
+         res = await axios.get(`${""}/api/news/get-news`)
       }
         const {data} = res
         console.log("res : ",data)

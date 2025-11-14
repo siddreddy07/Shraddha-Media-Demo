@@ -63,7 +63,7 @@ const [selectedCategory, setSelectedCategory] = useState(() => {
         setLoading(true);
         const encodedCategory = encodeURIComponent(selectedCategory.toLowerCase());
         const res = await axios.get(
-          `${import.meta.env.VITE_BACKEND_URL}/api/news/get-news/${encodedCategory}`
+          `${""}/api/news/get-news/${encodedCategory}`
         );
         setNewsData(res.data.news || res.data);
       } catch (error) {

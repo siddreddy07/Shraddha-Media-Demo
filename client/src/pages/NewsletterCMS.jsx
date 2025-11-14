@@ -132,7 +132,7 @@ const clearImage = () => {
     }
 
     const response = await axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/auth/upload`,
+      `${""}/api/auth/upload`,
       formData,
       {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -185,7 +185,7 @@ const clearImage = () => {
     };
 
     try {
-      const response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/news/new/post/on-camera`, payload, {
+      const response = await axios.post(`${""}/api/news/new/post/on-camera`, payload, {
         headers: { 'Content-Type': 'application/json' },
         withCredentials: true,
       });

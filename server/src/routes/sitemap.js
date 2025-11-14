@@ -23,7 +23,7 @@ router.get("/sitemap.xml", async (req, res) => {
   try {
     // Fetch all articles from DB
     const articles = await News.find().lean();
-
+    console.log("🧠 Total articles found:", articles.length);
     // Extract unique categories
     const categorySet = new Set();
     articles.forEach((a) => {

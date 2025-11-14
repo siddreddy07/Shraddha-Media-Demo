@@ -52,7 +52,7 @@ const OnCameraPage = () => {
       setLoading(true);
       try {
         const res = await axios.get(
-          `${import.meta.env.VITE_BACKEND_URL}/api/news/new/on-camera`,
+          `${""}/api/news/new/on-camera`,
           { params: { page: currentPage, limit: 15 } }
         );
         setVideos(res.data?.data || []);

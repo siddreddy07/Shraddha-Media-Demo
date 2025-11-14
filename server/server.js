@@ -2,6 +2,8 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 
 import userRoutes from "./src/routes/user.routes.js";
 import newsRoutes from "./src/routes/news.routes.js";
@@ -13,39 +15,53 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 8000;
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// 🧠 Middleware
 app.use(express.json());
 app.use(cookieParser());
+connectDb();
 
-connectDb()
+console.log("filename : ", __filename);
+console.log("dirname : ", __dirname);
 
-const allowedOrigins = [
-  "https://shraddh-media-frontend.netlify.app",
-  "https://shraddhamedia.com",
-  "https://www.shraddhamedia.com",
-  "http://localhost:5173",
-];
+// 🧠 CORS setup
+// const allowedOrigins = [
+//   "https://shraddh-media-frontend.netlify.app",
+//   "https://shraddhamedia.com",
+//   "https://www.shraddhamedia.com",
+//   "http://localhost:5173",
+// ];
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: "*",
     credentials: true,
   })
 );
 
-app.get("/", (req, res) => {
-  res.send("Hello from Sharda Media");
-});
-
+// ✅ Health check
 app.get("/ping", (req, res) => res.status(200).send("alive"));
 
-
+// ✅ API routes FIRST (before static files)
 app.use("/api/auth", userRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/news/new", oncameraRoutes);
+app.use("/api", sitemapRoute); // Changed from "/" to specific path
 
+// ✅ Serve static files from React build
+const frontendPath = path.join(__dirname, "../client/dist");
+console.log("FrontedPath : ", frontendPath);
 
-app.use("/",sitemapRoute)
+app.use(express.static(frontendPath));
+
+// ✅ Catch-all: serve index.html for any route not matched above
+// This enables client-side routing
+app.use((req, res) => {
+  res.sendFile(path.join(frontendPath, "index.html"));
+});
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`✅ Server running on port ${PORT}`);
 });

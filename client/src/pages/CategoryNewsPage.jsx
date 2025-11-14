@@ -41,7 +41,7 @@ const CategoryNewsPage = () => {
       if (page === 1) setLoading(true);
       else setIsFetchingMore(true);
 
-      const response = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/news/news-category`, {
+      const response = await axios.get(`${""}/api/news/news-category`, {
         params: { category, page, limit: 15 }
       });
 

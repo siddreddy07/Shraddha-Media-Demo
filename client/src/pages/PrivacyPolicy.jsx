@@ -1,185 +1,296 @@
-import React from 'react'
+import React from "react";
 
 export default function PrivacyPolicy() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16 text-gray-800">
-      <section className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-gray-900 mb-3">Privacy Policy</h1>
-        <p className="text-sm text-gray-500">
-          <strong>Last Updated:</strong> November 12, 2025
-        </p>
-      </section>
+    <main className="bg-white min-h-screen px-6 py-16">
+      <div className="max-w-4xl mx-auto text-gray-800">
 
-      <div className="prose prose-gray max-w-none">
-        <h2>1. Introduction</h2>
-        <p>
-          Welcome to <strong>Shraddha Media</strong> (“we”, “us”, “our”). We are
-          committed to protecting the privacy and security of visitors (“you”, “your”)
-          who access our website at{" "}
-          <a
-            href="https://www.shraddhamedia.com"
-            className="text-blue-600 hover:underline"
-          >
-            www.shraddhamedia.com
-          </a>
-          . This Privacy Policy explains how we collect, use, disclose, store,
-          and process your personal data when you interact with our Website, and your rights regarding that data.
-        </p>
-
-        <h2>2. Scope</h2>
-        <p>
-          This policy applies to all personal data collected by us in digital form via
-          the Website, or thereafter stored or processed in connection with your
-          interaction (including services, enquiries, subscriptions, or content submission).
-          It applies globally to users accessing from India or elsewhere.
-        </p>
-
-        <h2>3. What personal data we collect</h2>
-        <ul>
-          <li><strong>Contact information</strong>: name, email, phone number, postal address.</li>
-          <li><strong>Technical/usage data</strong>: IP address, browser, device info, pages viewed, cookies, etc.</li>
-          <li><strong>Content you provide</strong>: comments, feedback, or submissions.</li>
-          <li><strong>Marketing & communications data</strong>: newsletter preferences.</li>
-          <li><strong>Other information</strong> you explicitly provide through forms or registrations.</li>
-        </ul>
-
-        <h2>4. How and why we use your data</h2>
-        <ul>
-          <li>To operate, maintain, and improve our Website and services.</li>
-          <li>To respond to enquiries and provide support.</li>
-          <li>To send updates or marketing communications (with consent).</li>
-          <li>To perform analytics and understand usage patterns.</li>
-          <li>To comply with legal obligations or defend rights.</li>
-        </ul>
-
-        <h2>5. Legal basis and consent</h2>
-        <p>
-          We collect and process personal data with your informed consent or as required by law.
-          You may withdraw consent anytime (see Section 10).
-        </p>
-
-        <h2>6. Cookies, Ads, and Tracking</h2>
-        <p>
-          Our Website uses cookies to enhance functionality and improve experience.
-          You can disable cookies in your browser, but some features may not work properly.
-        </p>
-
-        <p>
-          <strong>Advertising (Google AdSense):</strong> Third-party vendors, including Google,
-          use cookies to serve ads based on a user’s prior visits to our website or other websites.
-          Google’s use of advertising cookies enables it and its partners to serve ads based on
-          your visit to our site and/or other sites on the Internet. You can opt out of personalized
-          advertising by visiting{" "}
-          <a
-            href="https://adssettings.google.com/"
-            className="text-blue-600 hover:underline"
-          >
-            https://adssettings.google.com/
-          </a>.
-        </p>
-
-        <p>
-          <strong>Analytics (Google Analytics):</strong> We use Google Analytics (including GA4)
-          to understand how visitors use our Website and improve performance.
-          You can opt out of Google Analytics tracking by installing the{" "}
-          <a
-            href="https://tools.google.com/dlpage/gaoptout"
-            className="text-blue-600 hover:underline"
-          >
-            Google Analytics Opt-out Browser Add-on
-          </a>.
-        </p>
-
-        <p>
-          <strong>Consent Management:</strong> You can review or change cookie preferences anytime via{" "}
-          <button
-            type="button"
-            onClick={() =>
-              window?.__cmp?.('showConsentManager') || window?.open?.('#', '_self')
-            }
-            className="text-blue-600 hover:underline"
-          >
-            Cookie Settings
-          </button>.
-        </p>
-
-        <h2>7. Disclosure of personal data</h2>
-        <ul>
-          <li>To service providers (hosting, analytics, or marketing support).</li>
-          <li>To third parties with your explicit consent.</li>
-          <li>To authorities where legally required.</li>
-          <li>During mergers or acquisitions, subject to this Policy.</li>
-        </ul>
-
-        <h2>8. International transfers</h2>
-        <p>
-          If data is transferred outside India, we apply appropriate safeguards
-          (such as contractual protections) under applicable laws.
-        </p>
-
-        <h2>9. Retention of personal data</h2>
-        <p>
-          We retain personal data only as long as necessary for the purposes stated.
-          Afterwards, we securely delete or anonymize it.
-        </p>
-
-        <h2>10. Your rights</h2>
-        <ul>
-          <li><strong>Access</strong> – request a copy of your personal data.</li>
-          <li><strong>Correction</strong> – request rectification of inaccurate data.</li>
-          <li><strong>Deletion</strong> – request erasure unless retention is legally required.</li>
-          <li><strong>Withdraw consent</strong> – stop processing where consent applies.</li>
-          <li><strong>Object or restrict</strong> – where permitted by law.</li>
-          <li><strong>Complaint</strong> – lodge one with the relevant authority.</li>
-        </ul>
-        <p>
-          Contact us (see Section 12) to exercise these rights. We’ll respond per applicable laws.
-        </p>
-
-        <h2>11. Security</h2>
-        <p>
-          We use reasonable technical and organizational safeguards to protect your data
-          from unauthorized access, misuse, loss, or alteration.
-        </p>
-
-        <h2>12. Contact & Grievance</h2>
-        <p>
-          If you have any questions, concerns, or grievances, reach out to us:
-        </p>
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mt-2">
-          <p>
-            <strong>Email:</strong>{" "}
-            <a
-              href="mailto:shraddhamedia.corp@gmail.com"
-              className="text-blue-600 hover:underline"
-            >
-              shraddhamedia.corp@gmail.com
-            </a>
-            <br />
-            <strong>Address:</strong> Madhapur, Hyderabad, India
+        {/* Header */}
+        <header className="mb-14 text-center">
+          <h1 className="text-4xl font-bold text-gray-900">Privacy Policy</h1>
+          <p className="text-gray-500 text-sm mt-2">
+            Last Updated: <span className="font-medium">November 12 , 2025</span>
           </p>
-        </div>
+        </header>
 
-        <h2>13. Policy updates</h2>
-        <p>
-          We may update this Privacy Policy occasionally. Updated versions will be posted here
-          with the new “Last Updated” date. Please review periodically.
-        </p>
+        {/* Content Container */}
+        <section className="space-y-12 text-[15.5px] leading-relaxed">
 
-        <h2>14. Children’s data</h2>
-        <p>
-          We do not knowingly collect data from children under 18. If we become aware of such data,
-          we will delete it promptly.
-        </p>
+          {/* Intro */}
+          <div className="space-y-4">
+            <p>
+              Shraddha Media (“we”, “our”, “us”) values the privacy, trust, and confidence 
+              of every visitor (“you”, “your”) who engages with our digital platform at 
+              <strong> www.shraddhamedia.com</strong> (“Website”). This Privacy Policy 
+              explains in clear and comprehensive terms how we collect, use, store, protect, 
+              and disclose your information when you access our Website, interact with our 
+              services, or communicate with us.
+            </p>
+          </div>
 
-        <h2>15. Miscellaneous</h2>
-        <p>
-          If any provision is found invalid, others remain effective. This Policy is governed by
-          Indian law and subject to the jurisdiction of Indian courts.
-        </p>
+          {/* 1. Introduction */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">1. Introduction</h2>
+            <p>
+              We are committed to maintaining the highest standards of privacy and 
+              transparency. As a digital news and information platform, we understand 
+              the responsibility that comes with handling personal data. This policy 
+              outlines the types of information we collect, why we collect it, how we 
+              use it, and the rights you have regarding your data.
+            </p>
+          </div>
+
+          {/* 2. Scope */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">2. Scope of the Policy</h2>
+
+            <p>This Privacy Policy applies to all personal information collected through:</p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
+              <li>Website visits</li>
+              <li>Online forms and submissions</li>
+              <li>Newsletter sign-ups</li>
+              <li>User comments or contributions</li>
+              <li>Contact pages or queries</li>
+              <li>Advertising interactions</li>
+              <li>Any feature, service, or tool made available on our platform</li>
+            </ul>
+
+            <p className="mt-3">
+              This policy applies regardless of the device or browser used to access the Website.
+            </p>
+          </div>
+
+          {/* 3. Information We Collect */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-4">3. Information We Collect</h2>
+
+            <p>
+              We collect information to improve functionality, enhance user experience, 
+              ensure security, and comply with legal requirements. Information may be 
+              collected automatically or voluntarily provided by you.
+            </p>
+
+            <div className="space-y-6 mt-5">
+
+              {/* A */}
+              <div>
+                <h3 className="text-lg font-semibold mb-1">A. Contact Information</h3>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Name</li>
+                  <li>Email address</li>
+                  <li>Phone number</li>
+                  <li>Postal address</li>
+                  <li>Information submitted through forms or communication channels</li>
+                </ul>
+              </div>
+
+              {/* B */}
+              <div>
+                <h3 className="text-lg font-semibold mb-1">B. Technical & Usage Information</h3>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>IP address</li>
+                  <li>Device type and browser version</li>
+                  <li>Operating system</li>
+                  <li>Pages visited and duration</li>
+                  <li>Access time and referring URLs</li>
+                  <li>Cookie identifiers and analytics information</li>
+                </ul>
+              </div>
+
+              {/* C */}
+              <div>
+                <h3 className="text-lg font-semibold mb-1">C. User-Generated Content</h3>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Comments or feedback</li>
+                  <li>Uploaded documents, images, or videos</li>
+                  <li>Enquiry messages or form submissions</li>
+                </ul>
+              </div>
+
+              {/* D */}
+              <div>
+                <h3 className="text-lg font-semibold mb-1">D. Marketing & Communication Data</h3>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Email communication preferences</li>
+                  <li>Subscription status</li>
+                  <li>Newsletter interaction data</li>
+                </ul>
+              </div>
+
+              {/* E */}
+              <div>
+                <h3 className="text-lg font-semibold mb-1">E. Additional Voluntary Information</h3>
+                <p>Any additional data voluntarily provided while interacting with our platform.</p>
+              </div>
+
+            </div>
+          </div>
+
+          {/* 4. How we use your Info */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">4. How We Use Your Information</h2>
+
+            <ul className="list-disc pl-5 space-y-1">
+              <li>Operating and improving the Website</li>
+              <li>Responding to enquiries or support requests</li>
+              <li>Sending newsletters or updates (only when subscribed)</li>
+              <li>Personalizing content and user experience</li>
+              <li>Monitoring website performance and analytics</li>
+              <li>Improving site navigation and features</li>
+              <li>Meeting legal, regulatory, or security obligations</li>
+              <li>Preventing misuse, fraud, or unauthorized activities</li>
+              <li>Supporting advertising operations, including Google AdSense</li>
+            </ul>
+          </div>
+
+          {/* 5. Legal Basis */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">5. Legal Basis & Consent</h2>
+            <ul className="list-disc pl-5 space-y-1">
+              <li>Your explicit consent</li>
+              <li>Legitimate interests</li>
+              <li>Legal obligations</li>
+              <li>Contractual requirements</li>
+            </ul>
+          </div>
+
+          {/* 6. Cookies */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">6. Cookies & Tracking Technologies</h2>
+            <p>
+              We use cookies and analytics tools to improve performance, enable essential 
+              functionality, analyze behaviour, and personalize advertising. You may disable 
+              cookies in your browser settings, but this may affect some features.
+            </p>
+          </div>
+
+          {/* 7. Disclosure */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">7. Disclosure of Personal Data</h2>
+
+            <p>We do not sell your information. We may share data only with:</p>
+
+            <div className="space-y-4 mt-4">
+
+              <div>
+                <h3 className="text-lg font-semibold">A. Service Providers</h3>
+                <p>For hosting, analytics, storage, email delivery, and security.</p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold">B. Advertising Partners</h3>
+                <p>Including Google AdSense for personalized or relevant ads.</p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold">C. With Your Consent</h3>
+                <p>When explicitly authorised by you.</p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold">D. Legal Authorities</h3>
+                <p>To comply with regulations, court orders, or law enforcement.</p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold">E. Business Transfers</h3>
+                <p>During mergers or acquisitions, governed by this Privacy Policy.</p>
+              </div>
+
+            </div>
+          </div>
+
+          {/* 8. Adsense */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">8. Google AdSense & Third-Party Advertising</h2>
+            <p>
+              Google and third-party vendors may use cookies (including DoubleClick) to 
+              serve personalised or non-personalised ads and measure performance. Users may 
+              adjust preferences via Google Ads settings.
+            </p>
+          </div>
+
+          {/* 9. Third Party Links */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">9. Third-Party Links</h2>
+            <p>
+              External websites have their own privacy policies. We are not responsible 
+              for their content, practices, or data collection.
+            </p>
+          </div>
+
+          {/* 10. International Transfers */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">10. International Data Transfers</h2>
+            <p>
+              Some data may be processed or stored outside India. We implement safeguards 
+              to ensure compliance with applicable regulations.
+            </p>
+          </div>
+
+          {/* 11. Retention */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">11. Retention of Information</h2>
+            <p>
+              We retain data only as long as necessary. Once no longer required, the data 
+              is securely deleted or anonymised.
+            </p>
+          </div>
+
+          {/* 12. Rights */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">12. Your Rights</h2>
+
+            <ul className="list-disc pl-5 space-y-1">
+              <li>Access your data</li>
+              <li>Request corrections</li>
+              <li>Request deletion</li>
+              <li>Restrict or object to processing</li>
+              <li>Withdraw consent</li>
+              <li>File a complaint</li>
+            </ul>
+
+            <p className="mt-2">Contact us to exercise your rights.</p>
+          </div>
+
+          {/* 13. Security */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">13. Security Measures</h2>
+            <p>
+              We use reasonable technical and organisational safeguards but no online 
+              system can guarantee absolute security.
+            </p>
+          </div>
+
+          {/* 14. Children */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">14. Children’s Privacy</h2>
+            <p>
+              We do not knowingly collect data from individuals under 18. If detected, 
+              it will be deleted promptly.
+            </p>
+          </div>
+
+          {/* 15. Contact */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">15. Contact & Grievances</h2>
+            <div className="bg-gray-50 border p-5 rounded-lg">
+              <p><strong>Email:</strong> shraddhamedia.corp@gmail.com</p>
+              <p className="mt-2"><strong>Address:</strong> Madhapur, Hyderabad, India</p>
+            </div>
+          </div>
+
+          {/* 16. Updates */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">16. Updates to This Privacy Policy</h2>
+            <p>
+              This policy may be updated periodically. Updated versions will include a 
+              revised “Last Updated” date.
+            </p>
+          </div>
+
+        </section>
       </div>
-
     </main>
   );
 }
-

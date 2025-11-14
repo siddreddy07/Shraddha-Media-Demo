@@ -14,6 +14,20 @@ import ContactUsPage from './pages/ContactUsPage';
 import OnCameraPage from './pages/OnCameraPage';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
+import FactCheckingPolicy from './pages/FactCheckingPolicy ';
+import CorrectionsPolicy from './pages/CorrectionsPolicy';
+import AdvertisingPolicy from './pages/AdvertisingPolicy';
+import DmcaPolicy from './pages/DmcaPolicy';
+import CookiePolicy from './pages/CookiePolicy';
+import EditorialGuidelines from './pages/EditorialGuidelines';
+import Disclaimer from './pages/Disclaimer';
+import PoliciesLayout from './pages/PoliciesLayout';
+import EthicsPolicyPage from './pages/EthicsPolicyPage';
+import OwnershipFundingDisclosure from './pages/OwnershipFundingDisclosure';
+import UserCommentsPolicy from './pages/UserCommentsPolicy';
+import AccessibilityStatement from './pages/AccessibilityStatement';
+import SubmissionAndGrievancePolicies from './pages/SubmissionAndGrievancePolicies';
+import GrievanceRedressalPolicy from './pages/GrievanceRedressalPolicy';
 
 const App = () => {
 
@@ -63,7 +77,21 @@ useEffect(() => {
            
               <Route index element={<Homepage/>} />
               <Route path='/about-us' element={<AboutUsPage/>} />
+              <Route path='/policies' element={<PoliciesLayout/>} />
               <Route path='/privacy-policy' element={<PrivacyPolicy/>} />
+              <Route path='/ethics-policy' element={<EthicsPolicyPage/>} />
+              <Route path='/owner-disclaimer' element={<OwnershipFundingDisclosure/>} />
+              <Route path='/comment-policy' element={<UserCommentsPolicy/>} />
+              <Route path='/accessibility-statement' element={<AccessibilityStatement/>} />
+              <Route path='/submission-grievance-policies' element={<SubmissionAndGrievancePolicies/>} />
+              <Route path='/grievance-redressal-policy' element={<GrievanceRedressalPolicy/>} />
+              <Route path='/fact-checking-policy' element={<FactCheckingPolicy/>} />
+              <Route path='/corrections-policy' element={<CorrectionsPolicy/>} />
+              <Route path='/advertising-policy' element={<AdvertisingPolicy/>} />
+              <Route path='/dmca-copyright-policy' element={<DmcaPolicy/>} />
+              <Route path='/cookie-policy' element={<CookiePolicy/>} />
+              <Route path='/editorial-guidelines' element={<EditorialGuidelines/>} />
+              <Route path='/disclaimer' element={<Disclaimer/>} />
               <Route path='/terms' element={<TermsAndConditions/>} />
               <Route path='/contact-us' element={<ContactUsPage/>} />
               <Route path='/:category' element={<CategoryNewsPage/>} />

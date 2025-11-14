@@ -8,7 +8,10 @@ import { fileURLToPath } from "url";
 import userRoutes from "./src/routes/user.routes.js";
 import newsRoutes from "./src/routes/news.routes.js";
 import oncameraRoutes from "./src/routes/oncamera.routes.js";
-import sitemapRoute from "./src/routes/sitemap.js";
+import sitemapMain from "./src/routes/sitemaps/sitemap-main.js";
+import sitemapPosts  from "./src/routes/sitemaps/sitemap-posts.js";
+import sitemapNews  from "./src/routes/sitemaps/news-sitemap.js";
+
 import { connectDb } from "./src/config/connectDb.js";
 
 dotenv.config();
@@ -48,7 +51,9 @@ app.get("/ping", (req, res) => res.status(200).send("alive"));
 app.use("/api/auth", userRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/news/new", oncameraRoutes);
-app.use("/api", sitemapRoute); // Changed from "/" to specific path
+app.use("/", sitemapMain); // Changed from "/" to specific path
+app.use("/", sitemapPosts);
+app.use("/", sitemapNews);
 
 // ✅ Serve static files from React build
 const frontendPath = path.join(__dirname, "../client/dist");
